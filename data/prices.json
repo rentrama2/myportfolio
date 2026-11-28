@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T13:43:25Z",
-  "updated_at_thai": "28 พ.ย. 2569 20:43 น.",
+  "updated_at": "2026-11-28T21:25:16Z",
+  "updated_at_thai": "29 พ.ย. 2569 04:25 น.",
   "fx": {
     "USDTHB": 33.89
   },
@@ -27,10 +27,10 @@
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 104.01,
+      "price": 104.03,
       "prevClose": 104.01,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": 0.02,
+      "changePct": 0.02,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -42,8 +42,8 @@
     },
     "^DJI": {
       "price": 50774.94,
-      "prevClose": 50182.9,
-      "change": 592.04,
+      "prevClose": 50182.95,
+      "change": 591.99,
       "changePct": 1.18,
       "name": "Dow Jones"
     },
