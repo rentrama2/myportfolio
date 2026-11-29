@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T10:55:15Z",
-  "updated_at_thai": "29 พ.ย. 2569 17:55 น.",
+  "updated_at": "2026-11-29T19:02:12Z",
+  "updated_at_thai": "30 พ.ย. 2569 02:02 น.",
   "fx": {
     "USDTHB": 33.89
   },
@@ -42,8 +42,8 @@
     },
     "^DJI": {
       "price": 50774.94,
-      "prevClose": 50182.95,
-      "change": 591.99,
+      "prevClose": 50182.9,
+      "change": 592.04,
       "changePct": 1.18,
       "name": "Dow Jones"
     },
