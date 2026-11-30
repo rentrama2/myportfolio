@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-11-30T01:16:18Z",
-  "updated_at_thai": "30 พ.ย. 2569 08:16 น.",
+  "updated_at": "2026-11-30T09:58:15Z",
+  "updated_at_thai": "30 พ.ย. 2569 16:58 น.",
   "fx": {
-    "USDTHB": 33.9
+    "USDTHB": 33.87
   },
   "indices": {
     "^IXIC": {
@@ -13,24 +13,24 @@
       "name": "Nasdaq"
     },
     "^VIX": {
-      "price": 23.81,
-      "prevClose": 26.8,
-      "change": -2.99,
-      "changePct": -11.16,
+      "price": 23.43,
+      "prevClose": 23.81,
+      "change": -0.38,
+      "changePct": -1.6,
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3714.4,
+      "price": 3683.5,
       "prevClose": 3668.5,
-      "change": 45.9,
-      "changePct": 1.25,
+      "change": 15.0,
+      "changePct": 0.41,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 104.15,
+      "price": 104.24,
       "prevClose": 104.01,
-      "change": 0.14,
-      "changePct": 0.13,
+      "change": 0.23,
+      "changePct": 0.22,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -48,10 +48,10 @@
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 82.85,
+      "price": 84.17,
       "prevClose": 83.08,
-      "change": -0.23,
-      "changePct": -0.28,
+      "change": 1.09,
+      "changePct": 1.31,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
@@ -98,5 +98,278 @@
     "SCHD": 35.67,
     "COIN": 107.04
   },
-  "extended_hours": {}
+  "extended_hours": {
+    "AAPL": {
+      "session": "PRE",
+      "price": 358.2,
+      "regularPrice": 358.54,
+      "change": -0.34,
+      "changePct": -0.09,
+      "time": 1796032692
+    },
+    "AMD": {
+      "session": "PRE",
+      "price": 433.0,
+      "regularPrice": 424.54,
+      "change": 8.46,
+      "changePct": 1.99,
+      "time": 1796032692
+    },
+    "AMZN": {
+      "session": "PRE",
+      "price": 256.44,
+      "regularPrice": 254.12,
+      "change": 2.32,
+      "changePct": 0.91,
+      "time": 1796032692
+    },
+    "BRK-B": {
+      "session": "PRE",
+      "price": 580.52,
+      "regularPrice": 580.79,
+      "change": -0.27,
+      "changePct": -0.05,
+      "time": 1796032692
+    },
+    "BRK.B": {
+      "session": "PRE",
+      "price": 580.52,
+      "regularPrice": 580.79,
+      "change": -0.27,
+      "changePct": -0.05,
+      "time": 1796032692
+    },
+    "CIEN": {
+      "session": "PRE",
+      "price": 267.0,
+      "regularPrice": 256.58,
+      "change": 10.42,
+      "changePct": 4.06,
+      "time": 1796032692
+    },
+    "COIN": {
+      "session": "PRE",
+      "price": 106.68,
+      "regularPrice": 107.04,
+      "change": -0.36,
+      "changePct": -0.34,
+      "time": 1796032692
+    },
+    "CRWD": {
+      "session": "PRE",
+      "price": 222.98,
+      "regularPrice": 217.2,
+      "change": 5.78,
+      "changePct": 2.66,
+      "time": 1796032692
+    },
+    "GOOGL": {
+      "session": "PRE",
+      "price": 278.75,
+      "regularPrice": 274.96,
+      "change": 3.79,
+      "changePct": 1.38,
+      "time": 1796032693
+    },
+    "GRID": {
+      "session": "PRE",
+      "price": 155.06,
+      "regularPrice": 153.65,
+      "change": 1.41,
+      "changePct": 0.92,
+      "time": 1796032693
+    },
+    "INTC": {
+      "session": "PRE",
+      "price": 58.18,
+      "regularPrice": 57.4,
+      "change": 0.78,
+      "changePct": 1.36,
+      "time": 1796032693
+    },
+    "JEPI": {
+      "session": "PRE",
+      "price": 56.89,
+      "regularPrice": 56.73,
+      "change": 0.16,
+      "changePct": 0.28,
+      "time": 1796032693
+    },
+    "JEPQ": {
+      "session": "PRE",
+      "price": 54.3,
+      "regularPrice": 53.95,
+      "change": 0.35,
+      "changePct": 0.65,
+      "time": 1796032693
+    },
+    "LLY": {
+      "session": "PRE",
+      "price": 1387.72,
+      "regularPrice": 1392.38,
+      "change": -4.66,
+      "changePct": -0.33,
+      "time": 1796032693
+    },
+    "META": {
+      "session": "PRE",
+      "price": 634.2,
+      "regularPrice": 628.96,
+      "change": 5.24,
+      "changePct": 0.83,
+      "time": 1796032693
+    },
+    "MSFT": {
+      "session": "PRE",
+      "price": 493.11,
+      "regularPrice": 492.85,
+      "change": 0.26,
+      "changePct": 0.05,
+      "time": 1796032693
+    },
+    "MU": {
+      "session": "PRE",
+      "price": 673.0,
+      "regularPrice": 646.95,
+      "change": 26.05,
+      "changePct": 4.03,
+      "time": 1796032693
+    },
+    "NFLX": {
+      "session": "PRE",
+      "price": 60.9,
+      "regularPrice": 60.93,
+      "change": -0.03,
+      "changePct": -0.05,
+      "time": 1796032693
+    },
+    "NVDA": {
+      "session": "PRE",
+      "price": 148.82,
+      "regularPrice": 150.49,
+      "change": -1.67,
+      "changePct": -1.11,
+      "time": 1796032693
+    },
+    "PLTR": {
+      "session": "PRE",
+      "price": 174.0,
+      "regularPrice": 172.17,
+      "change": 1.83,
+      "changePct": 1.06,
+      "time": 1796032693
+    },
+    "QQQ": {
+      "session": "PRE",
+      "price": 654.98,
+      "regularPrice": 650.99,
+      "change": 3.99,
+      "changePct": 0.61,
+      "time": 1796032693
+    },
+    "QQQM": {
+      "session": "PRE",
+      "price": 269.85,
+      "regularPrice": 268.05,
+      "change": 1.8,
+      "changePct": 0.67,
+      "time": 1796032693
+    },
+    "SCHD": {
+      "session": "PRE",
+      "price": 35.71,
+      "regularPrice": 35.67,
+      "change": 0.04,
+      "changePct": 0.11,
+      "time": 1796032693
+    },
+    "SMH": {
+      "session": "PRE",
+      "price": 447.0,
+      "regularPrice": 440.06,
+      "change": 6.94,
+      "changePct": 1.58,
+      "time": 1796032693
+    },
+    "SOXX": {
+      "session": "PRE",
+      "price": 136.98,
+      "regularPrice": 134.07,
+      "change": 2.91,
+      "changePct": 2.17,
+      "time": 1796032693
+    },
+    "SPMO": {
+      "session": "PRE",
+      "price": 125.6,
+      "regularPrice": 124.0,
+      "change": 1.6,
+      "changePct": 1.29,
+      "time": 1796032693
+    },
+    "SPY": {
+      "session": "PRE",
+      "price": 730.83,
+      "regularPrice": 728.32,
+      "change": 2.51,
+      "changePct": 0.34,
+      "time": 1796032694
+    },
+    "SPYD": {
+      "session": "PRE",
+      "price": 50.1,
+      "regularPrice": 49.94,
+      "change": 0.16,
+      "changePct": 0.32,
+      "time": 1796032694
+    },
+    "TSLA": {
+      "session": "PRE",
+      "price": 406.25,
+      "regularPrice": 400.0,
+      "change": 6.25,
+      "changePct": 1.56,
+      "time": 1796032694
+    },
+    "VOO": {
+      "session": "PRE",
+      "price": 672.36,
+      "regularPrice": 669.79,
+      "change": 2.57,
+      "changePct": 0.38,
+      "time": 1796032694
+    },
+    "VRT": {
+      "session": "PRE",
+      "price": 184.15,
+      "regularPrice": 178.71,
+      "change": 5.44,
+      "changePct": 3.04,
+      "time": 1796032694
+    },
+    "VTI": {
+      "session": "PRE",
+      "price": 360.8,
+      "regularPrice": 359.4,
+      "change": 1.4,
+      "changePct": 0.39,
+      "time": 1796032694
+    },
+    "VXUS": {
+      "session": "PRE",
+      "price": 79.99,
+      "regularPrice": 79.52,
+      "change": 0.47,
+      "changePct": 0.59,
+      "time": 1796032694
+    },
+    "XLV": {
+      "session": "PRE",
+      "price": 184.0,
+      "regularPrice": 184.2,
+      "change": -0.2,
+      "changePct": -0.11,
+      "time": 1796032694
+    }
+  }
 }
