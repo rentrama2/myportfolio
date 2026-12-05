@@ -4141,6 +4141,71 @@
         </div>
     </div>
 
+    <!-- Modal: Dime Smart Text / Batch Import (นำเข้าธุรกรรมจากข้อความ Dime หรือ CSV) -->
+    <div class="modal fade" id="dimeSmartImportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
+                <div class="modal-header border-0 py-3 px-4" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.10));">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fs-4">📱</span>
+                        <div>
+                            <h6 class="fw-bolder m-0">นำเข้าธุรกรรมอัจฉริยะ (Dime Smart Import)</h6>
+                            <small class="text-muted" style="font-size: 0.74rem;">วางข้อความที่คัดลอกจากแอป Dime หรือพิมพ์ทีละบรรทัด ระบบจะแยกหุ้น ราคา จำนวน และวันให้อัตโนมัติ</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-2 mb-3 align-items-end">
+                        <div class="col-md-5">
+                            <label class="form-label small fw-bold text-muted mb-1">พอร์ตเริ่มต้น (กรณีหุ้นใหม่ยังไม่เคยอยู่พอร์ตไหน)</label>
+                            <select id="dimeImportDefaultPortfolio" class="form-select form-select-sm fw-bold"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold text-muted mb-1">เรทแลกเปลี่ยนเริ่มต้น (฿/USD)</label>
+                            <input type="number" id="dimeImportDefaultFx" class="form-control form-control-sm fw-bold" step="any" value="33.89">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" onclick="fillDimeImportExample()">📝 ดูตัวอย่าง</button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted mb-1">วางรายการที่นี่ (1 รายการต่อ 1 บรรทัด)</label>
+                        <textarea id="dimeSmartImportTextarea" class="form-control font-monospace" rows="5" style="font-size: 0.80rem; border-radius: 12px;" placeholder="ตัวอย่างที่รองรับ:&#10;ซื้อ VTI 0.50 หุ้น ราคา $359.90 เรท 33.89&#10;2026-12-05, BUY, NVDA, 1.25, 138.81, 33.89&#10;ปันผล JEPQ $3.20 2026-12-05&#10;ขาย AAPL 0.5 $345.87" oninput="parseDimeSmartImportText()"></textarea>
+                    </div>
+                    <div id="dimeSmartImportPreviewWrap" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold small text-success" id="dimeImportCountLabel">พบ 0 รายการที่พร้อมนำเข้า</span>
+                            <small class="text-muted" style="font-size: 0.72rem;">ระบบจับคู่พอร์ตเดิมของหุ้นแต่ละตัวให้อัตโนมัติ</small>
+                        </div>
+                        <div class="table-responsive border rounded-3" style="max-height: 220px;">
+                            <table class="table table-sm table-hover align-middle text-center mb-0" style="font-size: 0.78rem;">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>เลือก</th>
+                                        <th>วันที่</th>
+                                        <th>ประเภท</th>
+                                        <th>หุ้น</th>
+                                        <th>พอร์ต</th>
+                                        <th>จำนวน</th>
+                                        <th>ราคา/ปันผล($)</th>
+                                        <th>เรท(฿)</th>
+                                        <th>รวมสุทธิ(฿)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dimeSmartImportPreviewBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-3 d-flex justify-content-between">
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" id="btnConfirmDimeImport" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" onclick="confirmDimeSmartImport()" disabled>✅ นำเข้าที่เลือก</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Dashboard -->
     <div class="container-fluid" style="max-width: 98%; margin: 0 auto;">
         
@@ -4208,12 +4273,58 @@
             </div>
         </div>
 
+        <!-- Auto-Backup Safety Reminder Banner (แสดงเฉพาะเมื่อไม่ได้สำรองข้อมูลเกิน 14 วัน) -->
+        <div id="backupReminderBanner" class="alert alert-warning border-0 shadow-sm rounded-pill py-1.5 px-3 mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2" style="display: none !important; font-size: 0.78rem;">
+            <div class="d-flex align-items-center gap-2">
+                <span>🛡️</span>
+                <span id="backupReminderText" class="fw-semibold">แนะนำให้สำรองข้อมูลพอร์ต (Backup JSON) เพื่อป้องกันข้อมูลสูญหายหากล้างแคชเบราว์เซอร์</span>
+            </div>
+            <div class="d-flex align-items-center gap-1.5">
+                <button type="button" class="btn btn-sm btn-warning rounded-pill py-0 px-2.5 fw-bold text-dark" style="font-size: 0.74rem;" onclick="exportFullBackup()">💾 สำรองทันที</button>
+                <button type="button" class="btn btn-sm btn-link text-muted p-0 px-1 text-decoration-none fw-bold" style="font-size: 0.74rem;" onclick="dismissBackupReminder()" title="เตือนใหม่ใน 7 วัน">ไว้ทีหลัง ✕</button>
+            </div>
+        </div>
+
         <!-- Main Tab Content Wrapper -->
         <div class="tab-content" id="mainTabContent">
             <!-- PANE 1: ข่าว & ภาพรวม (Home / Investment News & Intelligence Landing Page) -->
             <div class="tab-pane fade show active" id="overviewPane" role="tabpanel">
                 <!-- Executive Investment Dashboard (Executive Overview & Portfolio Recommendations) -->
-                <div id="overviewDashboardContent" class="mb-4"></div>
+                <div id="overviewDashboardContent" class="mb-3"></div>
+
+                <!-- Portfolio Performance vs S&P 500 Benchmark Card -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden" id="portfolioBenchmarkCard">
+                    <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fs-5">📈</span>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h6 class="fw-bold m-0" style="letter-spacing: -0.2px;">ผลตอบแทนพอร์ตเทียบ S&P 500 (Portfolio vs Benchmark)</h6>
+                                    <span id="benchmarkAlphaBadge" class="badge rounded-pill bg-secondary-subtle text-secondary border" style="font-size: 0.70rem;">กำลังคำนวณ...</span>
+                                </div>
+                                <small class="text-muted" id="benchmarkSubtitle" style="font-size: 0.74rem;">บันทึกมูลค่าพอร์ตอัตโนมัติทุกวันเพื่อเปรียบเทียบผลตอบแทนจริงกับดัชนี S&P 500</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center gap-2 me-1" style="font-size: 0.76rem;">
+                                <span class="fw-bold text-primary" id="benchmarkPortRetText">พอร์ต: -</span>
+                                <span class="text-muted">|</span>
+                                <span class="fw-bold text-warning" id="benchmarkSpRetText">S&P 500: -</span>
+                            </div>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold" id="btnBenchRange1M" onclick="setBenchmarkRange('1M')" style="font-size:0.72rem;">1M</button>
+                                <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold active" id="btnBenchRange3M" onclick="setBenchmarkRange('3M')" style="font-size:0.72rem;">3M</button>
+                                <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold" id="btnBenchRange6M" onclick="setBenchmarkRange('6M')" style="font-size:0.72rem;">6M</button>
+                                <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold" id="btnBenchRangeALL" onclick="setBenchmarkRange('ALL')" style="font-size:0.72rem;">ALL</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-3">
+                        <div style="position: relative; height: 220px; width: 100%;">
+                            <canvas id="portfolioBenchmarkChart"></canvas>
+                        </div>
+                    </div>
+                </div>
                 <!-- Section Subtitle & Quick Actions Bar -->
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 pt-1">
                     <div>
@@ -4722,6 +4833,37 @@
             </div>
         </div>
 
+        <!-- Cash Balance Tracker Bar (เงินสดคงเหลือในบัญชี Dime: USD & THB) -->
+        <div id="cashBalanceBar" class="card border-0 shadow-sm rounded-3 mb-2 px-3 py-2 bg-body-tertiary">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2.5 py-1 fw-bold" style="font-size: 0.74rem;">💵 เงินสดรอลงทุน (Cash)</span>
+                    <span class="small fw-bold sensitive-val" id="cashDisplayUSD" style="font-size: 0.80rem;">USD: $0.00</span>
+                    <span class="text-muted">|</span>
+                    <span class="small fw-bold sensitive-val" id="cashDisplayTHB" style="font-size: 0.80rem;">THB: ฿0.00</span>
+                    <span class="text-muted d-none d-sm-inline">|</span>
+                    <span class="small fw-bolder text-success sensitive-val" id="cashDisplayTotalTHB" style="font-size: 0.82rem;">รวมเงินสด: ฿0.00</span>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2.5 py-1 fw-bold sensitive-val" id="netWorthWithCashBadge" style="font-size: 0.76rem;" title="มูลค่าหุ้นทุกพอร์ต + เงินสดคงเหลือ (USD & THB)">💎 มูลค่าสุทธิรวมเงินสด: ฿0.00</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2.5 fw-bold" style="font-size: 0.72rem;" onclick="toggleCashEditPanel()">✏️ แก้ไขเงินสด</button>
+                </div>
+            </div>
+            <div id="cashEditPanel" class="mt-2 pt-2 border-top d-flex align-items-center gap-2 flex-wrap" style="display: none !important;">
+                <div class="input-group input-group-sm" style="max-width: 190px;">
+                    <span class="input-group-text fw-bold bg-white">🇺🇸 USD $</span>
+                    <input type="number" id="inputCashUSD" class="form-control fw-bold" step="any" min="0" value="0">
+                </div>
+                <div class="input-group input-group-sm" style="max-width: 190px;">
+                    <span class="input-group-text fw-bold bg-white">🇹🇭 THB ฿</span>
+                    <input type="number" id="inputCashTHB" class="form-control fw-bold" step="any" min="0" value="0">
+                </div>
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="saveCashBalance()">💾 บันทึก</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5" onclick="toggleCashEditPanel(false)">ยกเลิก</button>
+                <small class="text-muted" style="font-size: 0.72rem;">กรอกยอดเงินสดจากแท็บ Cash ในแอป Dime เพื่อให้ยอดรวมทั้งบัญชีตรงกัน</small>
+            </div>
+        </div>
+
         <!-- US Market Indices Bar (ดัชนีตลาดหุ้นสหรัฐฯ: Dow Jones, S&P 500, Nasdaq ตามรูป 2) -->
         <div id="marketIndicesBar" class="market-indices-bar mb-2 p-2 px-3 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
@@ -4946,13 +5088,7 @@
                             <small class="text-muted fw-normal ms-1" style="font-size: 0.78rem;">เงินลงทุนและเงินสด</small>
                         </div>
                         <div class="d-flex gap-1 flex-wrap">
-                            <button class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 rounded-pill px-2 py-0 fw-bold" style="font-size: 0.75rem;" onclick="openTrimCalculator()" title="คำนวณการขายลดสัดส่วนเพื่อล็อกกำไร หรือปรับสัดส่วนกลับสู่เป้าหมาย (เหมือนใน Take Profit 24)">
-                                ✂️ Trim
-                            </button>
-                            <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 rounded-pill px-2 py-0 fw-bold" style="font-size: 0.75rem;" onclick="openDCAPlanner()" title="คำนวณการเติมเงิน DCA เพื่อปรับพอร์ตตามเป้าหมาย">
-                                ⚖️ DCA
-                            </button>
-                            <button class="btn btn-sm btn-dark d-flex align-items-center gap-1 rounded-pill px-2 py-0 fw-bold" style="font-size: 0.75rem;" onclick="openTargetSettings()">
+                            <button class="btn btn-sm btn-dark d-flex align-items-center gap-1 rounded-pill px-2.5 py-0 fw-bold" style="font-size: 0.75rem;" onclick="openTargetSettings()" title="ตั้งสัดส่วนเป้าหมายของแต่ละกลุ่มสินทรัพย์">
                                 ⚙️ เป้าหมาย
                             </button>
                         </div>
@@ -5066,7 +5202,7 @@
                                 <div class="d-flex align-items-center gap-1.5 flex-wrap">
                                     <div class="d-inline-flex align-items-center gap-1 px-2.5 py-1 rounded-pill bg-light border shadow-2xs" title="เรทแลกเปลี่ยน USD/THB อัปเดตสดอัตโนมัติ (คลิกเพื่อแก้ไขได้)">
                                         <span class="text-muted fw-bold" style="font-size: 0.74rem;">฿/USD (Auto):</span>
-                                        <input type="number" id="liveFxInput" class="fx-input border-0 bg-transparent fw-bolder text-primary text-center p-0 m-0" value="33.47" step="any" onclick="this.select()" style="width: 62px; font-size: 0.78rem; outline: none;">
+                                        <input type="number" id="liveFxInput" class="fx-input border-0 bg-transparent fw-bolder text-primary text-center p-0 m-0" value="33.96" step="any" onclick="this.select()" style="width: 62px; font-size: 0.78rem; outline: none;">
                                     </div>
                                     <span id="lastUpdatedBadge" class="badge rounded-pill bg-light text-muted border px-2.5 py-1" style="font-size: 0.74rem; cursor: pointer;" onclick="triggerFullSystemUpdate(true)" title="คลิกเพื่ออัปเดตระบบ หรือใช้ปุ่ม '⚡ อัปเดตระบบ' ที่มุมขวาบน">(ยังไม่อัปเดต)</span>
                                 </div>
@@ -5245,17 +5381,8 @@
                                 <input type="text" id="txnSearchInput" class="form-control form-control-sm border-start-0" placeholder="ค้นหาหุ้น, วันที่..." style="border-radius: 0 20px 20px 0;" oninput="onTxnSearchInput(this.value)">
                             </div>
                             <input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="handleImportCSV(event)">
+                            <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" onclick="openDimeSmartImportModal()" title="วางข้อความจากแอป Dime หรือ CSV เพื่อนำเข้าหลายรายการพร้อมกัน">📱 นำเข้าจาก Dime</button>
                             <button class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="document.getElementById('csvFileInput').click()">📥 Import CSV</button>
-                            <div class="dropdown d-inline-block">
-                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                    📤 Export CSV
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="border-radius: 12px; font-size: 0.85rem;">
-                                    <li><a class="dropdown-item py-2" href="javascript:void(0)" onclick="exportCSV('transactions')">📜 ส่งออกประวัติรายการ (Transactions)</a></li>
-                                    <li><a class="dropdown-item py-2" href="javascript:void(0)" onclick="exportCSV('holdings')">📊 ส่งออกพอร์ตหุ้นปัจจุบัน (Holdings)</a></li>
-                                    <li><a class="dropdown-item py-2" href="javascript:void(0)" onclick="exportCSV('tax')">💰 ส่งออกรายงานปันผล & ภาษี 15% (Tax Report)</a></li>
-                                </ul>
-                            </div>
                             <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="clearAllData()">🗑️ ล้างข้อมูลทั้งหมด</button>
                         </div>
                     </div>
@@ -7144,7 +7271,9 @@
                 autoSwitchPrice: (localStorage.getItem('myAutoSwitchPrice') !== 'false'),
                 privacyMode: (localStorage.getItem('myPrivacyMode') === 'true'),
                 holdingsViewMode: localStorage.getItem('myHoldingsViewMode') || 'GROUPED',
-                holdingsPageSize: localStorage.getItem('myHoldingsPageSize') || 'ALL'
+                holdingsPageSize: localStorage.getItem('myHoldingsPageSize') || 'ALL',
+                cashBalance: JSON.parse(localStorage.getItem('myCashBalance') || '{"usd":0,"thb":0}'),
+                historySnapshots: JSON.parse(localStorage.getItem('myPortfolioHistorySnapshots') || '[]')
             };
             const jsonStr = JSON.stringify(backupData, null, 2);
             const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
@@ -7156,6 +7285,9 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            localStorage.setItem('myLastBackupTime', new Date().toISOString());
+            if (typeof checkBackupReminder === 'function') checkBackupReminder();
+            if (typeof showNotification === 'function') showNotification('💾 สำรองข้อมูล JSON เรียบร้อยแล้ว!');
             
             // Show toast or alert
             console.log("Portfolio backup exported successfully:", backupData);
@@ -7248,6 +7380,16 @@
                         localStorage.setItem('myPrivacyMode', data.privacyMode ? 'true' : 'false');
                         if (typeof updatePrivacyBtnUI === 'function') updatePrivacyBtnUI(data.privacyMode);
                     }
+                    if (data.cashBalance && typeof data.cashBalance === 'object') {
+                        localStorage.setItem('myCashBalance', JSON.stringify({
+                            usd: Number(data.cashBalance.usd) || 0,
+                            thb: Number(data.cashBalance.thb) || 0
+                        }));
+                    }
+                    if (data.historySnapshots && Array.isArray(data.historySnapshots)) {
+                        localStorage.setItem('myPortfolioHistorySnapshots', JSON.stringify(data.historySnapshots));
+                    }
+                    localStorage.setItem('myLastBackupTime', new Date().toISOString());
 
                     activePortfolioId = data.activePortfolioId || 'ALL';
                     localStorage.setItem('myActivePortfolioId', activePortfolioId);
@@ -7260,6 +7402,8 @@
                     if (typeof renderTechWatchlist === 'function') renderTechWatchlist();
                     if (typeof renderPreMarketMoversCard === 'function') renderPreMarketMoversCard();
                     if (typeof renderDividends === 'function') renderDividends();
+                    if (typeof renderCashBalanceWidget === 'function') renderCashBalanceWidget();
+                    if (typeof checkBackupReminder === 'function') checkBackupReminder();
 
                     alert("🎉 กู้คืนข้อมูลพอร์ตและประวัติทั้งหมดสำเร็จ 100% เรียบร้อยครับ!");
                 } catch (err) {
@@ -8521,29 +8665,56 @@
         };
 
         const dividendScheduleDatabase = {
-            'JEPI': { name: 'JPMorgan Equity Premium Income ETF', divPerShare: 4.25, yieldPct: 7.3, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 6 },
-            'JEPQ': { name: 'JPMorgan Nasdaq Equity Premium Income ETF', divPerShare: 5.40, yieldPct: 9.2, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 6 },
-            'SCHD': { name: 'Schwab US Dividend Equity ETF', divPerShare: 2.75, yieldPct: 3.4, months: [3,6,9,12], exDay: 20, payDay: 26 },
-            'SPYD': { name: 'SPDR Portfolio S&P 500 High Dividend ETF', divPerShare: 1.88, yieldPct: 4.3, months: [3,6,9,12], exDay: 20, payDay: 25 },
-            'VOO':  { name: 'Vanguard S&P 500 ETF', divPerShare: 6.85, yieldPct: 1.3, months: [3,6,9,12], exDay: 25, payDay: 30 },
-            'VTI':  { name: 'Vanguard Total Stock Market ETF', divPerShare: 3.75, yieldPct: 1.35, months: [3,6,9,12], exDay: 24, payDay: 29 },
+            'JEPI': { name: 'JPMorgan Equity Premium Income ETF', divPerShare: 4.25, yieldPct: 7.5, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 6 },
+            'JEPQ': { name: 'JPMorgan Nasdaq Equity Premium Income ETF', divPerShare: 5.40, yieldPct: 10.0, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 6 },
+            'SCHD': { name: 'Schwab US Dividend Equity ETF', divPerShare: 1.06, yieldPct: 3.5, months: [3,6,9,12], exDay: 20, payDay: 26 },
+            'SPYD': { name: 'SPDR Portfolio S&P 500 High Dividend ETF', divPerShare: 1.92, yieldPct: 4.2, months: [3,6,9,12], exDay: 20, payDay: 25 },
+            'VOO':  { name: 'Vanguard S&P 500 ETF', divPerShare: 6.95, yieldPct: 1.3, months: [3,6,9,12], exDay: 25, payDay: 30 },
+            'VTI':  { name: 'Vanguard Total Stock Market ETF', divPerShare: 3.80, yieldPct: 1.3, months: [3,6,9,12], exDay: 24, payDay: 29 },
+            'VXUS': { name: 'Vanguard Total International Stock', divPerShare: 2.35, yieldPct: 3.0, months: [3,6,9,12], exDay: 20, payDay: 26 },
+            'GRID': { name: 'First Trust Smart Grid Infrastructure ETF', divPerShare: 1.95, yieldPct: 1.2, months: [3,6,9,12], exDay: 22, payDay: 28 },
+            'SPMO': { name: 'Invesco S&P 500 Momentum ETF', divPerShare: 0.72, yieldPct: 0.6, months: [3,6,9,12], exDay: 20, payDay: 27 },
+            'XLV':  { name: 'Health Care Select Sector SPDR', divPerShare: 2.65, yieldPct: 1.5, months: [3,6,9,12], exDay: 21, payDay: 27 },
             'SPY':  { name: 'SPDR S&P 500 ETF Trust', divPerShare: 7.15, yieldPct: 1.25, months: [3,6,9,12], exDay: 18, payDay: 28 },
-            'QQQ':  { name: 'Invesco QQQ Trust', divPerShare: 2.65, yieldPct: 0.55, months: [4,7,10,12], exDay: 20, payDay: 28 },
-            'QQQM': { name: 'Invesco NASDAQ 100 ETF', divPerShare: 1.85, yieldPct: 0.55, months: [4,7,10,12], exDay: 20, payDay: 28 },
-            'AAPL': { name: 'Apple Inc.', divPerShare: 1.00, yieldPct: 0.5, months: [2,5,8,11], exDay: 10, payDay: 15 },
-            'MSFT': { name: 'Microsoft Corporation', divPerShare: 3.30, yieldPct: 0.7, months: [2,5,8,11], exDay: 14, payDay: 12 },
-            'NVDA': { name: 'NVIDIA Corporation', divPerShare: 0.16, yieldPct: 0.08, months: [3,6,9,12], exDay: 11, payDay: 27 },
-            'GOOGL':{ name: 'Alphabet Inc. Cl A', divPerShare: 0.80, yieldPct: 0.45, months: [3,6,9,12], exDay: 9, payDay: 16 },
-            'O':    { name: 'Realty Income Corporation', divPerShare: 3.15, yieldPct: 5.1, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 15 },
+            'QQQ':  { name: 'Invesco QQQ Trust', divPerShare: 2.65, yieldPct: 0.55, months: [3,6,9,12], exDay: 20, payDay: 28 },
+            'QQQM': { name: 'Invesco NASDAQ 100 ETF', divPerShare: 1.45, yieldPct: 0.6, months: [3,6,9,12], exDay: 20, payDay: 28 },
+            'AAPL': { name: 'Apple Inc.', divPerShare: 1.04, yieldPct: 0.4, months: [2,5,8,11], exDay: 10, payDay: 15 },
+            'MSFT': { name: 'Microsoft Corporation', divPerShare: 3.32, yieldPct: 0.75, months: [2,5,8,11], exDay: 14, payDay: 12 },
+            'NVDA': { name: 'NVIDIA Corporation', divPerShare: 0.04, yieldPct: 0.03, months: [3,6,9,12], exDay: 11, payDay: 27 },
+            'GOOGL':{ name: 'Alphabet Inc. Cl A', divPerShare: 0.80, yieldPct: 0.35, months: [3,6,9,12], exDay: 9, payDay: 16 },
+            'BRK.B':{ name: 'Berkshire Hathaway Inc. Class B', divPerShare: 0.00, yieldPct: 0.0, months: [], exDay: null, payDay: null },
+            'O':    { name: 'Realty Income Corporation', divPerShare: 3.16, yieldPct: 5.4, months: [1,2,3,4,5,6,7,8,9,10,11,12], exDay: 1, payDay: 15 },
             'KO':   { name: 'The Coca-Cola Company', divPerShare: 1.94, yieldPct: 3.1, months: [3,6,9,11], exDay: 14, payDay: 1 },
             'PEP':  { name: 'PepsiCo Inc.', divPerShare: 5.42, yieldPct: 3.2, months: [3,6,9,12], exDay: 6, payDay: 30 },
             'TSM':  { name: 'Taiwan Semiconductor ADR', divPerShare: 2.45, yieldPct: 1.4, months: [3,6,9,12], exDay: 12, payDay: 10 },
             'LLY':  { name: 'Eli Lilly and Company', divPerShare: 5.20, yieldPct: 0.7, months: [2,5,8,11], exDay: 15, payDay: 10 },
-            'XLV':  { name: 'Health Care Select Sector SPDR', divPerShare: 2.65, yieldPct: 1.6, months: [3,6,9,12], exDay: 21, payDay: 27 },
-            'VXUS': { name: 'Vanguard Total International Stock', divPerShare: 2.65, yieldPct: 3.1, months: [3,6,9,12], exDay: 20, payDay: 26 },
-            'SMH':  { name: 'VanEck Semiconductor ETF', divPerShare: 3.80, yieldPct: 0.6, months: [12], exDay: 20, payDay: 26 },
-            'SOXX': { name: 'iShares Semiconductor ETF', divPerShare: 4.10, yieldPct: 0.7, months: [3,6,9,12], exDay: 22, payDay: 27 }
+            'SMH':  { name: 'VanEck Semiconductor ETF', divPerShare: 1.20, yieldPct: 0.5, months: [12], exDay: 20, payDay: 26 },
+            'SOXX': { name: 'iShares Semiconductor ETF', divPerShare: 1.75, yieldPct: 0.7, months: [3,6,9,12], exDay: 22, payDay: 27 }
         };
+
+        window.mergeLiveDividendData = function(liveDivs) {
+            if (!liveDivs || typeof liveDivs !== 'object') return;
+            for (const [rawTk, info] of Object.entries(liveDivs)) {
+                if (!info || typeof info !== 'object') continue;
+                const tk = rawTk.toUpperCase().trim();
+                const existing = dividendScheduleDatabase[tk] || {};
+                const months = (Array.isArray(info.months) && info.months.length > 0) ? info.months : (existing.months || []);
+                dividendScheduleDatabase[tk] = {
+                    name: existing.name || (typeof stockNames === 'object' && stockNames[tk]) || tk,
+                    divPerShare: (typeof info.divPerShare === 'number') ? info.divPerShare : (existing.divPerShare || 0),
+                    yieldPct: (typeof info.yieldPct === 'number') ? info.yieldPct : (existing.yieldPct || 0),
+                    months: months,
+                    exDay: info.exDay || existing.exDay || 15,
+                    payDay: info.payDay || existing.payDay || 25,
+                    lastExDate: info.lastExDate || existing.lastExDate || null,
+                    isLive: true
+                };
+            }
+        };
+        try {
+            const cachedLiveDivs = JSON.parse(localStorage.getItem('myLiveDividends') || 'null');
+            if (cachedLiveDivs) mergeLiveDividendData(cachedLiveDivs);
+        } catch(e) {}
 
         window.openDividendModal = function() {
             const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('dividendModal'));
@@ -10887,9 +11058,23 @@
                                 }
                                 localStorage.setItem('myExtendedHoursPrices', JSON.stringify(extendedHoursPrices));
                             }
+                            if (data.dividends && typeof data.dividends === 'object' && typeof mergeLiveDividendData === 'function') {
+                                mergeLiveDividendData(data.dividends);
+                                localStorage.setItem('myLiveDividends', JSON.stringify(data.dividends));
+                            }
+                            if (data.earnings && Array.isArray(data.earnings) && data.earnings.length > 0 && typeof mergeLiveEarningsData === 'function') {
+                                mergeLiveEarningsData(data.earnings);
+                                localStorage.setItem('myLiveEarnings', JSON.stringify(data.earnings));
+                            }
+                            if (data.sp500_history && Array.isArray(data.sp500_history) && data.sp500_history.length > 0) {
+                                window.sp500HistoryData = data.sp500_history;
+                                localStorage.setItem('mySp500History', JSON.stringify(data.sp500_history));
+                            }
                             localStorage.setItem('myPortfolioPrices', JSON.stringify(marketPrices));
                             if (typeof updateSummaryAndChart === 'function') updateSummaryAndChart();
                             if (typeof renderHoldingsTable === 'function') renderHoldingsTable();
+                            if (typeof renderDividends === 'function') { try { renderDividends(); } catch(e) {} }
+                            if (typeof renderPerformanceBenchmarkChart === 'function') { try { renderPerformanceBenchmarkChart(); } catch(e) {} }
                             if (typeof renderTechWatchlist === 'function') {
                                 try {
                                     renderTechWatchlist();
@@ -11914,18 +12099,11 @@
             const globalBtn = document.getElementById('btnGlobalSystemUpdate');
             const globalIcon = document.getElementById('globalUpdateIcon');
             const globalText = document.getElementById('globalUpdateText');
-            
-            const priceBtn = document.getElementById('btnUpdateAllPrices');
-            const priceIcon = document.getElementById('btnUpdateIcon');
-            const priceText = document.getElementById('btnUpdateText');
             const badge = document.getElementById('lastUpdatedBadge');
 
             if (globalBtn) globalBtn.disabled = true;
-            if (priceBtn) priceBtn.disabled = true;
             if (globalIcon) globalIcon.innerText = '⏳';
             if (globalText) globalText.innerText = 'กำลังอัปเดตทั้งระบบ...';
-            if (priceIcon) priceIcon.innerText = '⏳';
-            if (priceText) priceText.innerText = 'กำลังอัปเดต...';
             if (badge) {
                 badge.innerText = '(กำลังอัปเดตทุกระบบ...)';
                 badge.className = 'badge bg-warning bg-opacity-10 text-warning border border-warning py-1 px-2';
@@ -12042,8 +12220,6 @@
 
                 if (globalIcon) globalIcon.innerText = '✅';
                 if (globalText) globalText.innerText = 'อัปเดตครบแล้ว!';
-                if (priceIcon) priceIcon.innerText = '✅';
-                if (priceText) priceText.innerText = 'ดึงราคา & เรทเงินล่าสุด';
 
                 if (isManual && typeof showNotification === 'function') {
                     showNotification(`⚡ อัปเดตครบทุกระบบแล้ว! (${timeStr} น. ทั้งข่าว, ราคาหุ้น, Market Overview, ดัชนี)`);
@@ -12052,9 +12228,7 @@
                 setTimeout(() => {
                     if (globalIcon) globalIcon.innerText = '⚡';
                     if (globalText) globalText.innerText = 'อัปเดตทั้งระบบ';
-                    if (priceIcon) priceIcon.innerText = '🔄';
                     if (globalBtn) globalBtn.disabled = false;
-                    if (priceBtn) priceBtn.disabled = false;
                 }, 2500);
 
             } catch (err) {
@@ -12068,10 +12242,7 @@
                 setTimeout(() => {
                     if (globalIcon) globalIcon.innerText = '⚡';
                     if (globalText) globalText.innerText = 'อัปเดตทั้งระบบ';
-                    if (priceIcon) priceIcon.innerText = '🔄';
-                    if (priceText) priceText.innerText = 'ดึงราคา & เรทเงินล่าสุด';
                     if (globalBtn) globalBtn.disabled = false;
-                    if (priceBtn) priceBtn.disabled = false;
                 }, 2500);
             }
         };
@@ -12079,17 +12250,6 @@
         window.updateAllPricesAndFx = async function(isManual = true) {
             return await window.triggerFullSystemUpdate(isManual);
         };
-
-        window.refreshTechnicalData = async function() {
-            return await window.triggerFullSystemUpdate(true);
-        };
-
-        const _pBtn = document.getElementById('btnUpdateAllPrices');
-        if (_pBtn) {
-            _pBtn.addEventListener('click', function() {
-                window.updateAllPricesAndFx(true);
-            });
-        }
 
         function sortTransactions() { transactions = (transactions || []).filter(t => t && typeof t === 'object'); transactions.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0)); }
 
@@ -12655,27 +12815,8 @@
                 ? transactions
                 : transactions.filter(t => (t.portfolio || 'core') === activePortfolioId);
 
-            // MODE: 12-Month Forward Dividend Forecast & Monthly Passive Income
+            // MODE: 12-Month Forward Dividend Forecast & Monthly Passive Income (Unified with dividendScheduleDatabase)
             if (divViewMode === 'FORECAST') {
-                const annualDivRates = {
-                    'JEPI': { divPerShare: 4.25, months: [1,2,3,4,5,6,7,8,9,10,11,12] },
-                    'JEPQ': { divPerShare: 5.40, months: [1,2,3,4,5,6,7,8,9,10,11,12] },
-                    'SCHD': { divPerShare: 2.75, months: [3,6,9,12] },
-                    'VOO':  { divPerShare: 6.85, months: [3,6,9,12] },
-                    'VTI':  { divPerShare: 3.75, months: [3,6,9,12] },
-                    'SPY':  { divPerShare: 7.15, months: [3,6,9,12] },
-                    'QQQ':  { divPerShare: 2.65, months: [4,7,10,12] },
-                    'QQQM': { divPerShare: 1.85, months: [4,7,10,12] },
-                    'AAPL': { divPerShare: 1.00, months: [2,5,8,11] },
-                    'MSFT': { divPerShare: 3.30, months: [3,6,9,12] },
-                    'NVDA': { divPerShare: 0.16, months: [3,6,9,12] },
-                    'GOOGL':{ divPerShare: 0.80, months: [3,6,9,12] },
-                    'O':    { divPerShare: 3.15, months: [1,2,3,4,5,6,7,8,9,10,11,12] },
-                    'KO':   { divPerShare: 1.94, months: [4,7,10,12] },
-                    'PEP':  { divPerShare: 5.42, months: [1,3,6,9] },
-                    'TSM':  { divPerShare: 2.45, months: [1,4,7,10] }
-                };
-
                 let holdings = {};
                 currentTxns.forEach(t => {
                     if (t.type === 'DEPOSIT' || t.type === 'WITHDRAW') return;
@@ -12706,14 +12847,16 @@
                 for (let ticker in holdings) {
                     let s = holdings[ticker].shares;
                     if (s > 0.0001) {
-                        let rateInfo = annualDivRates[ticker];
-                        let divPerShareAnnual = rateInfo ? rateInfo.divPerShare : 0;
-                        let payMonths = rateInfo ? rateInfo.months : [3, 6, 9, 12];
+                        const cleanTk = ticker.toUpperCase().trim();
+                        const rateInfo = dividendScheduleDatabase[cleanTk] || dividendScheduleDatabase[cleanTk.replace('-', '.')] || dividendScheduleDatabase[cleanTk.replace('.', '-')];
+                        let divPerShareAnnual = rateInfo ? Number(rateInfo.divPerShare || 0) : 0;
+                        let payMonths = (rateInfo && Array.isArray(rateInfo.months)) ? rateInfo.months : [3, 6, 9, 12];
 
                         if (!rateInfo) {
                             let curP = marketPrices[ticker] || (holdings[ticker].costUSD / s);
-                            divPerShareAnnual = curP * 0.02;
+                            divPerShareAnnual = curP * 0.015;
                         }
+                        if (divPerShareAnnual <= 0 || payMonths.length === 0) continue;
 
                         let payoutPerPeriod = (divPerShareAnnual * s) / payMonths.length;
                         let netPayoutPerPeriodUSD = payoutPerPeriod * 0.85;
@@ -13303,9 +13446,6 @@
             const bgColors = ['#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#ef4444', '#10b981', '#64748b'];
             let keys = Object.keys(groupTotals);
             
-            let noDataEl = document.getElementById('noDataText');
-            if(noDataEl) noDataEl.style.display = keys.length > 0 ? 'none' : 'block';
-            
             let legendHTML = '';
             let barsHTML = '';
             
@@ -13415,10 +13555,237 @@
             renderPerformanceChart();
             renderDividends();
             renderPortfolioCards();
+            if (typeof recordDailyPortfolioSnapshot === 'function') {
+                try { recordDailyPortfolioSnapshot(); } catch(e) {}
+            }
+            if (typeof renderPerformanceBenchmarkChart === 'function') {
+                try { renderPerformanceBenchmarkChart(); } catch(e) {}
+            }
+            if (typeof renderCashBalanceWidget === 'function') {
+                try { renderCashBalanceWidget(); } catch(e) {}
+            }
             if (typeof renderOverviewDashboard === 'function') {
                 try { renderOverviewDashboard(); } catch(e) {}
             }
         }
+
+        // =====================================================================
+        // MODULE: PORTFOLIO PERFORMANCE VS S&P 500 BENCHMARK (Auto Daily Snapshot)
+        // =====================================================================
+        let portfolioBenchmarkChartInstance = null;
+        let currentBenchmarkRange = '3M';
+        window.sp500HistoryData = [];
+        try {
+            window.sp500HistoryData = JSON.parse(localStorage.getItem('mySp500History') || '[]');
+        } catch(e) { window.sp500HistoryData = []; }
+
+        window.setBenchmarkRange = function(range) {
+            currentBenchmarkRange = range;
+            ['1M', '3M', '6M', 'ALL'].forEach(r => {
+                const btn = document.getElementById('btnBenchRange' + r);
+                if (btn) btn.classList.toggle('active', r === range);
+            });
+            renderPerformanceBenchmarkChart();
+        };
+
+        window.recordDailyPortfolioSnapshot = function() {
+            if (typeof calcPortfolioMetrics !== 'function') return;
+            const m = calcPortfolioMetrics('ALL');
+            if (!m || m.totalMktUSD <= 0) return;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            const spPrice = (typeof marketIndices === 'object' && marketIndices['^GSPC'] && marketIndices['^GSPC'].price)
+                ? Number(marketIndices['^GSPC'].price)
+                : (window.sp500HistoryData.length > 0 ? window.sp500HistoryData[window.sp500HistoryData.length - 1].close : null);
+
+            let snaps = [];
+            try { snaps = JSON.parse(localStorage.getItem('myPortfolioHistorySnapshots') || '[]'); } catch(e) { snaps = []; }
+            if (!Array.isArray(snaps)) snaps = [];
+
+            const returnPct = m.totalCostUSD > 0 ? Number((((m.totalMktUSD - m.totalCostUSD) / m.totalCostUSD) * 100).toFixed(2)) : 0;
+            const entry = {
+                date: todayStr,
+                mktUSD: Number(m.totalMktUSD.toFixed(2)),
+                costUSD: Number(m.totalCostUSD.toFixed(2)),
+                mktTHB: Number(m.totalMktTHB.toFixed(2)),
+                retPct: returnPct,
+                sp500: spPrice
+            };
+
+            const existingIdx = snaps.findIndex(s => s && s.date === todayStr);
+            if (existingIdx >= 0) snaps[existingIdx] = entry;
+            else snaps.push(entry);
+
+            snaps.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            if (snaps.length > 730) snaps = snaps.slice(-730);
+            localStorage.setItem('myPortfolioHistorySnapshots', JSON.stringify(snaps));
+        };
+
+        window.renderPerformanceBenchmarkChart = function() {
+            const canvas = document.getElementById('portfolioBenchmarkChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+
+            let snaps = [];
+            try { snaps = JSON.parse(localStorage.getItem('myPortfolioHistorySnapshots') || '[]'); } catch(e) { snaps = []; }
+            if (!Array.isArray(snaps)) snaps = [];
+
+            const mAll = (typeof calcPortfolioMetrics === 'function') ? calcPortfolioMetrics('ALL') : null;
+            const currentRetPct = (mAll && mAll.totalCostUSD > 0) ? ((mAll.totalMktUSD - mAll.totalCostUSD) / mAll.totalCostUSD) * 100 : 0;
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            // Build S&P 500 lookup map from prices.json sp500_history
+            const spHist = Array.isArray(window.sp500HistoryData) ? window.sp500HistoryData : [];
+            const spMap = {};
+            spHist.forEach(pt => { if (pt && pt.date && pt.close > 0) spMap[pt.date] = pt.close; });
+            const liveSp = (typeof marketIndices === 'object' && marketIndices['^GSPC']?.price) ? Number(marketIndices['^GSPC'].price) : null;
+            if (liveSp) spMap[todayStr] = liveSp;
+
+            let labels = [];
+            let portSeries = [];
+            let spSeries = [];
+            let modeDesc = '';
+
+            const cutoff = new Date();
+            if (currentBenchmarkRange === '1M') cutoff.setMonth(cutoff.getMonth() - 1);
+            else if (currentBenchmarkRange === '3M') cutoff.setMonth(cutoff.getMonth() - 3);
+            else if (currentBenchmarkRange === '6M') cutoff.setMonth(cutoff.getMonth() - 6);
+            else cutoff.setFullYear(cutoff.getFullYear() - 5);
+            const cutoffStr = cutoff.toISOString().split('T')[0];
+
+            if (snaps.length >= 3) {
+                // Use real recorded daily snapshots
+                const filtered = snaps.filter(s => s.date >= cutoffStr);
+                const useList = filtered.length >= 2 ? filtered : snaps;
+                const basePortRet = useList[0].retPct || 0;
+                const baseSp = useList[0].sp500 || spMap[useList[0].date] || (spHist.find(x => x.date >= useList[0].date)?.close) || null;
+                let lastKnownSp = baseSp;
+
+                useList.forEach(s => {
+                    labels.push(s.date.slice(5));
+                    portSeries.push(Number(((s.retPct || 0) - basePortRet).toFixed(2)));
+                    const spVal = s.sp500 || spMap[s.date] || lastKnownSp;
+                    if (spVal) lastKnownSp = spVal;
+                    if (baseSp && spVal) {
+                        spSeries.push(Number((((spVal - baseSp) / baseSp) * 100).toFixed(2)));
+                    } else {
+                        spSeries.push(null);
+                    }
+                });
+                modeDesc = `บันทึกข้อมูลจริงอัตโนมัติ ${snaps.length} วัน (เปรียบเทียบแบบ % สะสมในช่วง ${currentBenchmarkRange})`;
+            } else if (spHist.length >= 5) {
+                // Bootstrap mode: show real S&P 500 historical curve + portfolio trajectory from first txn to today
+                const filteredSp = spHist.filter(p => p.date >= cutoffStr);
+                const useSp = filteredSp.length >= 2 ? filteredSp : spHist;
+                const baseSp = useSp[0].close;
+                const totalPts = useSp.length;
+                useSp.forEach((p, idx) => {
+                    labels.push(p.date.slice(5));
+                    spSeries.push(Number((((p.close - baseSp) / baseSp) * 100).toFixed(2)));
+                    // Smooth interpolation to current portfolio P/L% until 3+ real daily snapshots accumulate
+                    const prog = totalPts > 1 ? (idx / (totalPts - 1)) : 1;
+                    portSeries.push(Number((currentRetPct * prog).toFixed(2)));
+                });
+                modeDesc = `บันทึก Snapshot อัตโนมัติแล้ว ${snaps.length} วัน (แสดงกราฟ S&P 500 จริงควบคู่ผลตอบแทนปัจจุบัน — จะละเอียดรายวันอัตโนมัติเมื่อเปิดใช้งานต่อเนื่อง)`;
+            } else {
+                // Minimal fallback before first prices.json sp500_history sync
+                const sortedTxns = [...transactions].filter(t => t && t.date).sort((a,b) => a.date.localeCompare(b.date));
+                const startDate = sortedTxns.length > 0 ? sortedTxns[0].date : todayStr;
+                labels = [startDate.slice(5), todayStr.slice(5)];
+                portSeries = [0, Number(currentRetPct.toFixed(2))];
+                const spDayChg = (typeof marketIndices === 'object' && marketIndices['^GSPC']?.changePct) ? Number(marketIndices['^GSPC'].changePct) : 0;
+                spSeries = [0, spDayChg];
+                modeDesc = `บันทึก Snapshot อัตโนมัติแล้ว ${snaps.length} วัน (รอซิงค์ประวัติ S&P 500 จาก GitHub Actions)`;
+            }
+
+            const lastPort = portSeries.length > 0 ? portSeries[portSeries.length - 1] : 0;
+            const validSp = spSeries.filter(v => v !== null && !isNaN(v));
+            const lastSp = validSp.length > 0 ? validSp[validSp.length - 1] : 0;
+            const alpha = Number((lastPort - lastSp).toFixed(2));
+
+            const portTxt = document.getElementById('benchmarkPortRetText');
+            const spTxt = document.getElementById('benchmarkSpRetText');
+            const alphaBadge = document.getElementById('benchmarkAlphaBadge');
+            const subEl = document.getElementById('benchmarkSubtitle');
+
+            if (portTxt) {
+                portTxt.textContent = `พอร์ต: ${lastPort >= 0 ? '+' : ''}${lastPort.toFixed(2)}%`;
+                portTxt.className = `fw-bold ${lastPort >= 0 ? 'text-success' : 'text-danger'}`;
+            }
+            if (spTxt) {
+                spTxt.textContent = `S&P 500: ${lastSp >= 0 ? '+' : ''}${lastSp.toFixed(2)}%`;
+            }
+            if (alphaBadge) {
+                const isBeat = alpha >= 0;
+                alphaBadge.textContent = `${isBeat ? '🏆 ชนะตลาด' : '📉 ตามหลังตลาด'} ${alpha >= 0 ? '+' : ''}${alpha.toFixed(2)}%`;
+                alphaBadge.className = `badge rounded-pill border ${isBeat ? 'bg-success-subtle text-success border-success-subtle' : 'bg-danger-subtle text-danger border-danger-subtle'}`;
+            }
+            if (subEl) subEl.textContent = modeDesc;
+
+            const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+            const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+            if (portfolioBenchmarkChartInstance) {
+                portfolioBenchmarkChartInstance.destroy();
+                portfolioBenchmarkChartInstance = null;
+            }
+            portfolioBenchmarkChartInstance = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'พอร์ตของคุณ (%)',
+                            data: portSeries,
+                            borderColor: lastPort >= 0 ? '#10b981' : '#ef4444',
+                            backgroundColor: lastPort >= 0 ? 'rgba(16, 185, 129, 0.10)' : 'rgba(239, 68, 68, 0.10)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: labels.length <= 15 ? 3 : 0,
+                            pointHoverRadius: 5
+                        },
+                        {
+                            label: 'S&P 500 (%)',
+                            data: spSeries,
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 4],
+                            fill: false,
+                            tension: 0.3,
+                            pointRadius: 0,
+                            pointHoverRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            align: 'end',
+                            labels: { boxWidth: 12, font: { size: 11 }, color: tickColor }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? '+' : ''}${ctx.parsed.y.toFixed(2)}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 8, font: { size: 10 } } },
+                        y: {
+                            grid: { color: gridColor },
+                            ticks: { color: tickColor, font: { size: 10 }, callback: (v) => (v >= 0 ? '+' : '') + v + '%' }
+                        }
+                    }
+                }
+            });
+        };
 
         // --- HOLDINGS TABLE HYBRID SYSTEM (Tabs, Grouped / Collapsible, Pagination) ---
         let holdingsFilterGroup = 'ALL';
@@ -15526,17 +15893,7 @@
 
                 // Momentum 6 timeframes in micro-grid
                 const m = item.mom;
-                function momBox(lbl, val) {
-                    const p = val >= 0;
-                    const c = p ? '#059669' : '#dc2626';
-                    const s = p ? '+' : '';
-                    return `
-                        <div class="mom-col text-center px-1">
-                            <div class="mom-lbl">${lbl}</div>
-                            <div class="mom-val" style="color: ${c};">${s}${val.toFixed(1)}%</div>
-                        </div>
-                    `;
-                }
+                const momBox = renderMomBox;
 
                 html += `
                     <tr onclick="openTechnicalForTicker('${item.ticker}')">
@@ -16005,17 +16362,7 @@
 
                 // Momentum 6 timeframes in micro-grid
                 const m = item.mom;
-                function momBox(lbl, val) {
-                    const p = val >= 0;
-                    const c = p ? '#059669' : '#dc2626';
-                    const s = p ? '+' : '';
-                    return `
-                        <div class="mom-col text-center px-1">
-                            <div class="mom-lbl">${lbl}</div>
-                            <div class="mom-val" style="color: ${c};">${s}${val.toFixed(1)}%</div>
-                        </div>
-                    `;
-                }
+                const momBox = renderMomBox;
 
                 html += `
                     <tr onclick="openTechnicalForTicker('${item.ticker}')">
@@ -16942,22 +17289,6 @@
             }
         };
 
-        window.refreshMarketOverviewData = async function(showToast) {
-            const btn = document.getElementById('btnRefreshMarketOverview');
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '⏳ กำลังดึงสด...';
-            }
-            try {
-                await window.triggerFullSystemUpdate(true);
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '🔄 รีเฟรชข้อมูล';
-                }
-            }
-        };
-
         window.renderMarketOverview = function() {
             switchMarketSubView(currentMarketSubView);
         };
@@ -17270,14 +17601,76 @@
             { date: '2026-10-30', ticker: 'XOM', name: 'Exxon Mobil Corp.', time: 'BMO', sector: 'energy', revAct: 90.02, revEst: 93.98, revSurprise: -4.21, epsAct: 1.92, epsEst: 1.88, epsSurprise: 2.13, priceChange: -0.5, status: 'UPCOMING' },
             { date: '2026-10-30', ticker: 'CVX', name: 'Chevron Corporation', time: 'BMO', sector: 'energy', revAct: 50.67, revEst: 48.99, revSurprise: 3.43, epsAct: 2.51, epsEst: 2.43, epsSurprise: 3.29, priceChange: 2.8, status: 'UPCOMING' },
             { date: '2026-10-30', ticker: 'ABBV', name: 'AbbVie Inc.', time: 'BMO', sector: 'health', revAct: 14.46, revEst: 14.28, revSurprise: 1.26, epsAct: 3.00, epsEst: 2.91, epsSurprise: 3.09, priceChange: -0.2, status: 'UPCOMING' },
-            { date: '2026-10-30', ticker: 'CBOE', name: 'Cboe Global Markets', time: 'BMO', sector: 'fin', revAct: 0.53, revEst: 0.52, revSurprise: 1.92, epsAct: 2.22, epsEst: 2.18, epsSurprise: 1.83, priceChange: 1.4, status: 'UPCOMING' },
-            { date: '2026-10-30', ticker: 'AON', name: 'Aon plc', time: 'BMO', sector: 'fin', revAct: 3.72, revEst: 3.65, revSurprise: 1.92, epsAct: 2.72, epsEst: 2.68, epsSurprise: 1.49, priceChange: 1.8, status: 'UPCOMING' }
+            { date: '2026-10-30', ticker: 'CBOE', name: 'Cboe Global Markets', time: 'BMO', sector: 'fin', revAct: 0.53, revEst: 0.52, revSurprise: 1.92, epsAct: 2.22, epsEst: 2.18, epsSurprise: 1.83, priceChange: 1.4, status: 'ANNOUNCED' },
+            { date: '2026-10-30', ticker: 'AON', name: 'Aon plc', time: 'BMO', sector: 'fin', revAct: 3.72, revEst: 3.65, revSurprise: 1.92, epsAct: 2.72, epsEst: 2.68, epsSurprise: 1.49, priceChange: 1.8, status: 'ANNOUNCED' },
+
+            // ธ.ค. 2026 (Q4 / FY Calendar - Auto-merged with live Nasdaq earnings from prices.json)
+            { date: '2026-12-03', ticker: 'CRM', name: 'Salesforce, Inc.', time: 'AMC', sector: 'tech', revAct: null, revEst: 10.20, revSurprise: 0, epsAct: null, epsEst: 2.62, epsSurprise: 0, priceChange: 0, status: 'ANNOUNCED' },
+            { date: '2026-12-09', ticker: 'ORCL', name: 'Oracle Corporation', time: 'AMC', sector: 'tech', revAct: null, revEst: 14.35, revSurprise: 0, epsAct: null, epsEst: 1.48, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-10', ticker: 'ADBE', name: 'Adobe Inc.', time: 'AMC', sector: 'tech', revAct: null, revEst: 5.54, revSurprise: 0, epsAct: null, epsEst: 4.67, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-11', ticker: 'AVGO', name: 'Broadcom Inc.', time: 'AMC', sector: 'tech', revAct: null, revEst: 14.08, revSurprise: 0, epsAct: null, epsEst: 1.39, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-11', ticker: 'COST', name: 'Costco Wholesale Corp.', time: 'AMC', sector: 'defensive', revAct: null, revEst: 62.10, revSurprise: 0, epsAct: null, epsEst: 3.79, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-17', ticker: 'MU', name: 'Micron Technology', time: 'AMC', sector: 'tech', revAct: null, revEst: 8.71, revSurprise: 0, epsAct: null, epsEst: 1.76, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-18', ticker: 'NKE', name: 'Nike, Inc.', time: 'AMC', sector: 'cyclical', revAct: null, revEst: 12.15, revSurprise: 0, epsAct: null, epsEst: 0.65, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2026-12-18', ticker: 'FDX', name: 'FedEx Corporation', time: 'AMC', sector: 'ind', revAct: null, revEst: 22.12, revSurprise: 0, epsAct: null, epsEst: 4.02, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+
+            // ม.ค. - ก.พ. 2027 (Q4 Earnings Season — หุ้นหลัก & หุ้นในพอร์ต)
+            { date: '2027-01-14', ticker: 'JPM', name: 'JPMorgan Chase & Co.', time: 'BMO', sector: 'fin', revAct: null, revEst: 41.80, revSurprise: 0, epsAct: null, epsEst: 4.15, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-15', ticker: 'TSM', name: 'Taiwan Semiconductor', time: 'BMO', sector: 'tech', revAct: null, revEst: 26.50, revSurprise: 0, epsAct: null, epsEst: 2.15, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-21', ticker: 'NFLX', name: 'Netflix, Inc.', time: 'AMC', sector: 'comm', revAct: null, revEst: 10.25, revSurprise: 0, epsAct: null, epsEst: 4.25, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-27', ticker: 'MSFT', name: 'Microsoft Corporation', time: 'AMC', sector: 'tech', revAct: null, revEst: 69.20, revSurprise: 0, epsAct: null, epsEst: 3.15, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-28', ticker: 'META', name: 'Meta Platforms, Inc.', time: 'AMC', sector: 'comm', revAct: null, revEst: 46.80, revSurprise: 0, epsAct: null, epsEst: 6.75, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-28', ticker: 'TSLA', name: 'Tesla, Inc.', time: 'AMC', sector: 'cyclical', revAct: null, revEst: 27.10, revSurprise: 0, epsAct: null, epsEst: 0.76, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-01-29', ticker: 'AAPL', name: 'Apple Inc.', time: 'AMC', sector: 'tech', revAct: null, revEst: 124.50, revSurprise: 0, epsAct: null, epsEst: 2.36, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-02-02', ticker: 'GOOGL', name: 'Alphabet Inc.', time: 'AMC', sector: 'comm', revAct: null, revEst: 96.50, revSurprise: 0, epsAct: null, epsEst: 2.15, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-02-04', ticker: 'AMZN', name: 'Amazon.com, Inc.', time: 'AMC', sector: 'cyclical', revAct: null, revEst: 187.20, revSurprise: 0, epsAct: null, epsEst: 1.52, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-02-24', ticker: 'NVDA', name: 'NVIDIA Corporation', time: 'AMC', sector: 'tech', revAct: null, revEst: 38.50, revSurprise: 0, epsAct: null, epsEst: 0.88, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' },
+            { date: '2027-02-27', ticker: 'BRK.B', name: 'Berkshire Hathaway Inc.', time: 'BMO', sector: 'fin', revAct: null, revEst: 92.40, revSurprise: 0, epsAct: null, epsEst: 4.55, epsSurprise: 0, priceChange: 0, status: 'UPCOMING' }
         ];
 
-        // State variables for Earnings Calendar
-        let currentEarningsYear = 2026;
-        let currentEarningsMonth = 9; // 0-indexed: 9 = October
-        let selectedEarningsDate = '2026-10-12';
+        window.mergeLiveEarningsData = function(liveItems) {
+            if (!Array.isArray(liveItems) || liveItems.length === 0) return;
+            const todayStr = new Date().toISOString().split('T')[0];
+            liveItems.forEach(item => {
+                if (!item || !item.date || !item.ticker) return;
+                const tk = item.ticker.toUpperCase().trim();
+                const idx = earningsCalendarData.findIndex(x => x.date === item.date && x.ticker.toUpperCase() === tk);
+                const normalized = Object.assign({
+                    date: item.date,
+                    ticker: tk,
+                    name: item.name || tk,
+                    time: item.time || 'AMC',
+                    sector: item.sector || 'other',
+                    revAct: item.revAct ?? null,
+                    revEst: item.revEst ?? null,
+                    revSurprise: item.revSurprise || 0,
+                    epsAct: item.epsAct ?? null,
+                    epsEst: item.epsEst ?? null,
+                    epsSurprise: item.epsSurprise || 0,
+                    priceChange: item.priceChange || 0,
+                    status: item.date < todayStr ? 'ANNOUNCED' : 'UPCOMING',
+                    isLive: true
+                }, item);
+                if (idx >= 0) {
+                    earningsCalendarData[idx] = Object.assign({}, earningsCalendarData[idx], normalized);
+                } else {
+                    earningsCalendarData.push(normalized);
+                }
+            });
+            try {
+                if (typeof renderEarningsCalendarView === 'function') renderEarningsCalendarView();
+            } catch(e) {}
+        };
+        try {
+            const cachedLiveEarn = JSON.parse(localStorage.getItem('myLiveEarnings') || 'null');
+            if (Array.isArray(cachedLiveEarn)) mergeLiveEarningsData(cachedLiveEarn);
+        } catch(e) {}
+
+        // State variables for Earnings Calendar (Always dynamic to real today!)
+        const _initTodayEarn = new Date();
+        let currentEarningsYear = _initTodayEarn.getFullYear();
+        let currentEarningsMonth = _initTodayEarn.getMonth();
+        let selectedEarningsDate = `${_initTodayEarn.getFullYear()}-${String(_initTodayEarn.getMonth() + 1).padStart(2, '0')}-${String(_initTodayEarn.getDate()).padStart(2, '0')}`;
         let currentEarningsViewMode = 'CALENDAR'; // 'CALENDAR' | 'LIST'
         let currentEarningsFilter = 'ALL'; // 'ALL' | 'PORTFOLIO' | 'BEAT' | 'MISS'
         let currentEarningsSidebarMode = 'RECENT'; // 'RECENT' | 'DATE'
@@ -17334,18 +17727,10 @@
         }
 
         window.initEarningsCalendar = function() {
-            // Set default date
             const today = new Date();
-            // Default to October 2026 matching screenshot if year is 2026, or current date
-            if (today.getFullYear() === 2026 && today.getMonth() === 9) {
-                currentEarningsYear = 2026;
-                currentEarningsMonth = 9;
-                selectedEarningsDate = '2026-10-12';
-            } else {
-                currentEarningsYear = 2026;
-                currentEarningsMonth = 9;
-                selectedEarningsDate = '2026-10-12';
-            }
+            currentEarningsYear = today.getFullYear();
+            currentEarningsMonth = today.getMonth();
+            selectedEarningsDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
             renderEarningsCalendarView();
         };
 
@@ -17415,10 +17800,11 @@
             }
 
             // 2. Current month days
+            const realToday = new Date();
             for (let d = 1; d <= daysInMonth; d++) {
                 const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 const isSelected = (dateStr === selectedEarningsDate);
-                const isToday = (d === 12 && month === 9 && year === 2026); // Oct 12, 2026 as in screenshot
+                const isToday = (d === realToday.getDate() && month === realToday.getMonth() && year === realToday.getFullYear());
 
                 const rawStocks = earningsCalendarData.filter(x => x.date === dateStr);
                 const stocks = filterEarnings(rawStocks);
@@ -18438,20 +18824,18 @@
                     initEl.value = Math.round(m.totalMktTHB);
                 }
                 if (divEl && (!divEl.dataset.userEdited)) {
-                    // Calculate actual average portfolio dividend yield based on holdings
-                    const annualDivRates = {
-                        'JEPI': 4.25, 'JEPQ': 5.40, 'SCHD': 2.75, 'SPYD': 2.05,
-                        'VOO': 6.85, 'VTI': 3.75, 'VXUS': 1.95, 'SPY': 7.15,
-                        'QQQ': 2.65, 'QQQM': 1.85, 'SPMO': 0.55, 'GRID': 1.65, 'XLV': 2.40,
-                        'AAPL': 1.00, 'MSFT': 3.30, 'NVDA': 0.16, 'GOOGL': 0.80, 'BRK.B': 0
-                    };
+                    // Calculate actual average portfolio dividend yield using unified dividendScheduleDatabase
                     let totalEstDivUSD = 0;
                     for (let tk in globalHoldings) {
                         if (globalHoldings[tk].shares > 0.0001) {
-                            let dps = annualDivRates[tk];
+                            const cleanTk = tk.toUpperCase().trim();
+                            const dbEntry = (typeof dividendScheduleDatabase === 'object')
+                                ? (dividendScheduleDatabase[cleanTk] || dividendScheduleDatabase[cleanTk.replace('-', '.')] || dividendScheduleDatabase[cleanTk.replace('.', '-')])
+                                : null;
+                            let dps = dbEntry ? Number(dbEntry.divPerShare || 0) : undefined;
                             if (dps === undefined) {
                                 let p = (typeof getEffectiveMarketPrice === 'function') ? getEffectiveMarketPrice(tk, 100).price : (marketPrices[tk] || 100);
-                                dps = p * 0.02;
+                                dps = p * 0.015;
                             }
                             totalEstDivUSD += (globalHoldings[tk].shares * dps * 0.85);
                         }
@@ -19920,6 +20304,313 @@
             initCanvasInteractiveEvents();
         }
 
+        // =====================================================================
+        // MODULE: CASH BALANCE TRACKER (USD & THB), BACKUP REMINDER & DIME IMPORT
+        // =====================================================================
+        window.getCashBalance = function() {
+            try {
+                const raw = JSON.parse(localStorage.getItem('myCashBalance') || '{"usd":0,"thb":0}');
+                return { usd: Number(raw.usd) || 0, thb: Number(raw.thb) || 0 };
+            } catch(e) {
+                return { usd: 0, thb: 0 };
+            }
+        };
+
+        window.renderCashBalanceWidget = function() {
+            const cash = getCashBalance();
+            const fx = (typeof liveFxRate === 'number' && liveFxRate > 0) ? liveFxRate : 33.96;
+            const totalCashTHB = (cash.usd * fx) + cash.thb;
+            const mAll = (typeof calcPortfolioMetrics === 'function') ? calcPortfolioMetrics('ALL') : { totalMktTHB: 0 };
+            const netWorthTHB = (mAll.totalMktTHB || 0) + totalCashTHB;
+
+            const elUSD = document.getElementById('cashDisplayUSD');
+            const elTHB = document.getElementById('cashDisplayTHB');
+            const elTot = document.getElementById('cashDisplayTotalTHB');
+            const elNet = document.getElementById('netWorthWithCashBadge');
+
+            if (elUSD) elUSD.textContent = `USD: $${cash.usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (elTHB) elTHB.textContent = `THB: ฿${cash.thb.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (elTot) elTot.textContent = `รวมเงินสด: ฿${totalCashTHB.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            if (elNet) elNet.textContent = `💎 มูลค่าสุทธิรวมเงินสด: ฿${netWorthTHB.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        };
+
+        window.toggleCashEditPanel = function(forceState) {
+            const panel = document.getElementById('cashEditPanel');
+            if (!panel) return;
+            const isHidden = panel.style.display === 'none' || panel.style.cssText.includes('display: none');
+            const show = (typeof forceState === 'boolean') ? forceState : isHidden;
+            if (show) {
+                const cash = getCashBalance();
+                const inU = document.getElementById('inputCashUSD');
+                const inT = document.getElementById('inputCashTHB');
+                if (inU) inU.value = cash.usd;
+                if (inT) inT.value = cash.thb;
+                panel.setAttribute('style', 'display: flex !important;');
+            } else {
+                panel.setAttribute('style', 'display: none !important;');
+            }
+        };
+
+        window.saveCashBalance = function() {
+            const usd = Math.max(0, parseFloat(document.getElementById('inputCashUSD')?.value) || 0);
+            const thb = Math.max(0, parseFloat(document.getElementById('inputCashTHB')?.value) || 0);
+            localStorage.setItem('myCashBalance', JSON.stringify({ usd, thb }));
+            toggleCashEditPanel(false);
+            renderCashBalanceWidget();
+            if (typeof showNotification === 'function') {
+                showNotification(`💵 บันทึกยอดเงินสดแล้ว (USD $${usd.toFixed(2)} | THB ฿${thb.toLocaleString('th-TH')})`);
+            }
+        };
+
+        window.checkBackupReminder = function() {
+            const banner = document.getElementById('backupReminderBanner');
+            const txt = document.getElementById('backupReminderText');
+            if (!banner) return;
+            if (!Array.isArray(transactions) || transactions.length < 3) {
+                banner.setAttribute('style', 'display: none !important; font-size: 0.78rem;');
+                return;
+            }
+            const now = Date.now();
+            const dismissUntil = Number(localStorage.getItem('myBackupReminderSnoozeUntil') || 0);
+            if (dismissUntil > now) {
+                banner.setAttribute('style', 'display: none !important; font-size: 0.78rem;');
+                return;
+            }
+            const lastBackupStr = localStorage.getItem('myLastBackupTime');
+            if (!lastBackupStr) {
+                if (txt) txt.textContent = `คุณมีข้อมูล ${transactions.length} รายการ และยังไม่เคยสำรองไฟล์ JSON — กดสำรองเก็บไว้เพื่อป้องกันข้อมูลสูญหาย`;
+                banner.setAttribute('style', 'display: flex !important; font-size: 0.78rem;');
+                return;
+            }
+            const daysSince = Math.floor((now - new Date(lastBackupStr).getTime()) / 86400000);
+            if (daysSince >= 14) {
+                if (txt) txt.textContent = `ไม่ได้สำรองข้อมูล JSON มาแล้ว ${daysSince} วัน — แนะนำให้สำรองเก็บไว้เพื่อความปลอดภัย`;
+                banner.setAttribute('style', 'display: flex !important; font-size: 0.78rem;');
+            } else {
+                banner.setAttribute('style', 'display: none !important; font-size: 0.78rem;');
+            }
+        };
+
+        window.dismissBackupReminder = function() {
+            const snooze7Days = Date.now() + (7 * 86400000);
+            localStorage.setItem('myBackupReminderSnoozeUntil', String(snooze7Days));
+            const banner = document.getElementById('backupReminderBanner');
+            if (banner) banner.setAttribute('style', 'display: none !important; font-size: 0.78rem;');
+        };
+
+        // --- DIME SMART TEXT / BATCH IMPORT ---
+        let _dimeParsedRows = [];
+
+        window.openDimeSmartImportModal = function() {
+            const sel = document.getElementById('dimeImportDefaultPortfolio');
+            if (sel && Array.isArray(portfolios)) {
+                sel.innerHTML = portfolios.map(p => `<option value="${p.id}" ${(p.id === activePortfolioId) ? 'selected' : ''}>${p.name}</option>`).join('');
+            }
+            const fxEl = document.getElementById('dimeImportDefaultFx');
+            if (fxEl && typeof liveFxRate === 'number' && liveFxRate > 0) {
+                fxEl.value = liveFxRate.toFixed(2);
+            }
+            const ta = document.getElementById('dimeSmartImportTextarea');
+            if (ta) ta.value = '';
+            _dimeParsedRows = [];
+            const wrap = document.getElementById('dimeSmartImportPreviewWrap');
+            if (wrap) wrap.style.display = 'none';
+            const btn = document.getElementById('btnConfirmDimeImport');
+            if (btn) btn.disabled = true;
+
+            const modalEl = document.getElementById('dimeSmartImportModal');
+            if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        };
+
+        window.fillDimeImportExample = function() {
+            const ta = document.getElementById('dimeSmartImportTextarea');
+            if (!ta) return;
+            const today = new Date().toISOString().split('T')[0];
+            ta.value = [
+                `ซื้อ VTI 0.50 หุ้น ราคา $359.90 เรท 33.89`,
+                `${today}, BUY, NVDA, 1.0, 138.81, 33.89`,
+                `ปันผล JEPQ $3.20 ${today}`
+            ].join('\n');
+            parseDimeSmartImportText();
+        };
+
+        function guessPortfolioForTicker(ticker, fallbackPortId) {
+            const tk = (ticker || '').toUpperCase().trim();
+            if (Array.isArray(transactions)) {
+                for (let i = transactions.length - 1; i >= 0; i--) {
+                    if (transactions[i] && (transactions[i].ticker || '').toUpperCase().trim() === tk && transactions[i].portfolio) {
+                        return transactions[i].portfolio;
+                    }
+                }
+            }
+            if (['VTI', 'VXUS', 'VOO', 'SPY'].includes(tk)) return 'core';
+            if (['JEPQ', 'JEPI', 'SCHD', 'SPYD'].includes(tk)) return 'retirement';
+            if (['GRID', 'XLV', 'SPMO', 'QQQ', 'QQQM', 'SMH', 'SOXX'].includes(tk)) return 'satellite';
+            return fallbackPortId || 'stocks';
+        }
+
+        window.parseDimeSmartImportText = function() {
+            const rawText = document.getElementById('dimeSmartImportTextarea')?.value || '';
+            const defaultPort = document.getElementById('dimeImportDefaultPortfolio')?.value || 'core';
+            const defaultFx = parseFloat(document.getElementById('dimeImportDefaultFx')?.value) || (typeof liveFxRate === 'number' ? liveFxRate : 33.89);
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            _dimeParsedRows = [];
+
+            lines.forEach(line => {
+                // Format 1: CSV/TSV style: DATE, TYPE, TICKER, SHARES, PRICE, [FX]
+                if (line.includes(',') || line.includes('\t')) {
+                    const cols = line.split(/[,\t]+/).map(c => c.trim());
+                    if (cols.length >= 4) {
+                        let date = /^\d{4}-\d{2}-\d{2}$/.test(cols[0]) ? cols[0] : todayStr;
+                        let startIdx = /^\d{4}-\d{2}-\d{2}$/.test(cols[0]) ? 1 : 0;
+                        let typeRaw = (cols[startIdx] || '').toUpperCase();
+                        let type = typeRaw.includes('SELL') || typeRaw.includes('ขาย') ? 'SELL'
+                            : (typeRaw.includes('DIV') || typeRaw.includes('ปันผล') ? 'DIVIDEND' : 'BUY');
+                        let ticker = (cols[startIdx + 1] || '').toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+                        let shares = parseFloat((cols[startIdx + 2] || '0').replace(/[^0-9.\-]/g, '')) || 0;
+                        let price = parseFloat((cols[startIdx + 3] || '0').replace(/[^0-9.\-]/g, '')) || 0;
+                        let fx = parseFloat((cols[startIdx + 4] || '').replace(/[^0-9.\-]/g, '')) || defaultFx;
+                        if (type === 'DIVIDEND' && price === 0 && shares > 0) { price = shares; shares = 0; }
+                        if (ticker && ((type === 'DIVIDEND' && price > 0) || (shares > 0 && price > 0))) {
+                            _dimeParsedRows.push({
+                                selected: true, date, type, ticker,
+                                portfolio: guessPortfolioForTicker(ticker, defaultPort),
+                                shares, price, fx
+                            });
+                            return;
+                        }
+                    }
+                }
+
+                // Format 2: Free-text Thai/English (e.g. "ซื้อ VTI 0.5 หุ้น ราคา $359.90 เรท 33.89" or "ปันผล JEPQ $3.20")
+                const upper = line.toUpperCase();
+                let type = 'BUY';
+                if (/ขาย|\bSELL\b/.test(line)) type = 'SELL';
+                else if (/ปันผล|\bDIV(?:IDEND)?\b/.test(line)) type = 'DIVIDEND';
+
+                const dateMatch = line.match(/(20\d{2}-\d{2}-\d{2})/);
+                const date = dateMatch ? dateMatch[1] : todayStr;
+
+                const fxMatch = line.match(/(?:เรท|FX|RATE)[^\d]*(\d{2}(?:\.\d+)?)/i);
+                const fx = fxMatch ? parseFloat(fxMatch[1]) : defaultFx;
+
+                // Remove date & fx tokens before scanning ticker and numbers
+                let cleaned = line.replace(/20\d{2}-\d{2}-\d{2}/g, ' ').replace(/(?:เรท|FX|RATE)[^\d]*\d{2}(?:\.\d+)?/gi, ' ');
+                const tickerMatches = cleaned.match(/\b[A-Z]{1,5}(?:\.[A-Z])?\b/g) || [];
+                const stopWords = new Set(['BUY', 'SELL', 'DIV', 'DIVIDEND', 'USD', 'THB', 'FX', 'AT', 'ON', 'PRICE', 'SHARES']);
+                const ticker = tickerMatches.find(t => !stopWords.has(t));
+                if (!ticker) return;
+
+                const dollarMatch = cleaned.match(/\$\s*(\d+(?:\.\d+)?)/);
+                const nums = (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => !isNaN(n) && n > 0);
+
+                if (type === 'DIVIDEND') {
+                    const divAmt = dollarMatch ? parseFloat(dollarMatch[1]) : (nums[0] || 0);
+                    if (divAmt > 0) {
+                        _dimeParsedRows.push({
+                            selected: true, date, type, ticker,
+                            portfolio: guessPortfolioForTicker(ticker, defaultPort),
+                            shares: 0, price: divAmt, fx
+                        });
+                    }
+                } else {
+                    let price = dollarMatch ? parseFloat(dollarMatch[1]) : 0;
+                    let shares = 0;
+                    if (price > 0) {
+                        shares = nums.find(n => Math.abs(n - price) > 0.00001) || 0;
+                    } else if (nums.length >= 2) {
+                        shares = nums[0];
+                        price = nums[1];
+                    }
+                    if (shares > 0 && price > 0) {
+                        _dimeParsedRows.push({
+                            selected: true, date, type, ticker,
+                            portfolio: guessPortfolioForTicker(ticker, defaultPort),
+                            shares, price, fx
+                        });
+                    }
+                }
+            });
+
+            const wrap = document.getElementById('dimeSmartImportPreviewWrap');
+            const tbody = document.getElementById('dimeSmartImportPreviewBody');
+            const countLbl = document.getElementById('dimeImportCountLabel');
+            const btn = document.getElementById('btnConfirmDimeImport');
+
+            if (_dimeParsedRows.length === 0) {
+                if (wrap) wrap.style.display = 'none';
+                if (btn) btn.disabled = true;
+                return;
+            }
+
+            if (wrap) wrap.style.display = 'block';
+            if (countLbl) countLbl.textContent = `พบ ${_dimeParsedRows.length} รายการที่พร้อมนำเข้า`;
+            if (btn) btn.disabled = false;
+
+            if (tbody) {
+                tbody.innerHTML = _dimeParsedRows.map((r, idx) => {
+                    const portName = (portfolios.find(p => p.id === r.portfolio)?.name) || r.portfolio;
+                    const grossUSD = r.type === 'DIVIDEND' ? r.price : (r.shares * r.price);
+                    const netUSD = r.type === 'DIVIDEND' ? (grossUSD * 0.85) : grossUSD;
+                    const netTHB = netUSD * r.fx;
+                    const typeBadge = r.type === 'BUY' ? '<span class="badge bg-success">BUY</span>'
+                        : (r.type === 'SELL' ? '<span class="badge bg-danger">SELL</span>' : '<span class="badge bg-warning text-dark">DIV</span>');
+                    return `
+                        <tr>
+                            <td><input type="checkbox" class="form-check-input" checked onchange="_dimeParsedRows[${idx}].selected = this.checked"></td>
+                            <td>${r.date}</td>
+                            <td>${typeBadge}</td>
+                            <td class="fw-bold">${r.ticker}</td>
+                            <td><span class="badge bg-light text-dark border">${portName}</span></td>
+                            <td>${r.type === 'DIVIDEND' ? '-' : r.shares}</td>
+                            <td>$${r.price.toFixed(2)}</td>
+                            <td>${r.fx.toFixed(2)}</td>
+                            <td class="fw-bold text-primary">฿${netTHB.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        };
+
+        window.confirmDimeSmartImport = function() {
+            const toImport = _dimeParsedRows.filter(r => r.selected);
+            if (toImport.length === 0) return;
+
+            toImport.forEach(r => {
+                const isDiv = r.type === 'DIVIDEND';
+                const grossUSD = isDiv ? r.price : (r.shares * r.price);
+                const feeUSD = isDiv ? Number((grossUSD * 0.15).toFixed(4)) : 0;
+                const netUSD = isDiv ? Number((grossUSD - feeUSD).toFixed(4)) : Number(grossUSD.toFixed(4));
+                const totalTHB = Number((netUSD * r.fx).toFixed(2));
+                transactions.push({
+                    date: r.date,
+                    type: r.type,
+                    ticker: r.ticker,
+                    portfolio: r.portfolio,
+                    shares: isDiv ? 0 : r.shares,
+                    price: r.price,
+                    fee: feeUSD,
+                    fxRate: r.fx,
+                    totalUSD: netUSD,
+                    totalTHB: totalTHB
+                });
+            });
+
+            if (typeof sortTransactions === 'function') sortTransactions();
+            localStorage.setItem('myPortfolioTxns', JSON.stringify(transactions));
+            if (typeof updateSummaryAndChart === 'function') updateSummaryAndChart();
+            if (typeof renderTable === 'function') renderTable();
+            if (typeof renderPortfolioCards === 'function') renderPortfolioCards();
+
+            const modalEl = document.getElementById('dimeSmartImportModal');
+            if (modalEl) bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+            if (typeof showNotification === 'function') {
+                showNotification(`📱 นำเข้าสำเร็จ ${toImport.length} รายการเข้าสู่พอร์ตเรียบร้อยแล้ว!`);
+            }
+        };
+
         async function initializeApp() { 
             // Initialize Transaction Form date and field states
             const txnDateInp = document.getElementById('txnDate');
@@ -19958,6 +20649,9 @@
             } catch(e) {}
             await renderTable(); 
             autoCalculateDimeFees();
+            if (typeof renderCashBalanceWidget === 'function') renderCashBalanceWidget();
+            if (typeof renderPerformanceBenchmarkChart === 'function') renderPerformanceBenchmarkChart();
+            if (typeof checkBackupReminder === 'function') checkBackupReminder();
             initTechnicalHub();
 
             // Initialize Home News, Market Overview, Sectors, and Earnings Calendar modules
@@ -20941,10 +21635,21 @@
             executeGeminiDeepDive(true);
         };
 
+        function renderMomBox(lbl, val) {
+            const p = val >= 0;
+            const c = p ? '#059669' : '#dc2626';
+            const s = p ? '+' : '';
+            return `
+                <div class="mom-col text-center px-1">
+                    <div class="mom-lbl">${lbl}</div>
+                    <div class="mom-val" style="color: ${c};">${s}${val.toFixed(1)}%</div>
+                </div>
+            `;
+        }
+
         window.renderGeminiAiPicks = function() {
-            const container = document.getElementById('geminiPicksContainer');
             const inlineContainer = document.getElementById('geminiInlinePicksContainer');
-            if (!container && !inlineContainer) return;
+            if (!inlineContainer) return;
 
             let list = [...GEMINI_TOP_PICKS];
             if (currentGeminiFilter === 'BUY') {
@@ -21040,14 +21745,12 @@
                 `;
             });
 
-            if (container) container.innerHTML = html;
             if (inlineContainer) inlineContainer.innerHTML = html;
         };
 
         function populateGeminiDeepDiveSelect(defaultTicker) {
-            const selModal = document.getElementById('geminiDeepDiveTickerSelect');
             const selInline = document.getElementById('geminiInlineDeepDiveTickerSelect');
-            if (!selModal && !selInline) return;
+            if (!selInline) return;
 
             let seen = new Set();
             let tickers = [];
@@ -21249,13 +21952,13 @@ ${modeDirective}
    - **คำแนะนำสำหรับพอร์ตของคุณโดยเฉพาะ:** ให้คำแนะนำที่เจาะจงกับข้อมูลพอร์ตที่ระบุไว้ข้างต้น (กรณีมีหุ้นอยู่แล้วควร Let Profit Run หรือขายล็อกกำไร หรือกรณีไม่มีควรแบ่งไม้ซื้ออย่างไร)`;
         }
 
-        window.executeGeminiDeepDive = async function(isInline = false) {
-            const sel = document.getElementById(isInline ? 'geminiInlineDeepDiveTickerSelect' : 'geminiDeepDiveTickerSelect');
-            const resArea = document.getElementById(isInline ? 'geminiInlineDeepDiveResultArea' : 'geminiDeepDiveResultArea');
+        window.executeGeminiDeepDive = async function(isInline = true) {
+            const sel = document.getElementById('geminiInlineDeepDiveTickerSelect');
+            const resArea = document.getElementById('geminiInlineDeepDiveResultArea');
             if (!sel || !resArea) return;
 
             const ticker = sel.value;
-            let rawMode = document.getElementById(isInline ? 'geminiInlineDeepDiveMode' : 'geminiDeepDiveMode')?.value || 'FULL';
+            let rawMode = document.getElementById('geminiInlineDeepDiveMode')?.value || 'FULL';
             if (rawMode === 'COMPREHENSIVE') rawMode = 'FULL';
             else if (rawMode === 'TECHNICAL_ONLY') rawMode = 'TECHNICAL';
             else if (rawMode === 'CATALYST_RISK') rawMode = 'RISK';
@@ -21512,7 +22215,7 @@ ${modeDirective}
             techData = techData || (typeof getTechnicalData === 'function' ? getTechnicalData(ticker, '1D') : null);
             thesisData = thesisData || (typeof getTechnicalThesisData === 'function' ? getTechnicalThesisData(ticker, price, chg) : null);
             userHold = userHold || (typeof getUserHoldingContext === 'function' ? getUserHoldingContext(ticker) : { isHeld: false });
-            mode = mode || (document.getElementById('geminiDeepDiveMode')?.value || 'FULL');
+            mode = mode || (document.getElementById('geminiInlineDeepDiveMode')?.value || 'FULL');
 
             const s1 = (techData && techData.s1) ? techData.s1 : (sr?.s1 || price * 0.95);
             const s2 = (techData && techData.s2) ? techData.s2 : (sr?.s2 || price * 0.90);

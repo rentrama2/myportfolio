@@ -151,6 +151,173 @@ def fetch_yahoo_index(ticker):
     print(f"Error fetching index {ticker}")
     return None
 
+def fetch_yahoo_dividend_info(ticker, reg_price=None):
+    """Fetch trailing 12-month split-adjusted dividends & XD schedule from Yahoo v8 chart API."""
+    sym = urllib.parse.quote(ticker.replace('.', '-'))
+    endpoints = [
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1y&interval=1d&events=div,split",
+        f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}?range=1y&interval=1d&events=div,split"
+    ]
+    for url in endpoints:
+        try:
+            data = fetch_json(url, timeout=10)
+            res = data.get("chart", {}).get("result", [])
+            if not res:
+                continue
+            r0 = res[0]
+            meta = r0.get("meta", {})
+            price = reg_price or meta.get("regularMarketPrice") or meta.get("chartPreviousClose") or 0
+            divs = r0.get("events", {}).get("dividends", {})
+            if not isinstance(divs, dict) or not divs:
+                return {
+                    "divPerShare": 0.0,
+                    "yieldPct": 0.0,
+                    "months": [],
+                    "lastExDate": None,
+                    "exDay": None
+                }
+
+            now_ts = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+            cutoff_ts = now_ts - (370 * 86400)
+            recent = []
+            for item in divs.values():
+                amt = item.get("amount")
+                dt_ts = item.get("date")
+                if amt is not None and dt_ts and dt_ts >= cutoff_ts:
+                    recent.append((int(dt_ts), float(amt)))
+
+            if not recent:
+                return {
+                    "divPerShare": 0.0,
+                    "yieldPct": 0.0,
+                    "months": [],
+                    "lastExDate": None,
+                    "exDay": None
+                }
+
+            recent.sort(key=lambda x: x[0])
+            # Deduplicate dividends within 365 days (cap at 12 for monthly or 4 for quarterly if overlap)
+            if len(recent) > 12:
+                recent = recent[-12:]
+            elif len(recent) == 5 and (recent[-1][0] - recent[0][0]) > 350 * 86400:
+                recent = recent[-4:]
+
+            annual_div = round(sum(x[1] for x in recent), 4)
+            yield_pct = round((annual_div / float(price)) * 100, 2) if price and float(price) > 0 else 0.0
+            months = sorted(set(datetime.datetime.fromtimestamp(x[0], datetime.timezone.utc).month for x in recent))
+            last_dt = datetime.datetime.fromtimestamp(recent[-1][0], datetime.timezone.utc)
+            return {
+                "divPerShare": annual_div,
+                "yieldPct": yield_pct,
+                "months": months,
+                "lastExDate": last_dt.strftime("%Y-%m-%d"),
+                "exDay": last_dt.day,
+                "payDay": min(28, last_dt.day + 5)
+            }
+        except Exception:
+            continue
+    return None
+
+
+def fetch_sp500_history():
+    """Fetch last ~6 months of daily S&P 500 (^GSPC) closes for portfolio benchmark comparison."""
+    sym = urllib.parse.quote("^GSPC")
+    endpoints = [
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=6mo&interval=1d",
+        f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}?range=6mo&interval=1d"
+    ]
+    for url in endpoints:
+        try:
+            data = fetch_json(url, timeout=10)
+            res = data.get("chart", {}).get("result", [])
+            if not res:
+                continue
+            r0 = res[0]
+            timestamps = r0.get("timestamp", [])
+            closes = r0.get("indicators", {}).get("quote", [{}])[0].get("close", [])
+            history = []
+            for ts, cl in zip(timestamps, closes):
+                if ts and cl is not None:
+                    d_str = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).strftime("%Y-%m-%d")
+                    history.append({"date": d_str, "close": round(float(cl), 2)})
+            if history:
+                return history
+        except Exception:
+            continue
+    return None
+
+
+def fetch_upcoming_earnings(tracked_tickers, days_back=7, days_ahead=35):
+    """Fetch recent & upcoming US earnings dates from Nasdaq public calendar API."""
+    major_tickers = set(tracked_tickers) | {
+        "AAPL", "MSFT", "NVDA", "GOOGL", "GOOG", "AMZN", "META", "TSLA", "NFLX", "AMD",
+        "AVGO", "ORCL", "ADBE", "CRM", "COST", "WMT", "JPM", "BAC", "GS", "MS", "WFC",
+        "V", "MA", "LLY", "UNH", "JNJ", "ABBV", "XOM", "CVX", "KO", "PEP", "NKE", "MCD",
+        "TSM", "ASML", "PLTR", "COIN", "CRWD", "MU", "INTC", "BRK.B", "BRK-B", "QCOM",
+        "TXN", "IBM", "NOW", "UBER", "DIS", "HD", "LOW", "CAT", "BA", "GE", "PG", "PM"
+    }
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    results = []
+    seen = set()
+
+    for offset in range(-days_back, days_ahead + 1):
+        d = today + datetime.timedelta(days=offset)
+        if d.weekday() >= 5:
+            continue
+        date_str = d.strftime("%Y-%m-%d")
+        url = f"https://api.nasdaq.com/api/calendar/earnings?date={date_str}"
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                    "Accept": "application/json, text/plain, */*",
+                    "Origin": "https://www.nasdaq.com",
+                    "Referer": "https://www.nasdaq.com/"
+                }
+            )
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            rows = (payload.get("data") or {}).get("rows") or []
+            for row in rows:
+                tk = (row.get("symbol") or "").upper().strip()
+                if not tk or tk in seen:
+                    continue
+                if tk not in major_tickers:
+                    continue
+                seen.add(tk)
+                t_raw = (row.get("time") or "").lower()
+                t_code = "BMO" if "pre" in t_raw else "AMC"
+                eps_est_str = (row.get("epsForecast") or "").replace("$", "").replace(",", "").strip()
+                eps_est = None
+                try:
+                    if eps_est_str and eps_est_str != "N/A":
+                        eps_est = round(float(eps_est_str), 2)
+                except Exception:
+                    eps_est = None
+
+                results.append({
+                    "date": date_str,
+                    "ticker": tk,
+                    "name": (row.get("name") or tk).strip(),
+                    "time": t_code,
+                    "sector": "tech" if tk in {"AAPL", "MSFT", "NVDA", "AMD", "AVGO", "ORCL", "ADBE", "CRM", "TSM", "ASML", "PLTR", "CRWD", "MU", "INTC", "QCOM", "IBM", "NOW"} else "other",
+                    "epsEst": eps_est,
+                    "epsAct": None,
+                    "revEst": None,
+                    "revAct": None,
+                    "revSurprise": 0,
+                    "epsSurprise": 0,
+                    "priceChange": 0,
+                    "status": "ANNOUNCED" if offset < 0 else "UPCOMING",
+                    "isLive": True
+                })
+        except Exception:
+            continue
+
+    return results if results else None
+
+
 def fetch_usd_thb():
     # 1. Try Yahoo Finance THB=X
     rate = fetch_yahoo_price("THB=X")
@@ -257,15 +424,63 @@ def main():
     thai_months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
     thai_str = f"{now_thai.day} {thai_months[now_thai.month]} {now_thai.year + 543} {now_thai.strftime('%H:%M')} น."
 
+    # Refresh dividends, earnings & S&P 500 history every 6 hours (or if missing)
+    dividends = existing_data.get("dividends", {}) if isinstance(existing_data.get("dividends"), dict) else {}
+    earnings = existing_data.get("earnings", []) if isinstance(existing_data.get("earnings"), list) else []
+    sp500_history = existing_data.get("sp500_history", []) if isinstance(existing_data.get("sp500_history"), list) else []
+    meta_refresh_at = existing_data.get("meta_refresh_at")
+
+    need_meta_refresh = True
+    if meta_refresh_at and dividends and sp500_history:
+        try:
+            last_meta_dt = datetime.datetime.strptime(meta_refresh_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+            if (now_utc - last_meta_dt).total_seconds() < 6 * 3600:
+                need_meta_refresh = False
+        except Exception:
+            need_meta_refresh = True
+
+    missing_div_tickers = [t for t in sorted(tickers) if t not in dividends]
+    if need_meta_refresh or missing_div_tickers:
+        target_div_tickers = sorted(tickers) if need_meta_refresh else missing_div_tickers
+        print(f"Fetching split-adjusted dividend schedules for {len(target_div_tickers)} tickers...")
+        for tk in target_div_tickers:
+            d_info = fetch_yahoo_dividend_info(tk, prices.get(tk))
+            if d_info is not None:
+                dividends[tk] = d_info
+                if "-" in tk:
+                    dividends[tk.replace("-", ".")] = d_info
+                elif "." in tk:
+                    dividends[tk.replace(".", "-")] = d_info
+                if d_info["divPerShare"] > 0:
+                    print(f"  [DIV] {tk}: ${d_info['divPerShare']}/yr ({d_info['yieldPct']}%) months={d_info['months']}")
+
+    if need_meta_refresh:
+        print("Fetching S&P 500 6-month daily history...")
+        hist = fetch_sp500_history()
+        if hist:
+            sp500_history = hist
+            print(f"  [OK S&P 500 History] {len(sp500_history)} trading days")
+
+        print("Fetching upcoming US earnings calendar...")
+        live_earnings = fetch_upcoming_earnings(tickers)
+        if live_earnings:
+            earnings = live_earnings
+            print(f"  [OK Earnings] {len(earnings)} events")
+        meta_refresh_at = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     output = {
         "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_at_thai": thai_str,
+        "meta_refresh_at": meta_refresh_at,
         "fx": {
             "USDTHB": usd_thb
         },
         "indices": indices,
         "prices": prices,
-        "extended_hours": extended_hours
+        "extended_hours": extended_hours,
+        "dividends": dividends,
+        "earnings": earnings,
+        "sp500_history": sp500_history
     }
 
     os.makedirs(os.path.dirname(prices_file), exist_ok=True)
