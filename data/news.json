@@ -1,44 +1,46 @@
 {
-  "updated_at": "2026-12-05T00:02:16Z",
-  "updated_at_thai": "5 ธ.ค. 2569 07:02 น.",
+  "updated_at": "2026-12-05T05:59:22Z",
+  "updated_at_thai": "5 ธ.ค. 2569 12:59 น.",
   "news_count": 12,
   "news": [
     {
       "id": "news-1",
-      "title": "เจนเซ่น หวง (Jensen Huang) testimony live updates: Nvidia CEO's House transcript released",
-      "title_en": "Jensen Huang testimony live updates: Nvidia CEO's House transcript released",
-      "summary": "Follow live updates on the release of the transcript of Nvidia CEO เจนเซ่น หวง (Jensen Huang)'s closed-door House testimony.",
-      "source": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html",
-      "time": "1 นาทีที่แล้ว",
-      "publishedAt": "2026-12-05T00:00:54Z",
-      "category": "TECH",
+      "title": "Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
+      "title_en": "Woodside Energy Group And 2 Australian Undervalued Stocks",
+      "summary": "Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
+      "source": "Simply Wall St.",
+      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/woodside-energy-group-2-australian-041335739.html",
+      "time": "1 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-05T04:13:35Z",
+      "category": "MACRO",
       "tickers": [
-        "NVDA"
+        "SPY",
+        "QQQ",
+        "TLT"
       ],
       "sentiment": "NEUTRAL",
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": true,
       "points": [
-        "📌 สาระสำคัญ: Follow live updates on the release of the transcript of Nvidia CEO เจนเซ่น หวง (Jensen Huang)'s closed-door House testimony.",
-        "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+        "📌 สาระสำคัญ: Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
+        "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "เจนเซ่น หวง (Jensen Huang) testimony live updates: Nvidia CEO's House transcript released โดยมีรายงานว่า Follow live updates on the release of the transcript of Nvidia CEO เจนเซ่น หวง (Jensen Huang)'s closed-door House testimony.",
-        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Jensen Huang testimony live updates: Nvidia CEO's House transcript released\")"
+        "Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "รายงานจาก Simply Wall St. ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Woodside Energy Group And 2 Australian Undervalued Stocks\")"
       ]
     },
     {
       "id": "news-2",
-      "title": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-      "title_en": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-      "summary": "Nvidia said in a filing that it won’t be able to submit its quarterly earnings statement on time with the SEC.",
+      "title": "ข้อความจาก Huang แสดงให้เห็นว่า CEO ของ Nvidia ไม่ทราบรายละเอียดที่สำคัญของบริษัท ไม่แน่ใจว่าเหตุใด Megaspeed จึงถูกขึ้นบัญชีดำ",
+      "title_en": "Huang transcript shows Nvidia CEO unaware of key company details, unsure why Megaspeed was blacklisted",
+      "summary": "ไฮไลท์ของข้อความจากคำให้การของ House แบบปิดของ Nvidia CEO เจนเซ่น หวง (Jensen Huang)",
       "source": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
-      "time": "31 นาทีที่แล้ว",
-      "publishedAt": "2026-12-04T23:31:11Z",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html",
+      "time": "2 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-05T03:02:33Z",
       "category": "TECH",
       "tickers": [
         "NVDA"
@@ -47,24 +49,51 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Nvidia said in a filing that it won’t be able to submit its quarterly earnings statement on time with the SEC.",
+        "📌 สาระสำคัญ: ไฮไลท์ของข้อความจากคำให้การของ House แบบปิดของ Nvidia CEO เจนเซ่น หวง (Jensen Huang)",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer โดยมีรายงานว่า Nvidia said in a filing that it won’t be able to submit its quarterly earnings statement on time with the SEC.",
+        "ข้อความจาก Huang แสดงให้เห็นว่า CEO ของ Nvidia ไม่ทราบรายละเอียดที่สำคัญของบริษัท ไม่แน่ใจว่าเหตุใด Megaspeed จึงถูกขึ้นบัญชีดำ โดยมีรายงานว่า ไฮไลท์ของข้อความจากคำให้การของ House แบบปิดของ Nvidia CEO เจนเซ่น หวง (Jensen Huang)",
+        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Huang transcript shows Nvidia CEO unaware of key company details, unsure why Megaspeed was blacklisted\")"
+      ]
+    },
+    {
+      "id": "news-3",
+      "title": "Nvidia เลื่อนรายงาน 10-Q ออกไป สอบสวนอดีตหัวหน้าฝ่ายขายเรื่องความสัมพันธ์กับลูกค้า",
+      "title_en": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+      "summary": "Nvidia กล่าวในการยื่นฟ้องว่าจะไม่สามารถส่งงบกำไรขาดทุนรายไตรมาสกับ SEC ได้ทันเวลา",
+      "source": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+      "time": "5 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-05T00:09:30Z",
+      "category": "TECH",
+      "tickers": [
+        "NVDA"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": false,
+      "points": [
+        "📌 สาระสำคัญ: Nvidia กล่าวในการยื่นฟ้องว่าจะไม่สามารถส่งงบกำไรขาดทุนรายไตรมาสกับ SEC ได้ทันเวลา",
+        "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "Nvidia เลื่อนรายงาน 10-Q ออกไป สอบสวนอดีตหัวหน้าฝ่ายขายเรื่องความสัมพันธ์กับลูกค้า โดยมีรายงานว่า Nvidia กล่าวในการยื่นฟ้องว่าจะไม่สามารถส่งงบกำไรขาดทุนรายไตรมาสกับ SEC ได้ทันเวลา",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer\")"
       ]
     },
     {
-      "id": "news-3",
-      "title": "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
+      "id": "news-4",
+      "title": "ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง",
       "title_en": "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
-      "summary": "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
+      "summary": "ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง",
       "source": "Investing.com",
       "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/fitch-affirms-azerbaijan-bbb-stable-230624448.html",
-      "time": "55 นาทีที่แล้ว",
+      "time": "6 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T23:06:24Z",
       "category": "MACRO",
       "tickers": [
@@ -76,24 +105,24 @@
       "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
+        "📌 สาระสำคัญ: ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง",
         "📊 นัยสำคัญต่อตลาด: ช่วยผ่อนคลายความกังวลด้านเศรษฐกิจมหภาค และหนุนกระแสเงินทุนไหลกลับเข้าสู่สินทรัพย์เสี่ยง",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก Investing.com ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers\")"
       ]
     },
     {
-      "id": "news-4",
-      "title": "เจนเซ่น หวง (Jensen Huang) to testify at closed-door House Intelligence hearing Dec. 10, committee says",
+      "id": "news-5",
+      "title": "เจนเซ่น หวง (Jensen Huang) ให้การเป็นพยานในการพิจารณาคดีข่าวกรองของสภาแบบปิดในวันที่ 10 ธันวาคม คณะกรรมการกล่าว",
       "title_en": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says",
-      "summary": "Nvidia CEO เจนเซ่น หวง (Jensen Huang) is embroiled in a scandal over an affair with a suspected Chinese spy who was an executive at Megaspeed, a Nvidia customer.",
+      "summary": "เจนเซ่น หวง (Jensen Huang) ซีอีโอของ Nvidia พัวพันกับเรื่องอื้อฉาวเกี่ยวกับความสัมพันธ์กับสายลับจีนที่ต้องสงสัยซึ่งเป็นผู้บริหารของ Megaspeed ซึ่งเป็นลูกค้าของ Nvidia",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
-      "time": "1 ชั่วโมงที่แล้ว",
+      "time": "7 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T22:49:55Z",
       "category": "TECH",
       "tickers": [
@@ -104,24 +133,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Nvidia CEO เจนเซ่น หวง (Jensen Huang) is embroiled in a scandal over an affair with a suspected Chinese spy who was an executive at Megaspeed, a Nvidia customer.",
+        "📌 สาระสำคัญ: เจนเซ่น หวง (Jensen Huang) ซีอีโอของ Nvidia พัวพันกับเรื่องอื้อฉาวเกี่ยวกับความสัมพันธ์กับสายลับจีนที่ต้องสงสัยซึ่งเป็นผู้บริหารของ Megaspeed ซึ่งเป็นลูกค้าของ Nvidia",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #SPY ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "เจนเซ่น หวง (Jensen Huang) to testify at closed-door House Intelligence hearing Dec. 10, committee says โดยมีรายงานว่า Nvidia CEO เจนเซ่น หวง (Jensen Huang) is embroiled in a scandal over an affair with a suspected Chinese spy who was an executive at Megaspeed, a Nvidia customer.",
+        "เจนเซ่น หวง (Jensen Huang) ให้การเป็นพยานในการพิจารณาคดีข่าวกรองของสภาแบบปิดในวันที่ 10 ธันวาคม คณะกรรมการกล่าว โดยมีรายงานว่า เจนเซ่น หวง (Jensen Huang) ซีอีโอของ Nvidia พัวพันกับเรื่องอื้อฉาวเกี่ยวกับความสัมพันธ์กับสายลับจีนที่ต้องสงสัยซึ่งเป็นผู้บริหารของ Megaspeed ซึ่งเป็นลูกค้าของ Nvidia",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #SPY อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says\")"
       ]
     },
     {
-      "id": "news-5",
-      "title": "Odds that เจนเซ่น หวง (Jensen Huang) departs Nvidia again rise after congressional testimony",
+      "id": "news-6",
+      "title": "อัตราต่อรองที่ เจนเซ่น หวง (Jensen Huang) ออกจาก Nvidia เพิ่มขึ้นอีกครั้งหลังจากการให้การของรัฐสภา",
       "title_en": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
-      "summary": "Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang.",
+      "summary": "Huang เผชิญกับคำถามที่ยากลำบากจากทั้งสองฝ่ายเกี่ยวกับความสัมพันธ์ของเขากับอดีตผู้บริหาร Megaspeed Alice Huang",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
-      "time": "1 ชั่วโมงที่แล้ว",
+      "time": "7 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T22:49:18Z",
       "category": "TECH",
       "tickers": [
@@ -131,24 +160,24 @@
       "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang.",
+        "📌 สาระสำคัญ: Huang เผชิญกับคำถามที่ยากลำบากจากทั้งสองฝ่ายเกี่ยวกับความสัมพันธ์ของเขากับอดีตผู้บริหาร Megaspeed Alice Huang",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความต้องการและการลงทุนในกลุ่ม AI และโครงสร้างพื้นฐานคลาวด์ที่ยังเติบโตต่อเนื่อง หนุนความเชื่อมั่นนักลงทุน",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Odds that เจนเซ่น หวง (Jensen Huang) departs Nvidia again rise after congressional testimony โดยมีรายงานว่า Huang faced tough questions from both sides of the aisle over his relationship with former Megaspeed executive Alice Huang.",
+        "อัตราต่อรองที่ เจนเซ่น หวง (Jensen Huang) ออกจาก Nvidia เพิ่มขึ้นอีกครั้งหลังจากการให้การของรัฐสภา โดยมีรายงานว่า Huang เผชิญกับคำถามที่ยากลำบากจากทั้งสองฝ่ายเกี่ยวกับความสัมพันธ์ของเขากับอดีตผู้บริหาร Megaspeed Alice Huang",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Odds that Jensen Huang departs Nvidia again rise after congressional testimony\")"
       ]
     },
     {
-      "id": "news-6",
-      "title": "Hedge funds boost bullish Brent oil bets at fastest pace since August",
+      "id": "news-7",
+      "title": "กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม",
       "title_en": "Hedge funds boost bullish Brent oil bets at fastest pace since August",
-      "summary": "Hedge funds boost bullish Brent oil bets at fastest pace since August",
+      "summary": "กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม",
       "source": "Investing.com",
       "sourceUrl": "https://finance.yahoo.com/energy/articles/hedge-funds-boost-bullish-brent-221504215.html",
-      "time": "1 ชั่วโมงที่แล้ว",
+      "time": "7 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T22:15:04Z",
       "category": "COMMODITIES",
       "tickers": [
@@ -159,24 +188,24 @@
       "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Hedge funds boost bullish Brent oil bets at fastest pace since August",
+        "📌 สาระสำคัญ: กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม",
         "📊 นัยสำคัญต่อตลาด: ราคาสินค้าโภคภัณฑ์ปรับตัวขึ้นจากความตึงเครียดทางภูมิรัฐศาสตร์และอุปทานตึงตัว หนุนหุ้นกลุ่มพลังงาน",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #XOM #CVX ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Hedge funds boost bullish Brent oil bets at fastest pace since August ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก Investing.com ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมพลังงานและสินค้าโภคภัณฑ์ ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #XOM #CVX อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Hedge funds boost bullish Brent oil bets at fastest pace since August\")"
       ]
     },
     {
-      "id": "news-7",
-      "title": "Energy & Utilities Roundup: Market Talk",
+      "id": "news-8",
+      "title": "สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด",
       "title_en": "Energy & Utilities Roundup: Market Talk",
-      "summary": "Energy & Utilities Roundup: Market Talk",
+      "summary": "สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด",
       "source": "The Wall Street Journal",
       "sourceUrl": "https://finance.yahoo.com/m/f00bbffe-4cd8-340d-99c6-73813daa0349/energy-%26-utilities-roundup%3A.html",
-      "time": "2 ชั่วโมงที่แล้ว",
+      "time": "8 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T21:57:00Z",
       "category": "MACRO",
       "tickers": [
@@ -188,24 +217,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Energy & Utilities Roundup: Market Talk",
+        "📌 สาระสำคัญ: สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Energy & Utilities Roundup: Market Talk ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก The Wall Street Journal ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Energy & Utilities Roundup: Market Talk\")"
       ]
     },
     {
-      "id": "news-8",
-      "title": "Auto & Transport Roundup: Market Talk",
+      "id": "news-9",
+      "title": "สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด",
       "title_en": "Auto & Transport Roundup: Market Talk",
-      "summary": "Auto & Transport Roundup: Market Talk",
+      "summary": "สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด",
       "source": "The Wall Street Journal",
       "sourceUrl": "https://finance.yahoo.com/m/f3ba920b-5ee4-34c3-b13e-b05ca319d408/auto-%26-transport-roundup%3A.html",
-      "time": "2 ชั่วโมงที่แล้ว",
+      "time": "8 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T21:53:00Z",
       "category": "MACRO",
       "tickers": [
@@ -217,24 +246,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Auto & Transport Roundup: Market Talk",
+        "📌 สาระสำคัญ: สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Auto & Transport Roundup: Market Talk ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก The Wall Street Journal ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Auto & Transport Roundup: Market Talk\")"
       ]
     },
     {
-      "id": "news-9",
-      "title": "Virtus Closed-End Funds Announce Portfolio Management Changes",
+      "id": "news-10",
+      "title": "Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ",
       "title_en": "Virtus Closed-End Funds Announce Portfolio Management Changes",
-      "summary": "Virtus Closed-End Funds Announce Portfolio Management Changes",
+      "summary": "Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ",
       "source": "Business Wire",
       "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/virtus-closed-end-funds-announce-213000024.html",
-      "time": "2 ชั่วโมงที่แล้ว",
+      "time": "8 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T21:30:00Z",
       "category": "MACRO",
       "tickers": [
@@ -246,53 +275,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Virtus Closed-End Funds Announce Portfolio Management Changes",
+        "📌 สาระสำคัญ: Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Virtus Closed-End Funds Announce Portfolio Management Changes ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก Business Wire ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Virtus Closed-End Funds Announce Portfolio Management Changes\")"
       ]
     },
     {
-      "id": "news-10",
-      "title": "UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes",
-      "title_en": "UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes",
-      "summary": "UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes",
-      "source": "Business Wire",
-      "sourceUrl": "https://finance.yahoo.com/markets/options/articles/ubs-declares-coupon-payments-8-213000417.html",
-      "time": "2 ชั่วโมงที่แล้ว",
-      "publishedAt": "2026-12-04T21:30:00Z",
-      "category": "MACRO",
-      "tickers": [
-        "SPY",
-        "QQQ",
-        "TLT"
-      ],
-      "sentiment": "NEUTRAL",
-      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes",
-        "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
-        "รายงานจาก Business Wire ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"UBS Declares Coupon Payments on 8 ETRACS Exchange Traded Notes\")"
-      ]
-    },
-    {
       "id": "news-11",
-      "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+      "title": "ผู้นำธุรกิจเตือนว่า AI บูมอาจทิ้งชาวอเมริกันผิวดำไว้ข้างหลัง",
       "title_en": "Business leaders warn AI boom could be leaving Black Americans behind",
-      "summary": "Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities.",
+      "summary": "ผู้นำธุรกิจแสดงความกังวลเกี่ยวกับผลกระทบของมนุษย์จากปัญญาประดิษฐ์ในสัปดาห์นี้ โดยเฉพาะอย่างยิ่งต่อชุมชนชนกลุ่มน้อย",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html",
-      "time": "2 ชั่วโมงที่แล้ว",
+      "time": "8 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T21:24:04Z",
       "category": "TECH",
       "tickers": [
@@ -304,24 +304,24 @@
       "impact": "ปัจจัยความเสี่ยงที่ต้องติดตามความผันผวน",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities.",
+        "📌 สาระสำคัญ: ผู้นำธุรกิจแสดงความกังวลเกี่ยวกับผลกระทบของมนุษย์จากปัญญาประดิษฐ์ในสัปดาห์นี้ โดยเฉพาะอย่างยิ่งต่อชุมชนชนกลุ่มน้อย",
         "📊 นัยสำคัญต่อตลาด: สะท้อนแรงกดดันด้านต้นทุน การแข่งขัน หรือความเสี่ยงด้านเครดิตในกลุ่มเทคโนโลยีที่นักลงทุนควรติดตามอย่างระมัดระวัง",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "Business leaders warn AI boom could be leaving Black Americans behind โดยมีรายงานว่า Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities.",
+        "ผู้นำธุรกิจเตือนว่า AI บูมอาจทิ้งชาวอเมริกันผิวดำไว้ข้างหลัง โดยมีรายงานว่า ผู้นำธุรกิจแสดงความกังวลเกี่ยวกับผลกระทบของมนุษย์จากปัญญาประดิษฐ์ในสัปดาห์นี้ โดยเฉพาะอย่างยิ่งต่อชุมชนชนกลุ่มน้อย",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Business leaders warn AI boom could be leaving Black Americans behind\")"
       ]
     },
     {
       "id": "news-12",
-      "title": "OpenAI tells employees it must ‘lean into the pressures’ of being public company",
+      "title": "OpenAI บอกกับพนักงานว่าต้อง \"พึ่งพาแรงกดดัน\" ในการเป็นบริษัทมหาชน",
       "title_en": "OpenAI tells employees it must ‘lean into the pressures’ of being public company",
-      "summary": "Brockman's memo comes as OpenAI is gearing up for a potentially massive IPO that is expected to take place next year.",
+      "summary": "บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html",
-      "time": "3 ชั่วโมงที่แล้ว",
+      "time": "9 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T20:51:32Z",
       "category": "TECH",
       "tickers": [
@@ -333,12 +333,12 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Brockman's memo comes as OpenAI is gearing up for a potentially massive IPO that is expected to take place next year.",
+        "📌 สาระสำคัญ: บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "OpenAI tells employees it must ‘lean into the pressures’ of being public company โดยมีรายงานว่า Brockman's memo comes as OpenAI is gearing up for a potentially massive IPO that is expected to take place next year.",
+        "OpenAI บอกกับพนักงานว่าต้อง \"พึ่งพาแรงกดดัน\" ในการเป็นบริษัทมหาชน โดยมีรายงานว่า บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"OpenAI tells employees it must ‘lean into the pressures’ of being public company\")"
       ]
