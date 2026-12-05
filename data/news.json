@@ -1,16 +1,45 @@
 {
-  "updated_at": "2026-12-05T05:59:22Z",
-  "updated_at_thai": "5 ธ.ค. 2569 12:59 น.",
+  "updated_at": "2026-12-05T06:22:20Z",
+  "updated_at_thai": "5 ธ.ค. 2569 13:22 น.",
   "news_count": 12,
   "news": [
     {
       "id": "news-1",
+      "title": "จีนมีการปล่อยก๊าซคาร์บอนมากที่สุดในโลก นอกจากนี้ยังเป็นผู้ส่งออกเทคโนโลยีสีเขียวรายใหญ่ที่สุดในโลก — หลายไมล์",
+      "title_en": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
+      "summary": "การปล่อยก๊าซคาร์บอนจำนวนมหาศาลของจีนและการผลักดันเทคโนโลยีสีเขียวอย่างมหาศาลทำให้เกิดภาพที่ซับซ้อน",
+      "source": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
+      "time": "22 นาทีที่แล้ว",
+      "publishedAt": "2026-12-05T06:00:01Z",
+      "category": "TECH",
+      "tickers": [
+        "NVDA",
+        "AAPL",
+        "MSFT"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": true,
+      "points": [
+        "📌 สาระสำคัญ: การปล่อยก๊าซคาร์บอนจำนวนมหาศาลของจีนและการผลักดันเทคโนโลยีสีเขียวอย่างมหาศาลทำให้เกิดภาพที่ซับซ้อน",
+        "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "จีนมีการปล่อยก๊าซคาร์บอนมากที่สุดในโลก นอกจากนี้ยังเป็นผู้ส่งออกเทคโนโลยีสีเขียวรายใหญ่ที่สุดในโลก — หลายไมล์ โดยมีรายงานว่า การปล่อยก๊าซคาร์บอนจำนวนมหาศาลของจีนและการผลักดันเทคโนโลยีสีเขียวอย่างมหาศาลทำให้เกิดภาพที่ซับซ้อน",
+        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles\")"
+      ]
+    },
+    {
+      "id": "news-2",
       "title": "Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
       "title_en": "Woodside Energy Group And 2 Australian Undervalued Stocks",
       "summary": "Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
       "source": "Simply Wall St.",
       "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/woodside-energy-group-2-australian-041335739.html",
-      "time": "1 ชั่วโมงที่แล้ว",
+      "time": "2 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-05T04:13:35Z",
       "category": "MACRO",
       "tickers": [
@@ -20,7 +49,7 @@
       ],
       "sentiment": "NEUTRAL",
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": true,
+      "isHero": false,
       "points": [
         "📌 สาระสำคัญ: Woodside Energy Group และหุ้นมูลค่าต่ำของออสเตรเลีย 2 หุ้น",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
@@ -33,13 +62,13 @@
       ]
     },
     {
-      "id": "news-2",
+      "id": "news-3",
       "title": "ข้อความจาก Huang แสดงให้เห็นว่า CEO ของ Nvidia ไม่ทราบรายละเอียดที่สำคัญของบริษัท ไม่แน่ใจว่าเหตุใด Megaspeed จึงถูกขึ้นบัญชีดำ",
       "title_en": "Huang transcript shows Nvidia CEO unaware of key company details, unsure why Megaspeed was blacklisted",
       "summary": "ไฮไลท์ของข้อความจากคำให้การของ House แบบปิดของ Nvidia CEO เจนเซ่น หวง (Jensen Huang)",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html",
-      "time": "2 ชั่วโมงที่แล้ว",
+      "time": "3 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-05T03:02:33Z",
       "category": "TECH",
       "tickers": [
@@ -60,13 +89,13 @@
       ]
     },
     {
-      "id": "news-3",
+      "id": "news-4",
       "title": "Nvidia เลื่อนรายงาน 10-Q ออกไป สอบสวนอดีตหัวหน้าฝ่ายขายเรื่องความสัมพันธ์กับลูกค้า",
       "title_en": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
       "summary": "Nvidia กล่าวในการยื่นฟ้องว่าจะไม่สามารถส่งงบกำไรขาดทุนรายไตรมาสกับ SEC ได้ทันเวลา",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
-      "time": "5 ชั่วโมงที่แล้ว",
+      "time": "6 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-05T00:09:30Z",
       "category": "TECH",
       "tickers": [
@@ -87,13 +116,13 @@
       ]
     },
     {
-      "id": "news-4",
+      "id": "news-5",
       "title": "ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง",
       "title_en": "Fitch affirms Azerbaijan at ’BBB-’ with stable outlook on strong external buffers",
       "summary": "ฟิทช์คงอันดับเครดิตอาเซอร์ไบจานที่ 'BBB-' ด้วยแนวโน้มมีเสถียรภาพจากบัฟเฟอร์ภายนอกที่แข็งแกร่ง",
       "source": "Investing.com",
       "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/fitch-affirms-azerbaijan-bbb-stable-230624448.html",
-      "time": "6 ชั่วโมงที่แล้ว",
+      "time": "7 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T23:06:24Z",
       "category": "MACRO",
       "tickers": [
@@ -116,7 +145,7 @@
       ]
     },
     {
-      "id": "news-5",
+      "id": "news-6",
       "title": "เจนเซ่น หวง (Jensen Huang) ให้การเป็นพยานในการพิจารณาคดีข่าวกรองของสภาแบบปิดในวันที่ 10 ธันวาคม คณะกรรมการกล่าว",
       "title_en": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says",
       "summary": "เจนเซ่น หวง (Jensen Huang) ซีอีโอของ Nvidia พัวพันกับเรื่องอื้อฉาวเกี่ยวกับความสัมพันธ์กับสายลับจีนที่ต้องสงสัยซึ่งเป็นผู้บริหารของ Megaspeed ซึ่งเป็นลูกค้าของ Nvidia",
@@ -144,7 +173,7 @@
       ]
     },
     {
-      "id": "news-6",
+      "id": "news-7",
       "title": "อัตราต่อรองที่ เจนเซ่น หวง (Jensen Huang) ออกจาก Nvidia เพิ่มขึ้นอีกครั้งหลังจากการให้การของรัฐสภา",
       "title_en": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
       "summary": "Huang เผชิญกับคำถามที่ยากลำบากจากทั้งสองฝ่ายเกี่ยวกับความสัมพันธ์ของเขากับอดีตผู้บริหาร Megaspeed Alice Huang",
@@ -171,13 +200,13 @@
       ]
     },
     {
-      "id": "news-7",
+      "id": "news-8",
       "title": "กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม",
       "title_en": "Hedge funds boost bullish Brent oil bets at fastest pace since August",
       "summary": "กองทุนเฮดจ์ฟันด์ช่วยเพิ่มการเดิมพันน้ำมันเบรนท์ขาขึ้นอย่างรวดเร็วนับตั้งแต่เดือนสิงหาคม",
       "source": "Investing.com",
       "sourceUrl": "https://finance.yahoo.com/energy/articles/hedge-funds-boost-bullish-brent-221504215.html",
-      "time": "7 ชั่วโมงที่แล้ว",
+      "time": "8 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-04T22:15:04Z",
       "category": "COMMODITIES",
       "tickers": [
@@ -199,7 +228,7 @@
       ]
     },
     {
-      "id": "news-8",
+      "id": "news-9",
       "title": "สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด",
       "title_en": "Energy & Utilities Roundup: Market Talk",
       "summary": "สรุปพลังงานและสาธารณูปโภค: การพูดคุยเรื่องตลาด",
@@ -228,7 +257,7 @@
       ]
     },
     {
-      "id": "news-9",
+      "id": "news-10",
       "title": "สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด",
       "title_en": "Auto & Transport Roundup: Market Talk",
       "summary": "สรุปเรื่องรถยนต์และการขนส่ง: การพูดคุยเรื่องตลาด",
@@ -257,7 +286,7 @@
       ]
     },
     {
-      "id": "news-10",
+      "id": "news-11",
       "title": "Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ",
       "title_en": "Virtus Closed-End Funds Announce Portfolio Management Changes",
       "summary": "Virtus Closed-End Funds ประกาศการเปลี่ยนแปลงการจัดการพอร์ตโฟลิโอ",
@@ -286,7 +315,7 @@
       ]
     },
     {
-      "id": "news-11",
+      "id": "news-12",
       "title": "ผู้นำธุรกิจเตือนว่า AI บูมอาจทิ้งชาวอเมริกันผิวดำไว้ข้างหลัง",
       "title_en": "Business leaders warn AI boom could be leaving Black Americans behind",
       "summary": "ผู้นำธุรกิจแสดงความกังวลเกี่ยวกับผลกระทบของมนุษย์จากปัญญาประดิษฐ์ในสัปดาห์นี้ โดยเฉพาะอย่างยิ่งต่อชุมชนชนกลุ่มน้อย",
@@ -312,35 +341,6 @@
         "ผู้นำธุรกิจเตือนว่า AI บูมอาจทิ้งชาวอเมริกันผิวดำไว้ข้างหลัง โดยมีรายงานว่า ผู้นำธุรกิจแสดงความกังวลเกี่ยวกับผลกระทบของมนุษย์จากปัญญาประดิษฐ์ในสัปดาห์นี้ โดยเฉพาะอย่างยิ่งต่อชุมชนชนกลุ่มน้อย",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Business leaders warn AI boom could be leaving Black Americans behind\")"
-      ]
-    },
-    {
-      "id": "news-12",
-      "title": "OpenAI บอกกับพนักงานว่าต้อง \"พึ่งพาแรงกดดัน\" ในการเป็นบริษัทมหาชน",
-      "title_en": "OpenAI tells employees it must ‘lean into the pressures’ of being public company",
-      "summary": "บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
-      "source": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html",
-      "time": "9 ชั่วโมงที่แล้ว",
-      "publishedAt": "2026-12-04T20:51:32Z",
-      "category": "TECH",
-      "tickers": [
-        "NVDA",
-        "AAPL",
-        "MSFT"
-      ],
-      "sentiment": "NEUTRAL",
-      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
-        "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "OpenAI บอกกับพนักงานว่าต้อง \"พึ่งพาแรงกดดัน\" ในการเป็นบริษัทมหาชน โดยมีรายงานว่า บันทึกของ Brockman เกิดขึ้นเมื่อ OpenAI กำลังเตรียมพร้อมสำหรับ IPO ที่อาจจะเกิดขึ้นครั้งใหญ่ในปีหน้า",
-        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"OpenAI tells employees it must ‘lean into the pressures’ of being public company\")"
       ]
     }
   ]
