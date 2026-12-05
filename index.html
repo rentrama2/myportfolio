@@ -6579,7 +6579,9 @@
             }
             let plUSD = totalMktUSD - totalCostUSD;
             let plTHB = (currentCalcMode === 'DIME') ? Number((plUSD * liveFxRate).toFixed(2)) : (totalMktTHB - totalCostTHB);
-            let plPercent = totalCostUSD > 0 ? (plUSD / totalCostUSD) * 100 : 0;
+            let plPercent = (currentCalcMode === 'DIME')
+                ? (totalCostUSD > 0 ? (plUSD / totalCostUSD) * 100 : 0)
+                : (totalCostTHB > 0 ? (plTHB / totalCostTHB) * 100 : 0);
 
             return {
                 totalCostUSD, totalMktUSD, totalCostTHB, totalMktTHB,
@@ -6599,11 +6601,12 @@
             // Card 1: All Portfolios Overview
             const allM = calcPortfolioMetrics('ALL');
             const isAllActive = (activePortfolioId === 'ALL');
-            const allSign = allM.plUSD >= 0 ? '+' : '-';
-            const allPlClass = allM.plUSD >= 0 ? 'text-profit' : 'text-loss';
+            const allIsPos = (currentCalcMode === 'DIME') ? (allM.plUSD >= 0) : (allM.plTHB >= 0);
+            const allSign = allIsPos ? '+' : '-';
+            const allPlClass = allIsPos ? 'text-profit' : 'text-loss';
             const allPlDisplay = (allM.totalCostUSD === 0 && allM.totalMktUSD === 0)
                 ? `<div class="text-muted fw-bold" style="font-size: 0.85rem;">- 0.00% (฿0.00)</div>`
-                : `<div class="${allPlClass} fw-bold" style="font-size: 0.85rem;">↗ ${allSign}${Math.abs(allM.plPercent).toFixed(2)}% (${allSign}฿${Math.abs(allM.plTHB).toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2})})</div>`;
+                : `<div class="${allPlClass} fw-bold" style="font-size: 0.85rem;">${allIsPos ? '↗' : '↘'} ${allSign}${Math.abs(allM.plPercent).toFixed(2)}% (${allSign}฿${Math.abs(allM.plTHB).toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2})})</div>`;
 
             html += `
                 <div class="portfolio-card ${isAllActive ? 'active-port' : ''}" onclick="selectPortfolio('ALL')">
@@ -6638,11 +6641,12 @@
             portfolios.forEach((p, index) => {
                 const m = calcPortfolioMetrics(p.id);
                 const isActive = (activePortfolioId === p.id);
-                const sign = m.plUSD >= 0 ? '+' : '-';
-                const plClass = m.plUSD >= 0 ? 'text-profit' : 'text-loss';
+                const isPos = (currentCalcMode === 'DIME') ? (m.plUSD >= 0) : (m.plTHB >= 0);
+                const sign = isPos ? '+' : '-';
+                const plClass = isPos ? 'text-profit' : 'text-loss';
                 const plDisplay = (m.totalCostUSD === 0 && m.totalMktUSD === 0)
                     ? `<div class="text-muted fw-bold" style="font-size: 0.85rem;">- 0.00% (฿0.00)</div>`
-                    : `<div class="${plClass} fw-bold" style="font-size: 0.85rem;">↗ ${sign}${Math.abs(m.plPercent).toFixed(2)}% (${sign}฿${Math.abs(m.plTHB).toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2})})</div>`;
+                    : `<div class="${plClass} fw-bold" style="font-size: 0.85rem;">${isPos ? '↗' : '↘'} ${sign}${Math.abs(m.plPercent).toFixed(2)}% (${sign}฿${Math.abs(m.plTHB).toLocaleString('th-TH', {minimumFractionDigits: 2, maximumFractionDigits: 2})})</div>`;
 
                 let chipsHTML = '';
                 if (m.tickers.length > 0) {
@@ -21331,16 +21335,25 @@ ${modeDirective}
                                     generationConfig: {
                                         temperature: 0.35,
                                         topP: 0.85,
-                                        maxOutputTokens: 2500
+                                        maxOutputTokens: 8192
                                     }
                                 })
                             });
 
                             if (res.ok) {
                                 const json = await res.json();
-                                const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                                const cand = json?.candidates?.[0];
+                                const parts = cand?.content?.parts || [];
+                                const rawText = parts
+                                    .filter(p => p && !p.thought && typeof p.text === 'string')
+                                    .map(p => p.text)
+                                    .join('\n')
+                                    .trim();
                                 if (rawText) {
                                     aiText = formatGeminiMarkdown(rawText);
+                                    if (cand?.finishReason === 'MAX_TOKENS') {
+                                        aiText += `<div class="alert alert-warning py-2 px-3 mt-3 small mb-0 rounded-3">⚠️ บทวิเคราะห์ยาวเกินขีดจำกัดบางส่วน กดปุ่ม <strong>🔄 วิเคราะห์ใหม่</strong> เพื่อสร้างสรุปฉบับเต็มอีกครั้ง</div>`;
+                                    }
                                     if (candModel !== selectedModel) {
                                         localStorage.setItem('gemini_model', candModel);
                                         const sel = document.getElementById('geminiModelSelect');
