@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-12T10:35:37Z",
-  "updated_at_thai": "12 ธ.ค. 2569 17:35 น.",
-  "meta_refresh_at": "2026-12-12T10:35:37Z",
+  "updated_at": "2026-12-13T02:18:40Z",
+  "updated_at_thai": "13 ธ.ค. 2569 09:18 น.",
+  "meta_refresh_at": "2026-12-13T02:18:40Z",
   "fx": {
     "USDTHB": 33.9
   },
   "indices": {
     "^IXIC": {
       "price": 23587.96,
-      "prevClose": 23334.34,
-      "change": 253.62,
+      "prevClose": 23334.3,
+      "change": 253.66,
       "changePct": 1.09,
       "name": "Nasdaq"
     },
@@ -57,8 +57,8 @@
     },
     "^NDX": {
       "price": 26312.85,
-      "prevClose": 25980.12,
-      "change": 332.73,
+      "prevClose": 25980.1,
+      "change": 332.75,
       "changePct": 1.28,
       "name": "NDX 100"
     }
