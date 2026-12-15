@@ -1,103 +1,103 @@
 {
-  "updated_at": "2026-12-14T06:32:07Z",
-  "updated_at_thai": "14 ธ.ค. 2569 13:32 น.",
-  "meta_refresh_at": "2026-12-14T06:32:07Z",
+  "updated_at": "2026-12-15T02:35:41Z",
+  "updated_at_thai": "15 ธ.ค. 2569 09:35 น.",
+  "meta_refresh_at": "2026-12-15T02:35:41Z",
   "fx": {
-    "USDTHB": 34.07
+    "USDTHB": 33.96
   },
   "indices": {
     "^IXIC": {
-      "price": 23587.96,
-      "prevClose": 23334.3,
-      "change": 253.66,
-      "changePct": 1.09,
+      "price": 23308.75,
+      "prevClose": 23587.96,
+      "change": -279.21,
+      "changePct": -1.18,
       "name": "Nasdaq"
     },
     "^VIX": {
-      "price": 23.25,
-      "prevClose": 26.23,
-      "change": -2.98,
-      "changePct": -11.36,
+      "price": 24.61,
+      "prevClose": 23.25,
+      "change": 1.36,
+      "changePct": 5.85,
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3729.1,
-      "prevClose": 3743.7,
-      "change": -14.6,
-      "changePct": -0.39,
+      "price": 3700.2,
+      "prevClose": 3689.6,
+      "change": 10.6,
+      "changePct": 0.29,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 105.56,
-      "prevClose": 105.51,
-      "change": 0.05,
-      "changePct": 0.05,
+      "price": 105.94,
+      "prevClose": 105.92,
+      "change": 0.02,
+      "changePct": 0.02,
       "name": "DXY Index"
     },
     "^GSPC": {
-      "price": 7066.17,
-      "prevClose": 7046.57,
-      "change": 19.6,
-      "changePct": 0.28,
+      "price": 6984.58,
+      "prevClose": 7066.17,
+      "change": -81.59,
+      "changePct": -1.15,
       "name": "S&P 500"
     },
     "^DJI": {
-      "price": 48993.88,
-      "prevClose": 49148.6,
-      "change": -154.72,
-      "changePct": -0.31,
+      "price": 48499.55,
+      "prevClose": 48993.88,
+      "change": -494.33,
+      "changePct": -1.01,
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 77.87,
-      "prevClose": 77.2,
-      "change": 0.67,
-      "changePct": 0.87,
+      "price": 77.52,
+      "prevClose": 77.52,
+      "change": 0.0,
+      "changePct": 0.0,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
-      "price": 26312.85,
-      "prevClose": 25980.1,
-      "change": 332.75,
-      "changePct": 1.28,
+      "price": 25951.63,
+      "prevClose": 26312.85,
+      "change": -361.22,
+      "changePct": -1.37,
       "name": "NDX 100"
     }
   },
   "prices": {
-    "AMD": 420.28,
-    "SOXX": 133.75,
-    "TSLA": 349.17,
-    "META": 687.34,
-    "SPY": 705.29,
-    "GOOGL": 268.85,
-    "BRK-B": 560.72,
-    "GRID": 152.29,
-    "QQQ": 640.57,
-    "VXUS": 78.26,
-    "JEPQ": 52.86,
-    "MU": 756.75,
-    "SPYD": 47.49,
-    "VOO": 648.43,
-    "QQQM": 263.72,
-    "SMH": 427.03,
-    "XLV": 179.46,
-    "NFLX": 61.89,
-    "JEPI": 55.23,
-    "VRT": 172.29,
-    "LLY": 1374.86,
-    "PLTR": 179.83,
-    "VTI": 348.38,
-    "CRWD": 231.4,
-    "SPMO": 123.04,
-    "CIEN": 243.01,
-    "AAPL": 338.65,
-    "AMZN": 252.39,
-    "INTC": 54.65,
-    "MSFT": 439.91,
-    "NVDA": 127.53,
-    "BRK.B": 560.72,
-    "SCHD": 34.02,
-    "COIN": 97.53
+    "AMD": 408.5,
+    "SOXX": 129.36,
+    "TSLA": 362.57,
+    "META": 659.14,
+    "SPY": 697.43,
+    "GOOGL": 266.59,
+    "BRK-B": 561.38,
+    "GRID": 151.26,
+    "QQQ": 631.8,
+    "VXUS": 77.42,
+    "JEPQ": 52.24,
+    "MU": 739.65,
+    "SPYD": 47.24,
+    "VOO": 641.02,
+    "QQQM": 260.22,
+    "SMH": 414.88,
+    "XLV": 178.4,
+    "NFLX": 59.41,
+    "JEPI": 54.75,
+    "VRT": 170.58,
+    "LLY": 1363.35,
+    "PLTR": 175.89,
+    "VTI": 344.55,
+    "CRWD": 227.34,
+    "SPMO": 121.67,
+    "CIEN": 249.96,
+    "AAPL": 332.67,
+    "AMZN": 253.28,
+    "INTC": 51.86,
+    "MSFT": 428.19,
+    "NVDA": 123.62,
+    "BRK.B": 561.38,
+    "SCHD": 33.63,
+    "COIN": 94.69
   },
   "extended_hours": {},
   "dividends": {
@@ -165,7 +165,7 @@
     },
     "GOOGL": {
       "divPerShare": 0.87,
-      "yieldPct": 0.32,
+      "yieldPct": 0.33,
       "months": [
         3,
         6,
@@ -198,7 +198,7 @@
     },
     "JEPI": {
       "divPerShare": 4.602,
-      "yieldPct": 8.33,
+      "yieldPct": 8.41,
       "months": [
         2,
         3,
@@ -218,7 +218,7 @@
     },
     "JEPQ": {
       "divPerShare": 7.037,
-      "yieldPct": 13.31,
+      "yieldPct": 13.47,
       "months": [
         2,
         3,
@@ -238,7 +238,7 @@
     },
     "LLY": {
       "divPerShare": 6.92,
-      "yieldPct": 0.5,
+      "yieldPct": 0.51,
       "months": [
         2,
         5,
@@ -251,20 +251,20 @@
     },
     "META": {
       "divPerShare": 2.1,
-      "yieldPct": 0.31,
+      "yieldPct": 0.32,
       "months": [
         3,
         6,
         9,
         12
       ],
-      "lastExDate": "2026-09-21",
-      "exDay": 21,
-      "payDay": 26
+      "lastExDate": "2026-12-14",
+      "exDay": 14,
+      "payDay": 19
     },
     "MSFT": {
       "divPerShare": 3.71,
-      "yieldPct": 0.84,
+      "yieldPct": 0.87,
       "months": [
         2,
         5,
@@ -277,7 +277,7 @@
     },
     "MU": {
       "divPerShare": 0.565,
-      "yieldPct": 0.07,
+      "yieldPct": 0.08,
       "months": [
         3,
         7,
@@ -297,7 +297,7 @@
     },
     "NVDA": {
       "divPerShare": 0.76,
-      "yieldPct": 0.6,
+      "yieldPct": 0.61,
       "months": [
         3,
         6,
@@ -317,7 +317,7 @@
     },
     "QQQ": {
       "divPerShare": 3.091,
-      "yieldPct": 0.48,
+      "yieldPct": 0.49,
       "months": [
         3,
         6,
@@ -330,7 +330,7 @@
     },
     "QQQM": {
       "divPerShare": 1.316,
-      "yieldPct": 0.5,
+      "yieldPct": 0.51,
       "months": [
         3,
         6,
@@ -343,7 +343,7 @@
     },
     "SCHD": {
       "divPerShare": 1.057,
-      "yieldPct": 3.11,
+      "yieldPct": 3.14,
       "months": [
         3,
         6,
@@ -356,7 +356,7 @@
     },
     "SMH": {
       "divPerShare": 1.105,
-      "yieldPct": 0.26,
+      "yieldPct": 0.27,
       "months": [
         12
       ],
@@ -366,7 +366,7 @@
     },
     "SOXX": {
       "divPerShare": 0.4173,
-      "yieldPct": 0.31,
+      "yieldPct": 0.32,
       "months": [
         3,
         6,
@@ -379,7 +379,7 @@
     },
     "SPMO": {
       "divPerShare": 1.1,
-      "yieldPct": 0.89,
+      "yieldPct": 0.9,
       "months": [
         3,
         6,
@@ -392,7 +392,7 @@
     },
     "SPY": {
       "divPerShare": 7.583,
-      "yieldPct": 1.08,
+      "yieldPct": 1.09,
       "months": [
         3,
         6,
@@ -405,7 +405,7 @@
     },
     "SPYD": {
       "divPerShare": 2.06,
-      "yieldPct": 4.34,
+      "yieldPct": 4.36,
       "months": [
         3,
         6,
@@ -425,7 +425,7 @@
     },
     "VOO": {
       "divPerShare": 7.428,
-      "yieldPct": 1.15,
+      "yieldPct": 1.16,
       "months": [
         3,
         6,
@@ -451,7 +451,7 @@
     },
     "VTI": {
       "divPerShare": 3.949,
-      "yieldPct": 1.13,
+      "yieldPct": 1.15,
       "months": [
         3,
         6,
@@ -464,7 +464,7 @@
     },
     "VXUS": {
       "divPerShare": 1.985,
-      "yieldPct": 2.54,
+      "yieldPct": 2.56,
       "months": [
         3,
         6,
@@ -477,7 +477,7 @@
     },
     "XLV": {
       "divPerShare": 2.55,
-      "yieldPct": 1.42,
+      "yieldPct": 1.43,
       "months": [
         3,
         6,
@@ -542,9 +542,9 @@
       "date": "2026-12-10",
       "ticker": "CIEN",
       "name": "Ciena Corporation",
-      "time": "BMO",
+      "time": "AMC",
       "sector": "other",
-      "epsEst": 1.76,
+      "epsEst": 1.77,
       "epsAct": null,
       "revEst": null,
       "revAct": null,
@@ -567,7 +567,7 @@
       "revSurprise": 0,
       "epsSurprise": 0,
       "priceChange": 0,
-      "status": "UPCOMING",
+      "status": "ANNOUNCED",
       "isLive": true
     },
     {
@@ -576,7 +576,7 @@
       "name": "Micron Technology, Inc.",
       "time": "AMC",
       "sector": "tech",
-      "epsEst": 37.95,
+      "epsEst": 38.01,
       "epsAct": null,
       "revEst": null,
       "revAct": null,
@@ -603,12 +603,12 @@
       "isLive": true
     },
     {
-      "date": "2027-01-13",
-      "ticker": "WFC",
-      "name": "Wells Fargo & Company",
-      "time": "AMC",
+      "date": "2027-01-14",
+      "ticker": "JPM",
+      "name": "J P Morgan Chase & Co",
+      "time": "BMO",
       "sector": "other",
-      "epsEst": 1.86,
+      "epsEst": 5.91,
       "epsAct": null,
       "revEst": null,
       "revAct": null,
@@ -620,11 +620,11 @@
     },
     {
       "date": "2027-01-14",
-      "ticker": "JPM",
-      "name": "J P Morgan Chase & Co",
+      "ticker": "WFC",
+      "name": "Wells Fargo & Company",
       "time": "BMO",
       "sector": "other",
-      "epsEst": 5.91,
+      "epsEst": 1.86,
       "epsAct": null,
       "revEst": null,
       "revAct": null,
@@ -649,13 +649,25 @@
       "priceChange": 0,
       "status": "UPCOMING",
       "isLive": true
+    },
+    {
+      "date": "2027-01-19",
+      "ticker": "NFLX",
+      "name": "Netflix, Inc.",
+      "time": "AMC",
+      "sector": "other",
+      "epsEst": 0.67,
+      "epsAct": null,
+      "revEst": null,
+      "revAct": null,
+      "revSurprise": 0,
+      "epsSurprise": 0,
+      "priceChange": 0,
+      "status": "UPCOMING",
+      "isLive": true
     }
   ],
   "sp500_history": [
-    {
-      "date": "2026-06-12",
-      "close": 7431.46
-    },
     {
       "date": "2026-06-15",
       "close": 7554.29
@@ -1159,6 +1171,10 @@
     {
       "date": "2026-12-11",
       "close": 7066.17
+    },
+    {
+      "date": "2026-12-14",
+      "close": 6984.58
     }
   ]
 }
