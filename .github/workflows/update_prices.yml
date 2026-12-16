@@ -27,6 +27,9 @@ jobs:
       - name: Run Update Prices
         run: python scripts/update_prices.py || true
 
+      - name: Run Update Technical & Risk Data
+        run: python scripts/update_technical.py || true
+
       - name: Run Update News
         run: python scripts/update_news.py || true
 
@@ -34,11 +37,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json data/news.json
+          git add data/prices.json data/news.json data/technical.json
           if git diff --staged --quiet; then
-            echo "No price or news changes to commit."
+            echo "No price, technical, or news changes to commit."
           else
-            git commit -m "Auto-update stock prices, FX & news [skip ci]"
+            git commit -m "Auto-update stock prices, FX, technical & news [skip ci]"
             git pull --rebase origin main || true
             git push
           fi

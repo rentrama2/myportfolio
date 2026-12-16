@@ -5567,9 +5567,9 @@
                             วิเคราะห์สถานะสัญญาณ BUY/WATCH, กราฟแท่งเทียนพร้อม EMA แนวรับ-แนวต้าน และมาตรวัดความแข็งแรงโมเมนตัม 1D ถึง 1Y
                         </small>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.78rem;">
-                            🟢 Live Technical Engine
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span id="techDataSourceBadge" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.76rem;">
+                            🟢 Real Yahoo OHLCV
                         </span>
                     </div>
                 </div>
@@ -5920,6 +5920,132 @@
                     </div>
 
                 </div>
+
+                <!-- Real Quantitative Risk Analytics Card (Stock Risk Profile + Portfolio Weighted Risk) -->
+                <div class="card border-0 shadow-sm rounded-4 mt-3 mb-3 overflow-hidden" id="realRiskAnalyticsCard">
+                    <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fs-5">🛡️</span>
+                            <div>
+                                <h6 class="fw-bold m-0" style="letter-spacing: -0.2px;">
+                                    วิเคราะห์ความเสี่ยงเชิงปริมาณจากข้อมูลตลาดจริง (Real Quantitative Risk Engine)
+                                </h6>
+                                <small class="text-muted" id="riskEngineSubtitle" style="font-size: 0.73rem;">
+                                    คำนวณจากราคาปิดจริงย้อนหลัง 1 ปี (252 วันทำการ) เทียบดัชนี S&P 500
+                                </small>
+                            </div>
+                        </div>
+                        <span id="riskPortfolioLevelBadge" class="badge rounded-pill bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-1 fw-bold" style="font-size: 0.74rem;">
+                            กำลังคำนวณความเสี่ยงพอร์ต...
+                        </span>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="row g-3">
+                            <!-- Left: Selected Stock Real Risk Profile -->
+                            <div class="col-lg-6">
+                                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-bold small">📌 ความเสี่ยงรายหุ้น: <span id="riskSelectedTicker" class="text-primary">NVDA</span></span>
+                                        <span id="riskSelectedStockBadge" class="badge rounded-pill bg-secondary-subtle text-secondary" style="font-size: 0.68rem;">-</span>
+                                    </div>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6 col-sm-3">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Beta (vs S&P)</div>
+                                                <div class="fw-bolder fs-6" id="valRiskBeta">-</div>
+                                                <div class="text-muted" id="lblRiskBeta" style="font-size: 0.64rem;">-</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Volatility (1Y)</div>
+                                                <div class="fw-bolder fs-6" id="valRiskVol">-</div>
+                                                <div class="text-muted" id="lblRiskVol" style="font-size: 0.64rem;">ความผันผวน/ปี</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Max DD (1Y)</div>
+                                                <div class="fw-bolder fs-6 text-danger" id="valRiskMaxDD">-</div>
+                                                <div class="text-muted" style="font-size: 0.64rem;">ตกหนักสุดรอบปี</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Sharpe (1Y)</div>
+                                                <div class="fw-bolder fs-6" id="valRiskSharpe">-</div>
+                                                <div class="text-muted" id="lblRiskSharpe" style="font-size: 0.64rem;">ความคุ้มเสี่ยง</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 52-Week Range Indicator -->
+                                    <div class="p-2.5 rounded-3 bg-body border">
+                                        <div class="d-flex justify-content-between align-items-center mb-1" style="font-size: 0.72rem;">
+                                            <span class="fw-bold text-muted">กรอบราคา 52 สัปดาห์ (52W Range)</span>
+                                            <span class="fw-bold" id="valRiskDist52w">-</span>
+                                        </div>
+                                        <div class="position-relative my-2" style="height: 8px; border-radius: 99px; background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #10b981 100%);">
+                                            <div id="risk52wMarker" style="position: absolute; top: -4px; left: 50%; width: 16px; height: 16px; border-radius: 50%; background: #0f172a; border: 2px solid #ffffff; transform: translateX(-50%); box-shadow: 0 1px 4px rgba(0,0,0,0.35);"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-between text-muted fw-semibold" style="font-size: 0.70rem;">
+                                            <span>Low: <strong id="valRisk52wLow">-</strong></span>
+                                            <span id="valRisk52wPos" class="text-primary">-</span>
+                                            <span>High: <strong id="valRisk52wHigh">-</strong></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Portfolio Weighted Real Risk Profile -->
+                            <div class="col-lg-6">
+                                <div class="p-3 rounded-3 border bg-body-tertiary h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-bold small">💼 ความเสี่ยงรวมทั้งพอร์ตของคุณ (ถ่วงน้ำหนักจริง)</span>
+                                        <span class="text-muted" id="valPortRiskCoverage" style="font-size: 0.70rem;">-</span>
+                                    </div>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Portfolio Beta</div>
+                                                <div class="fw-bolder fs-6 text-primary" id="valPortBeta">-</div>
+                                                <div class="text-muted" id="lblPortBeta" style="font-size: 0.64rem;">เทียบ S&P 500</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Avg Volatility</div>
+                                                <div class="fw-bolder fs-6" id="valPortVol">-</div>
+                                                <div class="text-muted" style="font-size: 0.64rem;">ผันผวนเฉลี่ย/ปี</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3 bg-body border text-center h-100">
+                                                <div class="text-muted" style="font-size: 0.67rem;">Avg Max DD</div>
+                                                <div class="fw-bolder fs-6 text-danger" id="valPortMaxDD">-</div>
+                                                <div class="text-muted" style="font-size: 0.64rem;">ความเสี่ยงขาลง</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-sm-6">
+                                            <div class="p-2 rounded-3 bg-body border h-100">
+                                                <div class="fw-bold text-danger mb-1" style="font-size: 0.70rem;">🔥 ตัวที่ผันผวนสูงสุดในพอร์ต</div>
+                                                <div id="listPortHighRisk" class="d-flex flex-wrap gap-1"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="p-2 rounded-3 bg-body border h-100">
+                                                <div class="fw-bold text-success mb-1" style="font-size: 0.70rem;">🛡️ ตัวช่วยประคองพอร์ต (Defensive)</div>
+                                                <div id="listPortLowRisk" class="d-flex flex-wrap gap-1"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Unified ETF Overlap Banner (Links to full Portfolio & Head-to-Head ETF Overlap Analyzer) -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 p-3 p-md-4 bg-body-tertiary border d-flex flex-row justify-content-between align-items-center flex-wrap gap-3">
                     <div class="d-flex align-items-center gap-3">
@@ -12187,7 +12313,12 @@
                     try { renderMacroIndices(); } catch(e) {}
                 }
 
-                // 7. อัปเดตข้อมูล Technical Analysis & กราฟแท่งเทียน
+                // 7. อัปเดตข้อมูล Technical Analysis & กราฟแท่งเทียน (Real OHLCV)
+                try {
+                    if (typeof loadRealTechnicalData === 'function') {
+                        await loadRealTechnicalData();
+                    }
+                } catch(e) {}
                 if (typeof renderTechWatchlist === 'function') {
                     try { renderTechWatchlist(); } catch(e) {}
                 }
@@ -18951,35 +19082,422 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
+        // =====================================================================
+        // MODULE: REAL TECHNICAL & RISK DATA ENGINE (Yahoo Finance 1Y Daily OHLCV)
+        // =====================================================================
+        window.realTechnicalData = { updated_at: null, updated_at_thai: null, tickers: {} };
+        try {
+            const cachedTech = JSON.parse(localStorage.getItem('myRealTechnicalData') || 'null');
+            if (cachedTech && cachedTech.tickers && typeof cachedTech.tickers === 'object') {
+                window.realTechnicalData = cachedTech;
+            }
+        } catch(e) {}
+
+        const _inFlightTechFetch = new Set();
+
+        function formatCompactVolume(v) {
+            if (!v || isNaN(v)) return '-';
+            if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B';
+            if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
+            if (v >= 1e3) return (v / 1e3).toFixed(0) + 'K';
+            return String(Math.round(v));
+        }
+
+        function formatShortThaiDate(isoDate) {
+            if (!isoDate || typeof isoDate !== 'string') return '';
+            const parts = isoDate.split('-');
+            if (parts.length < 3) return isoDate;
+            const months = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const m = parseInt(parts[1], 10);
+            const d = parseInt(parts[2], 10);
+            return `${d} ${months[m] || parts[1]}`;
+        }
+
+        function lookupRealTechEntry(ticker) {
+            if (!window.realTechnicalData || !window.realTechnicalData.tickers) return null;
+            const tk = (ticker || '').toUpperCase().trim();
+            const map = window.realTechnicalData.tickers;
+            return map[tk] || map[tk.replace('.', '-')] || map[tk.replace('-', '.')] || null;
+        }
+
+        window.loadRealTechnicalData = async function() {
+            const urls = [
+                `https://raw.githubusercontent.com/rentrama2/myportfolio/main/data/technical.json?t=${Date.now()}`,
+                `./data/technical.json?t=${Date.now()}`,
+                `https://rentrama2.github.io/myportfolio/data/technical.json?t=${Date.now()}`
+            ];
+            for (const url of urls) {
+                try {
+                    const res = await fetchWithTimeout(url, { cache: 'no-store' }, 4500);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.tickers && typeof data.tickers === 'object' && Object.keys(data.tickers).length > 0) {
+                            // Merge while keeping any browser-fetched custom tickers
+                            const mergedTickers = Object.assign({}, window.realTechnicalData.tickers || {}, data.tickers);
+                            window.realTechnicalData = {
+                                updated_at: data.updated_at || null,
+                                updated_at_thai: data.updated_at_thai || null,
+                                source: data.source || 'Yahoo Finance 1Y Daily OHLCV',
+                                tickers: mergedTickers
+                            };
+                            try { localStorage.setItem('myRealTechnicalData', JSON.stringify(window.realTechnicalData)); } catch(e) {}
+                            if (typeof renderTechWatchlist === 'function') renderTechWatchlist();
+                            if (typeof renderActiveTechnicalChart === 'function') renderActiveTechnicalChart();
+                            if (typeof renderTrendGauges === 'function' && typeof activeTechTicker !== 'undefined') renderTrendGauges(activeTechTicker);
+                            if (typeof renderRealRiskAnalytics === 'function' && typeof activeTechTicker !== 'undefined') renderRealRiskAnalytics(activeTechTicker);
+                            return true;
+                        }
+                    }
+                } catch(e) {}
+            }
+            return false;
+        };
+
+        function computeRealTechnicalFromBars(bars) {
+            if (!Array.isArray(bars) || bars.length < 20) return null;
+            const closes = bars.map(b => b.close);
+            const highs = bars.map(b => b.high);
+            const lows = bars.map(b => b.low);
+            const vols = bars.map(b => b.volume || 0);
+            const curPrice = closes[closes.length - 1];
+            const prevClose = closes.length >= 2 ? closes[closes.length - 2] : curPrice;
+            const changePct = prevClose > 0 ? Number((((curPrice - prevClose) / prevClose) * 100).toFixed(2)) : 0;
+
+            const calcEmaSeries = (arr, period) => {
+                const k = 2 / (period + 1);
+                const out = [];
+                if (arr.length >= period) {
+                    let seed = arr.slice(0, period).reduce((a, b) => a + b, 0) / period;
+                    for (let i = 0; i < period - 1; i++) {
+                        out.push(arr.slice(0, i + 1).reduce((a, b) => a + b, 0) / (i + 1));
+                    }
+                    let ema = seed;
+                    out.push(ema);
+                    for (let i = period; i < arr.length; i++) {
+                        ema = arr[i] * k + ema * (1 - k);
+                        out.push(ema);
+                    }
+                } else {
+                    let ema = arr[0];
+                    for (let i = 0; i < arr.length; i++) {
+                        ema = arr[i] * k + ema * (1 - k);
+                        out.push(ema);
+                    }
+                }
+                return out;
+            };
+
+            const ema20Arr = calcEmaSeries(closes, 20);
+            const ema50Arr = calcEmaSeries(closes, 50);
+            const ema200Arr = calcEmaSeries(closes, 200);
+            const sma50 = Number((closes.slice(-50).reduce((a, b) => a + b, 0) / Math.min(50, closes.length)).toFixed(2));
+            const sma200 = Number((closes.slice(-200).reduce((a, b) => a + b, 0) / Math.min(200, closes.length)).toFixed(2));
+
+            // Wilder RSI(14)
+            let rsi14 = 50;
+            if (closes.length >= 15) {
+                let gains = [], losses = [];
+                for (let i = 1; i < closes.length; i++) {
+                    const d = closes[i] - closes[i - 1];
+                    gains.push(Math.max(0, d));
+                    losses.push(Math.max(0, -d));
+                }
+                let ag = gains.slice(0, 14).reduce((a, b) => a + b, 0) / 14;
+                let al = losses.slice(0, 14).reduce((a, b) => a + b, 0) / 14;
+                for (let i = 14; i < gains.length; i++) {
+                    ag = (ag * 13 + gains[i]) / 14;
+                    al = (al * 13 + losses[i]) / 14;
+                }
+                rsi14 = al === 0 ? (ag > 0 ? 100 : 50) : Number((100 - (100 / (1 + ag / al))).toFixed(2));
+            }
+
+            // MACD (12, 26, 9)
+            let macd = { line: 0, signal: 0, hist: 0 };
+            if (closes.length >= 26) {
+                const e12 = calcEmaSeries(closes, 12);
+                const e26 = calcEmaSeries(closes, 26);
+                const mSeries = e12.map((v, idx) => v - e26[idx]);
+                const sSeries = calcEmaSeries(mSeries, 9);
+                const line = Number(mSeries[mSeries.length - 1].toFixed(3));
+                const sig = Number(sSeries[sSeries.length - 1].toFixed(3));
+                macd = { line, signal: sig, hist: Number((line - sig).toFixed(3)) };
+            }
+
+            // Bollinger (20, 2)
+            const win20 = closes.slice(-20);
+            const bMid = win20.reduce((a, b) => a + b, 0) / win20.length;
+            const bStd = Math.sqrt(win20.reduce((a, b) => a + Math.pow(b - bMid, 2), 0) / win20.length);
+            const bollinger = { mid: Number(bMid.toFixed(2)), upper: Number((bMid + 2 * bStd).toFixed(2)), lower: Number((bMid - 2 * bStd).toFixed(2)) };
+
+            // ATR(14)
+            let trs = bars.map((b, i) => i === 0 ? (b.high - b.low) : Math.max(b.high - b.low, Math.abs(b.high - bars[i - 1].close), Math.abs(b.low - bars[i - 1].close)));
+            let atr14 = trs.slice(0, Math.min(14, trs.length)).reduce((a, b) => a + b, 0) / Math.min(14, trs.length);
+            for (let i = 14; i < trs.length; i++) atr14 = (atr14 * 13 + trs[i]) / 14;
+            atr14 = Number((atr14 > 0 ? atr14 : curPrice * 0.02).toFixed(2));
+
+            // Volume
+            const validVols = vols.filter(v => v > 0);
+            const curVol = validVols.length ? validVols[validVols.length - 1] : 0;
+            const avg20 = validVols.length ? Math.round(validVols.slice(-20).reduce((a, b) => a + b, 0) / Math.min(20, validVols.length)) : 0;
+            const avg50 = validVols.length ? Math.round(validVols.slice(-50).reduce((a, b) => a + b, 0) / Math.min(50, validVols.length)) : 0;
+            const volRatio = avg20 > 0 ? Number((curVol / avg20).toFixed(2)) : 1.0;
+
+            // S/R & 52W
+            const low20 = Math.min(...lows.slice(-20));
+            const high20 = Math.max(...highs.slice(-20));
+            const low60 = Math.min(...lows.slice(-60));
+            const high60 = Math.max(...highs.slice(-60));
+            const high52w = Number(Math.max(...highs).toFixed(2));
+            const low52w = Number(Math.min(...lows).toFixed(2));
+
+            const s1 = Number((low20 < curPrice * 0.998 ? low20 : curPrice - 1.1 * atr14).toFixed(2));
+            const s2 = Number((low60 < s1 * 0.995 ? low60 : s1 - 1.4 * atr14).toFixed(2));
+            const r1 = Number((high20 > curPrice * 1.002 ? high20 : curPrice + 1.1 * atr14).toFixed(2));
+            const r2 = Number((high60 > r1 * 1.005 ? high60 : r1 + 1.4 * atr14).toFixed(2));
+
+            let stopLoss = Number((s1 - 0.90 * atr14).toFixed(2));
+            if (stopLoss >= curPrice || stopLoss <= 0) stopLoss = Number(Math.max(0.01, curPrice - 1.5 * atr14).toFixed(2));
+            const riskAmt = Math.max(curPrice - stopLoss, curPrice * 0.015);
+            const targetTP = (r2 - curPrice) >= riskAmt * 1.5 ? r2 : Number((curPrice + riskAmt * 1.5).toFixed(2));
+            const rrRatio = Number(((targetTP - curPrice) / riskAmt).toFixed(1));
+
+            const retN = (n) => {
+                const base = closes[Math.max(0, closes.length - 1 - n)];
+                return base > 0 ? Number((((curPrice - base) / base) * 100).toFixed(2)) : 0;
+            };
+            const returns = { '1D': retN(1), '1W': retN(5), '1M': retN(21), '3M': retN(63), '6M': retN(126), '1Y': retN(closes.length - 1) };
+
+            // Risk Metrics
+            let dailyRets = [];
+            for (let i = 1; i < closes.length; i++) {
+                if (closes[i - 1] > 0) dailyRets.push((closes[i] - closes[i - 1]) / closes[i - 1]);
+            }
+            const meanR = dailyRets.reduce((a, b) => a + b, 0) / Math.max(1, dailyRets.length);
+            const varR = dailyRets.reduce((a, b) => a + Math.pow(b - meanR, 2), 0) / Math.max(1, dailyRets.length - 1);
+            const volAnn = Number((Math.sqrt(varR) * Math.sqrt(252) * 100).toFixed(2));
+
+            let peak = closes[0], maxDD = 0;
+            closes.forEach(c => {
+                if (c > peak) peak = c;
+                const dd = ((c - peak) / peak) * 100;
+                if (dd < maxDD) maxDD = dd;
+            });
+            maxDD = Number(maxDD.toFixed(2));
+            const sharpe = volAnn > 0 ? Number(((returns['1Y'] - 4.2) / volAnn).toFixed(2)) : 0;
+            const distFrom52wHighPct = high52w > 0 ? Number((((curPrice - high52w) / high52w) * 100).toFixed(2)) : 0;
+            const pos52wPct = (high52w - low52w) > 0 ? Number((((curPrice - low52w) / (high52w - low52w)) * 100).toFixed(1)) : 50;
+
+            const isTrendBull = (curPrice > sma50 && sma50 > sma200);
+            const isRsiGood = (rsi14 >= 45 && rsi14 <= 70);
+            const isMacdBull = (macd.line > macd.signal);
+            const isBollHealthy = (curPrice >= bollinger.mid && curPrice <= bollinger.upper);
+            const isVolGood = (volRatio >= 0.95);
+            const passCount = (isTrendBull ? 1 : 0) + (isRsiGood ? 1 : 0) + (isMacdBull ? 1 : 0) + (isBollHealthy ? 1 : 0) + (isVolGood ? 1 : 0);
+            const signal = passCount >= 4 ? 'BUY' : (passCount <= 1 ? 'SELL' : 'WATCH');
+
+            const clampScore = (v) => Math.max(5, Math.min(95, Math.round(v)));
+            const trendBonus = isTrendBull ? 12 : (curPrice < sma200 ? -10 : 0);
+            const macdBonus = isMacdBull ? 8 : -8;
+            const scores = {
+                '1D': clampScore(50 + returns['1D'] * 5.0 + (rsi14 - 50) * 0.35 + macdBonus * 0.5),
+                '1W': clampScore(50 + returns['1W'] * 3.0 + (rsi14 - 50) * 0.4 + macdBonus),
+                '1M': clampScore(50 + returns['1M'] * 1.8 + trendBonus * 0.7 + macdBonus * 0.6),
+                '3M': clampScore(50 + returns['3M'] * 1.1 + trendBonus),
+                '6M': clampScore(50 + returns['6M'] * 0.8 + trendBonus),
+                '1Y': clampScore(50 + returns['1Y'] * 0.55 + trendBonus)
+            };
+
+            const sliceStart = Math.max(0, bars.length - 90);
+            const compact = [];
+            for (let i = sliceStart; i < bars.length; i++) {
+                compact.push([
+                    bars[i].date,
+                    Number(bars[i].open.toFixed(2)),
+                    Number(bars[i].high.toFixed(2)),
+                    Number(bars[i].low.toFixed(2)),
+                    Number(bars[i].close.toFixed(2)),
+                    Math.round(bars[i].volume || 0),
+                    Number(ema20Arr[i].toFixed(2)),
+                    Number(ema50Arr[i].toFixed(2)),
+                    Number(ema200Arr[i].toFixed(2))
+                ]);
+            }
+
+            return {
+                price: Number(curPrice.toFixed(2)),
+                changePct,
+                signal,
+                passCount,
+                ema20: Number(ema20Arr[ema20Arr.length - 1].toFixed(2)),
+                ema50: Number(ema50Arr[ema50Arr.length - 1].toFixed(2)),
+                ema200: Number(ema200Arr[ema200Arr.length - 1].toFixed(2)),
+                sma50,
+                sma200,
+                rsi14,
+                macd,
+                bollinger,
+                atr14,
+                volume: { current: curVol, avg20, avg50, ratio: volRatio },
+                s1, s2, r1, r2, stopLoss, targetTP,
+                riskReward: `1:${rrRatio.toFixed(1)}`,
+                high52w, low52w, pos52wPct, distFrom52wHighPct,
+                returns, scores,
+                risk: { volatilityAnnualPct: volAnn, maxDrawdown1Y: maxDD, beta: null, sharpe1Y: sharpe },
+                candles: compact
+            };
+        }
+
+        window.fetchRealTechnicalForTicker = async function(ticker) {
+            const tk = (ticker || '').toUpperCase().trim();
+            if (!tk || _inFlightTechFetch.has(tk)) return false;
+            _inFlightTechFetch.add(tk);
+            const badge = document.getElementById('techDataSourceBadge');
+            if (badge && activeTechTicker === tk) {
+                badge.textContent = `⏳ กำลังดึงข้อมูล OHLCV จริงของ ${tk}...`;
+                badge.className = 'badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-1.5 rounded-pill fw-bold';
+            }
+            const sym = encodeURIComponent(tk.replace('.', '-'));
+            const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?range=1y&interval=1d`;
+            const customProxy = (localStorage.getItem('myCfProxyUrl') || '').trim().replace(/\/+$/, '');
+            const urls = [];
+            if (customProxy) urls.push(`${customProxy}/?url=${encodeURIComponent(yahooUrl)}`);
+            urls.push(`https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`);
+            urls.push(`https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`);
+
+            try {
+                for (const u of urls) {
+                    try {
+                        const res = await fetchWithTimeout(u, { cache: 'no-store' }, 5500);
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        const r0 = data?.chart?.result?.[0];
+                        if (!r0 || !Array.isArray(r0.timestamp)) continue;
+                        const q = r0.indicators?.quote?.[0] || {};
+                        const bars = [];
+                        for (let i = 0; i < r0.timestamp.length; i++) {
+                            const c = q.close?.[i];
+                            if (c == null || c <= 0) continue;
+                            const o = (q.open?.[i] > 0) ? q.open[i] : c;
+                            const h = (q.high?.[i] > 0) ? q.high[i] : Math.max(o, c);
+                            const l = (q.low?.[i] > 0) ? q.low[i] : Math.min(o, c);
+                            const v = (q.volume?.[i] >= 0) ? q.volume[i] : 0;
+                            const dt = new Date(r0.timestamp[i] * 1000).toISOString().split('T')[0];
+                            bars.push({ date: dt, open: o, high: h, low: l, close: c, volume: v });
+                        }
+                        const computed = computeRealTechnicalFromBars(bars);
+                        if (computed) {
+                            if (!window.realTechnicalData.tickers) window.realTechnicalData.tickers = {};
+                            window.realTechnicalData.tickers[tk] = computed;
+                            if (!window.realTechnicalData.updated_at_thai) {
+                                window.realTechnicalData.updated_at_thai = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+                            }
+                            try { localStorage.setItem('myRealTechnicalData', JSON.stringify(window.realTechnicalData)); } catch(e) {}
+                            if (activeTechTicker === tk) {
+                                renderTechWatchlist();
+                                renderActiveTechnicalChart();
+                                renderTrendGauges(tk);
+                                renderRealRiskAnalytics(tk);
+                            }
+                            return true;
+                        }
+                    } catch(e) {}
+                }
+            } finally {
+                _inFlightTechFetch.delete(tk);
+            }
+            return false;
+        };
+
         function getTechnicalData(ticker, tf) {
             ticker = (ticker || 'NVDA').toUpperCase().trim();
+            const realEntry = lookupRealTechEntry(ticker);
+
+            // Live market price override if available
+            let livePrice = 0;
+            if (typeof marketPrices !== 'undefined' && marketPrices[ticker] && marketPrices[ticker] > 0) {
+                livePrice = marketPrices[ticker];
+            } else if (typeof marketPrices !== 'undefined' && marketPrices[ticker.replace('.', '-')] > 0) {
+                livePrice = marketPrices[ticker.replace('.', '-')];
+            }
+
+            if (realEntry && Array.isArray(realEntry.candles) && realEntry.candles.length >= 10) {
+                const sliceCount = (tf === '1D') ? 22 : (tf === '1W' ? 35 : (tf === '1M' ? 50 : (tf === '3M' ? 70 : realEntry.candles.length)));
+                const rawSlice = realEntry.candles.slice(-Math.min(sliceCount, realEntry.candles.length));
+
+                const candles = rawSlice.map(row => ({
+                    date: formatShortThaiDate(row[0]),
+                    isoDate: row[0],
+                    open: Number(row[1]),
+                    high: Number(row[2]),
+                    low: Number(row[3]),
+                    close: Number(row[4]),
+                    volume: formatCompactVolume(row[5]),
+                    rawVolume: Number(row[5] || 0)
+                }));
+                const ema20 = rawSlice.map(row => Number(row[6]));
+                const ema50 = rawSlice.map(row => Number(row[7]));
+                const ema200 = rawSlice.map(row => Number(row[8]));
+
+                let curPrice = (livePrice > 0) ? livePrice : Number(realEntry.price || candles[candles.length - 1].close);
+                // Sync latest bar close cleanly with live price
+                if (candles.length > 0 && livePrice > 0) {
+                    const lastBar = candles[candles.length - 1];
+                    lastBar.close = Number(livePrice.toFixed(2));
+                    if (lastBar.close > lastBar.high) lastBar.high = lastBar.close;
+                    if (lastBar.close < lastBar.low) lastBar.low = lastBar.close;
+                }
+
+                let changePct = Number(realEntry.changePct || 0);
+                if (candles.length >= 2 && candles[candles.length - 2].close > 0 && livePrice > 0) {
+                    const prevC = candles[candles.length - 2].close;
+                    changePct = Number((((curPrice - prevC) / prevC) * 100).toFixed(2));
+                }
+
+                return {
+                    ticker,
+                    isReal: true,
+                    updatedAtThai: window.realTechnicalData?.updated_at_thai || null,
+                    price: Number(curPrice.toFixed(2)),
+                    changePct,
+                    signal: realEntry.signal || 'WATCH',
+                    passCount: realEntry.passCount ?? 2,
+                    candles,
+                    ema20,
+                    ema50,
+                    ema200,
+                    sma50: realEntry.sma50,
+                    sma200: realEntry.sma200,
+                    rsi14: realEntry.rsi14,
+                    macd: realEntry.macd,
+                    bollinger: realEntry.bollinger,
+                    volume: realEntry.volume,
+                    support: Number(realEntry.s1),
+                    resistance: Number(realEntry.r1),
+                    s1: Number(realEntry.s1),
+                    s2: Number(realEntry.s2),
+                    r1: Number(realEntry.r1),
+                    r2: Number(realEntry.r2),
+                    atr14: Number(realEntry.atr14),
+                    riskReward: realEntry.riskReward || '1:1.5',
+                    stopLoss: Number(realEntry.stopLoss),
+                    targetTP: Number(realEntry.targetTP),
+                    high52w: realEntry.high52w,
+                    low52w: realEntry.low52w,
+                    pos52wPct: realEntry.pos52wPct,
+                    distFrom52wHighPct: realEntry.distFrom52wHighPct,
+                    returns: realEntry.returns || {},
+                    scores: realEntry.scores || { '1D': 50, '1W': 50, '1M': 50, '3M': 50, '6M': 50, '1Y': 50 },
+                    risk: realEntry.risk || null
+                };
+            }
+
+            // Fallback when technical.json hasn't loaded yet or ticker is brand-new (marks isReal: false transparently)
             let rankedItem = (typeof top100StocksData !== 'undefined' ? top100StocksData.find(x => x.ticker === ticker) : null)
                 || (typeof topEtfsData !== 'undefined' ? topEtfsData.find(x => x.ticker === ticker) : null);
             let preset = screenshotPresetData[ticker];
 
-            let curPrice = 0;
-            if (typeof marketPrices !== 'undefined' && marketPrices[ticker] && marketPrices[ticker] > 0) {
-                curPrice = marketPrices[ticker];
-            } else if (typeof pricesUpdateData !== 'undefined' && pricesUpdateData?.prices?.[ticker]) {
-                curPrice = typeof pricesUpdateData.prices[ticker] === 'object' ? pricesUpdateData.prices[ticker].price : pricesUpdateData.prices[ticker];
-            } else if (rankedItem && rankedItem.price) {
-                curPrice = rankedItem.price;
-            } else if (preset && preset.price) {
-                curPrice = preset.price;
-            } else {
-                curPrice = 100;
-            }
-
-            let changePct = 0;
-            if (typeof pricesUpdateData !== 'undefined' && pricesUpdateData?.prices?.[ticker] && typeof pricesUpdateData.prices[ticker] === 'object' && pricesUpdateData.prices[ticker].changePct !== undefined) {
-                changePct = pricesUpdateData.prices[ticker].changePct;
-            } else if (rankedItem && rankedItem.change !== undefined) {
-                changePct = rankedItem.change;
-            } else if (preset && preset.changePct !== undefined) {
-                changePct = preset.changePct;
-            } else {
-                changePct = 0.22;
-            }
+            let curPrice = livePrice || (rankedItem && rankedItem.price) || (preset && preset.price) || 100;
+            let changePct = (rankedItem && rankedItem.change !== undefined) ? rankedItem.change : ((preset && preset.changePct !== undefined) ? preset.changePct : 0);
 
             let seed = 0;
             for (let i = 0; i < ticker.length; i++) seed += ticker.charCodeAt(i) * (i + 1);
@@ -19010,17 +19528,15 @@
                 let close = p;
                 let high = Math.max(open, close) + (curPrice * 0.008 * rnd);
                 let low = Math.min(open, close) - (curPrice * 0.008 * (1 - rnd));
-                
-                let barDate = new Date(now.getTime() - (count - 1 - i) * (tf === '1D' ? 3600000 : 86400000));
+                let barDate = new Date(now.getTime() - (count - 1 - i) * 86400000);
                 let dateStr = barDate.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
-
                 candles.push({
                     date: dateStr,
                     open: Number(open.toFixed(2)),
                     high: Number(high.toFixed(2)),
                     low: Number(low.toFixed(2)),
                     close: Number(close.toFixed(2)),
-                    volume: Math.round(15 + rnd * 30) + 'M'
+                    volume: '-'
                 });
             }
 
@@ -19039,145 +19555,36 @@
             let ema20 = calcEMA(20);
             let ema50 = calcEMA(35);
             let ema200 = calcEMA(50);
-
-            // 1. คำนวณ ATR 14 (Average True Range) เพื่อวัดความผันผวนจริง
-            let trArr = [];
-            for (let i = 0; i < candles.length; i++) {
-                if (i === 0) {
-                    trArr.push(candles[i].high - candles[i].low);
-                } else {
-                    let hl = candles[i].high - candles[i].low;
-                    let hc = Math.abs(candles[i].high - candles[i - 1].close);
-                    let lc = Math.abs(candles[i].low - candles[i - 1].close);
-                    trArr.push(Math.max(hl, hc, lc));
-                }
-            }
-            let atrPeriod = Math.min(14, candles.length);
-            let recentTR = trArr.slice(-atrPeriod);
-            let atr14 = Number((recentTR.reduce((a, b) => a + b, 0) / atrPeriod).toFixed(2));
-            if (atr14 <= 0) atr14 = Number((curPrice * 0.025).toFixed(2));
-
-            // 2. แยกแนวรับ-แนวต้านเป็น 2 ระดับ: Short-term (20 แท่ง) vs Medium/Long-term (50 แท่ง)
-            let shortBars = candles.slice(-20);
-            let rawS1 = Math.min(...shortBars.map(c => c.low));
-            let rawR1 = Math.max(...shortBars.map(c => c.high));
-
-            let allLows = candles.map(c => c.low);
-            let allHighs = candles.map(c => c.high);
-            let rawS2 = Math.min(...allLows);
-            let rawR2 = Math.max(...allHighs);
-
-            // ปรับระดับราคาให้สมเหตุสมผลเทียบกับราคาปัจจุบัน
-            let s1 = (rawS1 < curPrice) ? rawS1 : Number((curPrice - (1.1 * atr14)).toFixed(2));
-            let s2 = (rawS2 < s1) ? rawS2 : Number((s1 - (1.4 * atr14)).toFixed(2));
-            let r1 = (rawR1 > curPrice) ? rawR1 : Number((curPrice + (1.1 * atr14)).toFixed(2));
-            let r2 = (rawR2 > r1) ? rawR2 : Number((r1 + (1.4 * atr14)).toFixed(2));
-
-            // ตบแต่งระดับจิตวิทยา Round Numbers
-            function roundPsych(val) {
-                let round5 = Math.round(val / 5) * 5;
-                if (Math.abs(val - round5) / val < 0.007) return round5;
-                let round1 = Math.round(val);
-                if (Math.abs(val - round1) / val < 0.003) return round1;
-                return val;
-            }
-            s1 = roundPsych(s1);
-            s2 = roundPsych(s2);
-            r1 = roundPsych(r1);
-            r2 = roundPsych(r2);
-
-            // 3. Stop Loss: คำนวณจาก ATR และแนวรับโครงสร้าง S1 (วางใต้ S1 ลบระยะ Buffer เพื่อกัน Noise)
-            let stopLoss = Number((s1 - (0.90 * atr14)).toFixed(2));
-            if (stopLoss >= curPrice) {
-                stopLoss = Number((curPrice - (1.5 * atr14)).toFixed(2));
-            }
-
-            // 4. Take Profit: กำหนดจาก Risk/Reward อิงเป้าหมายแนวต้าน R2 (อย่างน้อย 1:1.5)
-            let risk = curPrice - stopLoss;
-            if (risk <= 0) risk = curPrice * 0.025;
-
-            let minReward = risk * 1.5;
-            let targetTP = r2;
-            if (targetTP <= curPrice || (targetTP - curPrice) < minReward) {
-                targetTP = Number((curPrice + minReward).toFixed(2));
-            }
-
-            let actualReward = targetTP - curPrice;
-            let rrRatio = actualReward / risk;
-            if (rrRatio < 1.0) {
-                targetTP = Number((curPrice + risk * 1.5).toFixed(2));
-                actualReward = targetTP - curPrice;
-                rrRatio = 1.5;
-            }
-            let riskReward = '1:' + rrRatio.toFixed(1);
-            let support = s1;
-            let resistance = r1;
-
-            let scores = {};
-            if (rankedItem) {
-                let baseScore = 52;
-                if (rankedItem.signal === 'BUY') {
-                    baseScore = rankedItem.score >= 6 ? 84 : 76;
-                } else if (rankedItem.signal === 'SELL') {
-                    baseScore = 32;
-                } else {
-                    baseScore = 48;
-                }
-                let mom = rankedItem.mom || {};
-                scores = {
-                    '1D': Math.min(95, Math.max(15, Math.round(baseScore + (mom.d1 ? mom.d1 * 1.5 : 0)))),
-                    '1W': Math.min(95, Math.max(15, Math.round(baseScore + (mom.w1 ? mom.w1 * 0.8 : 2)))),
-                    '1M': Math.min(95, Math.max(15, Math.round(baseScore + (mom.m1 ? mom.m1 * 0.4 : 4)))),
-                    '3M': Math.min(95, Math.max(15, Math.round(baseScore + (mom.m3 ? mom.m3 * 0.2 : 6)))),
-                    '6M': Math.min(95, Math.max(15, Math.round(baseScore + (mom.m6 ? mom.m6 * 0.1 : 8)))),
-                    '1Y': Math.min(95, Math.max(15, Math.round(baseScore + (mom.y1 ? mom.y1 * 0.05 : 10))))
-                };
-            } else if (preset && preset.scores) {
-                scores = Object.assign({}, preset.scores);
-            } else {
-                let base = Math.max(15, Math.min(88, Math.round(52 + (changePct * 4))));
-                scores = {
-                    '1D': base,
-                    '1W': Math.min(95, Math.max(15, Math.round(base * 0.92 + 4))),
-                    '1M': Math.min(95, Math.max(15, Math.round(base * 1.05 - 1))),
-                    '3M': Math.min(95, Math.max(15, Math.round(base * 1.12 - 3))),
-                    '6M': Math.min(95, Math.max(15, Math.round(base * 1.02 + 1))),
-                    '1Y': Math.min(95, Math.max(15, Math.round(base * 1.18 - 5)))
-                };
-            }
-
-            let score1D = scores['1D'];
-            let signal = 'WATCH';
-            if (rankedItem && rankedItem.signal) {
-                signal = rankedItem.signal;
-            } else if (preset && preset.signal) {
-                signal = preset.signal;
-            } else {
-                if (score1D >= 60) signal = 'BUY';
-                else if (score1D <= 40) signal = 'SELL';
-                else signal = 'WATCH';
-            }
+            let atr14 = Number((curPrice * 0.022).toFixed(2));
+            let s1 = Number((curPrice - 1.1 * atr14).toFixed(2));
+            let s2 = Number((s1 - 1.4 * atr14).toFixed(2));
+            let r1 = Number((curPrice + 1.1 * atr14).toFixed(2));
+            let r2 = Number((r1 + 1.4 * atr14).toFixed(2));
+            let stopLoss = Number((s1 - 0.90 * atr14).toFixed(2));
+            let risk = Math.max(curPrice - stopLoss, curPrice * 0.02);
+            let targetTP = Number((curPrice + risk * 1.5).toFixed(2));
+            let scores = { '1D': 50, '1W': 50, '1M': 50, '3M': 50, '6M': 50, '1Y': 50 };
 
             return {
                 ticker,
-                price: curPrice,
+                isReal: false,
+                price: Number(curPrice.toFixed(2)),
                 changePct,
-                signal,
+                signal: 'WATCH',
+                passCount: 2,
                 candles,
                 ema20,
                 ema50,
                 ema200,
-                support: Number(s1.toFixed(2)),
-                resistance: Number(r1.toFixed(2)),
-                s1: Number(s1.toFixed(2)),
-                s2: Number(s2.toFixed(2)),
-                r1: Number(r1.toFixed(2)),
-                r2: Number(r2.toFixed(2)),
-                atr14: Number(atr14.toFixed(2)),
-                riskReward,
+                support: s1,
+                resistance: r1,
+                s1, s2, r1, r2, atr14,
+                riskReward: '1:1.5',
                 stopLoss,
                 targetTP,
-                scores
+                returns: {},
+                scores,
+                risk: null
             };
         }
 
@@ -19295,6 +19702,25 @@
                 elInsight.innerHTML = msg;
             }
             drawCandlestickCanvas();
+
+            // Transparent Data Source Badge
+            const srcBadge = document.getElementById('techDataSourceBadge');
+            if (srcBadge) {
+                if (data.isReal) {
+                    const ts = data.updatedAtThai ? ` (${data.updatedAtThai})` : '';
+                    srcBadge.textContent = `🟢 ข้อมูลตลาดจริง Yahoo OHLCV${ts}`;
+                    srcBadge.className = 'badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill fw-bold';
+                } else {
+                    srcBadge.textContent = `⏳ กำลังรอซิงค์ข้อมูล OHLCV จริงของ ${data.ticker}...`;
+                    srcBadge.className = 'badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 px-3 py-1.5 rounded-pill fw-bold';
+                    if (typeof fetchRealTechnicalForTicker === 'function') {
+                        fetchRealTechnicalForTicker(data.ticker);
+                    }
+                }
+            }
+            if (typeof renderRealRiskAnalytics === 'function') {
+                renderRealRiskAnalytics(data.ticker);
+            }
         };
 
         function drawCandlestickCanvas() {
@@ -19758,154 +20184,109 @@
 
         function getTechnicalThesisData(ticker, curPrice, changePct) {
             ticker = (ticker || 'NVDA').toUpperCase().trim();
-            curPrice = curPrice || 100;
-            
-            // If ticker is NVDA and close to 233.95 (matching Image 1), return exact benchmark values
-            if (ticker === 'NVDA' && Math.abs(curPrice - 233.95) < 1.0) {
+            const td = getTechnicalData(ticker, '1D');
+            curPrice = curPrice || td.price || 100;
+            changePct = (changePct !== undefined && changePct !== null) ? changePct : (td.changePct || 0);
+
+            if (td && td.isReal) {
+                const sma50 = Number(td.sma50 || td.ema50[td.ema50.length - 1] || curPrice);
+                const sma200 = Number(td.sma200 || td.ema200[td.ema200.length - 1] || curPrice);
+                const isTrendBull = (curPrice > sma50 && sma50 > sma200);
+
+                const rsi = Number(td.rsi14 ?? 50);
+                const isRsiGood = (rsi >= 45 && rsi <= 70);
+
+                const lineVal = Number(td.macd?.line ?? 0);
+                const sigVal = Number(td.macd?.signal ?? 0);
+                const histVal = Number(td.macd?.hist ?? (lineVal - sigVal));
+                const isMacdBull = (lineVal > sigVal);
+
+                const bollMid = Number(td.bollinger?.mid ?? curPrice);
+                const bollUpper = Number(td.bollinger?.upper ?? curPrice * 1.05);
+                const bollLower = Number(td.bollinger?.lower ?? curPrice * 0.95);
+                const isBollHealthy = (curPrice >= bollMid && curPrice <= bollUpper);
+
+                const curVol = Number(td.volume?.current || 0);
+                const avg20 = Number(td.volume?.avg20 || 0);
+                const avg50 = Number(td.volume?.avg50 || 0);
+                const volRatio = Number(td.volume?.ratio || 1);
+                const isVolGood = (volRatio >= 0.95);
+
+                const passCount = (isTrendBull ? 1 : 0) + (isRsiGood ? 1 : 0) + (isMacdBull ? 1 : 0) + (isBollHealthy ? 1 : 0) + (isVolGood ? 1 : 0);
+
                 return {
-                    ticker: 'NVDA',
+                    ticker,
+                    isReal: true,
                     price: curPrice,
-                    badges: ['RSI', 'MACD', 'BOLL', 'BREAKOUT', 'PE', 'RS'],
+                    badges: ['SMA50/200', 'RSI(14)', 'MACD', 'BOLL(20,2)', 'VOL', 'REAL OHLCV'],
                     items: [
                         {
-                            title: 'Trend Stack',
-                            valueStr: `$${curPrice.toFixed(2)} vs SMA50 $218.28 / SMA200 $200.71`,
-                            desc: 'เช็คราคาเทียบกับเส้น SMA50 และ SMA200 เพื่อดูว่าแนวโน้มหลักยังเป็นขาขึ้นหรือไม่',
-                            statusLabel: '🟢 ขาขึ้นหลักแข็งแกร่ง (ราคา > SMA50 > SMA200)',
-                            statusColor: '#34d399'
+                            title: '1. Trend Stack (SMA50 / SMA200)',
+                            valueStr: `$${curPrice.toFixed(2)} vs SMA50 $${sma50.toFixed(2)} / SMA200 $${sma200.toFixed(2)}`,
+                            desc: 'เช็คราคาปิดจริงเทียบเส้นค่าเฉลี่ย 50 วัน และ 200 วัน เพื่อยืนยันโครงสร้างแนวโน้มหลัก',
+                            statusLabel: isTrendBull ? '🟢 ขาขึ้นหลัก (ราคา > SMA50 > SMA200)' : (curPrice < sma200 ? '🔴 ต่ำกว่า SMA200 (แนวโน้มขาลง)' : '🟡 พักตัว/ทดสอบเส้นค่าเฉลี่ย'),
+                            statusColor: isTrendBull ? '#34d399' : (curPrice < sma200 ? '#f87171' : '#fbbf24')
                         },
                         {
-                            title: 'RSI(14)',
-                            valueStr: '62.90',
-                            desc: 'RSI ใช้ดูแรงซื้อแรงขายระยะสั้น โดยโซนที่ระบบมองว่าดีคือประมาณ 50-70',
-                            statusLabel: '🟢 โซนเหมาะสม (50–70) โมเมนตัมกำลังดี',
-                            statusColor: '#34d399'
+                            title: '2. RSI(14) — Wilder',
+                            valueStr: `${rsi.toFixed(2)}`,
+                            desc: 'วัดโมเมนตัมแรงซื้อขาย 14 วันจริง โซนสมดุลคือ 45–70 (สูงกว่า 70 = ซื้อมากเกิน, ต่ำกว่า 30 = ขายมากเกิน)',
+                            statusLabel: isRsiGood ? '🟢 โซนสมดุล (45–70) โมเมนตัมดี' : (rsi > 70 ? '🟠 Overbought (>70 ระวังย่อตัว)' : (rsi < 30 ? '🔵 Oversold (<30 โอกาสเด้ง)' : '🟡 โมเมนตัมอ่อน (<45)')),
+                            statusColor: isRsiGood ? '#34d399' : (rsi > 70 ? '#fb923c' : '#fbbf24')
                         },
                         {
-                            title: 'MACD',
-                            valueStr: 'Line 3.49 / Signal 2.66',
-                            desc: 'MACD ใช้ดูการเร่งตัวของแนวโน้ม ถ้าเส้น MACD อยู่เหนือ signal มักตีความเป็นแรงส่งเชิงบวก',
-                            statusLabel: '🟢 Line อยู่เหนือ Signal (แรงส่งเชิงบวก)',
-                            statusColor: '#34d399'
+                            title: '3. MACD (12, 26, 9)',
+                            valueStr: `Line ${lineVal >= 0 ? '+' : ''}${lineVal.toFixed(2)} / Signal ${sigVal >= 0 ? '+' : ''}${sigVal.toFixed(2)} (Hist ${histVal >= 0 ? '+' : ''}${histVal.toFixed(2)})`,
+                            desc: 'วัดแรงส่งจากเส้น EMA12 ลบ EMA26 เทียบ Signal 9 วันจริง',
+                            statusLabel: isMacdBull ? '🟢 Bullish (Line > Signal แรงส่งบวก)' : '🔴 Bearish (Line < Signal แรงส่งชะลอ)',
+                            statusColor: isMacdBull ? '#34d399' : '#f87171'
                         },
                         {
-                            title: 'Bollinger Band',
-                            valueStr: `Price $${curPrice.toFixed(2)} / Mid $223.79 / Upper $236.29`,
-                            desc: 'ดูว่าราคาอยู่เหนือเส้นกลางและยังไม่ยืดเกิน upper band เพื่อคุมไม่ให้ไล่ราคาที่ตึงเกินไป',
-                            statusLabel: '🟢 เหนือ Mid และไม่ชนกรอบบน ไม่ตึงเกินไป',
-                            statusColor: '#34d399'
+                            title: '4. Bollinger Band (20, 2SD)',
+                            valueStr: `Price $${curPrice.toFixed(2)} | Mid $${bollMid.toFixed(2)} | Upper $${bollUpper.toFixed(2)} | Lower $${bollLower.toFixed(2)}`,
+                            desc: 'ตรวจระยะยืดตัวของราคาเทียบค่าเฉลี่ย 20 วัน ±2 ส่วนเบี่ยงเบนมาตรฐานจริง',
+                            statusLabel: isBollHealthy ? '🟢 เหนือ Mid และไม่ทะลุกรอบบน' : (curPrice > bollUpper ? '🟠 ทะลุ Upper Band (ตึงตัวระยะสั้น)' : (curPrice < bollLower ? '🔵 หลุด Lower Band (โซน Oversold)' : '🟡 ต่ำกว่าเส้นกลาง Mid')),
+                            statusColor: isBollHealthy ? '#34d399' : (curPrice > bollUpper ? '#fb923c' : '#fbbf24')
                         },
                         {
-                            title: 'Volume Confirmation',
-                            valueStr: 'Vol 135,167,817 / Avg20 109,965,969 / Avg50 122,070,136',
-                            desc: 'เช็คว่าปริมาณซื้อขายสนับสนุนทิศทางราคาจริง ไม่ใช่การขึ้นลงแบบไม่มี volume รองรับ',
-                            statusLabel: '🟢 วอลุ่มสูงกว่าค่าเฉลี่ย 20 และ 50 วัน หนุนทิศทางราคา',
-                            statusColor: '#34d399'
+                            title: '5. Volume Confirmation',
+                            valueStr: `Vol ${curVol.toLocaleString('en-US')} (${volRatio.toFixed(2)}x) | Avg20 ${avg20.toLocaleString('en-US')} | Avg50 ${avg50.toLocaleString('en-US')}`,
+                            desc: 'เทียบปริมาณซื้อขายวันล่าสุดกับค่าเฉลี่ย 20 วันและ 50 วันจริงจากตลาด',
+                            statusLabel: isVolGood ? `🟢 วอลุ่มหนุน (${volRatio.toFixed(2)}x ของค่าเฉลี่ย 20 วัน)` : `🟡 วอลุ่มเบา (${volRatio.toFixed(2)}x ของค่าเฉลี่ย 20 วัน)`,
+                            statusColor: isVolGood ? '#34d399' : '#fbbf24'
                         }
                     ],
                     summary: {
-                        verdictBadge: '🟢 น่าซื้อ (BUY)',
-                        verdictColor: '#34d399',
-                        note: 'เงื่อนไขเทคนิคผ่านเกณฑ์ครบ 5 มิติ: ราคาเกาะอยู่เหนือเส้นค่าเฉลี่ยหลัก, RSI อยู่ใน Sweet Spot (62.9), MACD มีแรงส่งเชิงบวก และมีวอลุ่มหนุนต่อเนื่อง'
+                        verdictBadge: passCount >= 4 ? '🟢 น่าซื้อ (BUY)' : (passCount <= 1 ? '🔴 ระวัง (SELL)' : '🟡 รอดู (WATCH)'),
+                        verdictColor: passCount >= 4 ? '#34d399' : (passCount <= 1 ? '#f87171' : '#fbbf24'),
+                        note: passCount >= 4
+                            ? `ข้อมูลตลาดจริงผ่านเกณฑ์ ${passCount}/5 มิติ โครงสร้างขาขึ้นแข็งแกร่ง (RSI ${rsi.toFixed(1)}, MACD ${isMacdBull ? 'บวก' : 'ลบ'}) เหมาะถือต่อหรือทยอยสะสมเมื่อย่อใกล้แนวรับ S1 ($${td.s1.toFixed(2)})`
+                            : (passCount <= 1
+                                ? `ข้อมูลตลาดจริงผ่านเพียง ${passCount}/5 มิติ แนวโน้มอ่อนแรง แนะนำรอการสร้างฐานและคุมความเสี่ยงที่ Stop Loss $${td.stopLoss.toFixed(2)}`
+                                : `ข้อมูลตลาดจริงผ่าน ${passCount}/5 มิติ ราคากำลังพักตัว/สะสมกำลัง แนะนำรอจังหวะย่อใกล้ S1 ($${td.s1.toFixed(2)}) หรือเบรกต้าน R1 ($${td.r1.toFixed(2)})`)
                     }
                 };
             }
 
-            // Mathematical dynamic calculation for any other ticker
-            let seed = 0;
-            for (let i = 0; i < ticker.length; i++) seed += ticker.charCodeAt(i) * (i + 1);
-            function pseudoRnd(idx) {
-                let x = Math.sin(seed + idx * 791.9) * 10000;
-                return x - Math.floor(x);
-            }
-
-            let sma50Factor = 0.93 + (pseudoRnd(1) * 0.04);
-            let sma200Factor = 0.85 + (pseudoRnd(2) * 0.05);
-            let sma50 = Number((curPrice * sma50Factor).toFixed(2));
-            let sma200 = Number((curPrice * sma200Factor).toFixed(2));
-            let isTrendBull = (curPrice > sma50 && sma50 > sma200);
-
-            let rsiBase = Math.round(52 + (changePct * 4) + (pseudoRnd(3) * 10 - 5));
-            let rsi = Math.max(25, Math.min(82, rsiBase));
-            let isRsiGood = (rsi >= 50 && rsi <= 70);
-
-            let macdScale = Math.max(0.5, curPrice * 0.015);
-            let lineVal = Number(((changePct >= 0 ? 1.5 : -1.2) * (macdScale * (0.6 + pseudoRnd(4) * 0.8))).toFixed(2));
-            let sigVal = Number((lineVal * 0.75 - (changePct >= 0 ? 0.3 : -0.3)).toFixed(2));
-            let isMacdBull = (lineVal > sigVal);
-
-            let bollMid = Number((curPrice * (0.96 + pseudoRnd(5) * 0.03)).toFixed(2));
-            let bollUpper = Number((bollMid * 1.055).toFixed(2));
-            let isBollHealthy = (curPrice >= bollMid && curPrice <= bollUpper);
-
-            let baseVol = Math.round((50 + pseudoRnd(6) * 120) * 1000000);
-            let avg20 = Math.round(baseVol * (0.85 + pseudoRnd(7) * 0.2));
-            let avg50 = Math.round(baseVol * (0.90 + pseudoRnd(8) * 0.18));
-            let curVol = Math.round(baseVol * (changePct >= 0 ? 1.15 : 0.88));
-            let isVolGood = curVol >= avg20;
-
-            let rankedItem = (typeof top100StocksData !== 'undefined' ? top100StocksData.find(x => x.ticker === ticker) : null)
-                || (typeof topEtfsData !== 'undefined' ? topEtfsData.find(x => x.ticker === ticker) : null);
-            let passCount = (isTrendBull ? 1 : 0) + (isRsiGood ? 1 : 0) + (isMacdBull ? 1 : 0) + (isBollHealthy ? 1 : 0) + (isVolGood ? 1 : 0);
-            if (rankedItem) {
-                if (rankedItem.signal === 'BUY') {
-                    passCount = Math.max(passCount, rankedItem.score >= 5 ? 4 : 3);
-                } else if (rankedItem.signal === 'SELL') {
-                    passCount = Math.min(passCount, 1);
-                } else if (rankedItem.signal === 'WATCH') {
-                    passCount = Math.min(Math.max(passCount, 2), 3);
-                }
-            }
-
+            // Minimal transparent placeholder while waiting for real OHLCV fetch
             return {
                 ticker,
+                isReal: false,
                 price: curPrice,
-                badges: ['RSI', 'MACD', 'BOLL', 'BREAKOUT', 'PE', 'RS'],
+                badges: ['WAITING FOR REAL OHLCV'],
                 items: [
                     {
-                        title: 'Trend Stack',
-                        valueStr: `$${curPrice.toFixed(2)} vs SMA50 $${sma50.toFixed(2)} / SMA200 $${sma200.toFixed(2)}`,
-                        desc: 'เช็คราคาเทียบกับเส้น SMA50 และ SMA200 เพื่อดูว่าแนวโน้มหลักยังเป็นขาขึ้นหรือไม่',
-                        statusLabel: isTrendBull ? '🟢 ขาขึ้นหลัก (ราคา > SMA50 > SMA200)' : (curPrice < sma200 ? '🔴 ต่ำกว่าเส้น SMA200 (ขาลง)' : '🟡 กำลังทดสอบแนวรับเส้นค่าเฉลี่ย'),
-                        statusColor: isTrendBull ? '#34d399' : (curPrice < sma200 ? '#f87171' : '#fbbf24')
-                    },
-                    {
-                        title: 'RSI(14)',
-                        valueStr: `${rsi.toFixed(2)}`,
-                        desc: 'RSI ใช้ดูแรงซื้อแรงขายระยะสั้น โดยโซนที่ระบบมองว่าดีคือประมาณ 50-70',
-                        statusLabel: isRsiGood ? '🟢 โซนเหมาะสม (50–70) โมเมนตัมกำลังดี' : (rsi > 70 ? '🟠 Overbought (>70 ระวังแรงขายทำกำไร)' : '🔴 โซนอ่อนแอ (<50 แรงซื้อยังน้อย)'),
-                        statusColor: isRsiGood ? '#34d399' : (rsi > 70 ? '#fb923c' : '#f87171')
-                    },
-                    {
-                        title: 'MACD',
-                        valueStr: `Line ${lineVal >= 0 ? '+' : ''}${lineVal.toFixed(2)} / Signal ${sigVal >= 0 ? '+' : ''}${sigVal.toFixed(2)}`,
-                        desc: 'MACD ใช้ดูการเร่งตัวของแนวโน้ม ถ้าเส้น MACD อยู่เหนือ signal มักตีความเป็นแรงส่งเชิงบวก',
-                        statusLabel: isMacdBull ? '🟢 Line อยู่เหนือ Signal (แรงส่งเชิงบวก)' : '🔴 Line ต่ำกว่า Signal (แรงส่งชะลอตัว)',
-                        statusColor: isMacdBull ? '#34d399' : '#f87171'
-                    },
-                    {
-                        title: 'Bollinger Band',
-                        valueStr: `Price $${curPrice.toFixed(2)} / Mid $${bollMid.toFixed(2)} / Upper $${bollUpper.toFixed(2)}`,
-                        desc: 'ดูว่าราคาอยู่เหนือเส้นกลางและยังไม่ยืดเกิน upper band เพื่อคุมไม่ให้ไล่ราคาที่ตึงเกินไป',
-                        statusLabel: isBollHealthy ? '🟢 เหนือ Mid และไม่ชนกรอบบน ไม่ตึงเกินไป' : (curPrice > bollUpper ? '🟠 ราคาชน Upper Band (ตึงตัวระยะสั้น)' : '🟡 ต่ำกว่าเส้นกลาง Mid รอเด้งกลับ'),
-                        statusColor: isBollHealthy ? '#34d399' : (curPrice > bollUpper ? '#fb923c' : '#fbbf24')
-                    },
-                    {
-                        title: 'Volume Confirmation',
-                        valueStr: `Vol ${curVol.toLocaleString('en-US')} / Avg20 ${avg20.toLocaleString('en-US')} / Avg50 ${avg50.toLocaleString('en-US')}`,
-                        desc: 'เช็คว่าปริมาณซื้อขายสนับสนุนทิศทางราคาจริง ไม่ใช่การขึ้นลงแบบไม่มี volume รองรับ',
-                        statusLabel: isVolGood ? '🟢 วอลุ่มสูงกว่าค่าเฉลี่ย 20 วัน สนับสนุนราคา' : '🟡 วอลุ่มยังไม่เด่น รอการยืนยัน',
-                        statusColor: isVolGood ? '#34d399' : '#fbbf24'
+                        title: 'กำลังดึงข้อมูลตลาดจริง (Yahoo 1Y OHLCV)',
+                        valueStr: `ราคาอ้างอิงล่าสุด $${curPrice.toFixed(2)}`,
+                        desc: 'ระบบกำลังซิงค์แท่งเทียนจริง 252 วันทำการเพื่อคำนวณ SMA50/200, RSI(14), MACD, Bollinger Band และ Volume จริง',
+                        statusLabel: '⏳ รอซิงค์ข้อมูลจริง',
+                        statusColor: '#fbbf24'
                     }
                 ],
                 summary: {
-                    verdictBadge: passCount >= 4 ? '🟢 น่าซื้อ (BUY)' : (passCount <= 1 ? '🔴 ระวัง (SELL)' : '🟡 รอดู (WATCH)'),
-                    verdictColor: passCount >= 4 ? '#34d399' : (passCount <= 1 ? '#f87171' : '#fbbf24'),
-                    note: passCount >= 4 
-                        ? `ผ่านเกณฑ์ ${passCount}/5 มิติ แนวโน้มหลักแข็งแกร่ง ราคายืนเหนือเส้นแนวรับ EMA แนะนำถือต่อหรือทยอยสะสม`
-                        : (passCount <= 1 
-                            ? `ผ่านเกณฑ์เพียง ${passCount}/5 มิติ สัญญาณทางเทคนิคอ่อนแรง แนะนำชะลอการลงทุนและตั้งจุดตัดขาดทุน` 
-                            : `ผ่านเกณฑ์ ${passCount}/5 มิติ ราคากำลังสร้างฐาน แนะนำจับตาดูการทะลุกรอบก่อนเข้าสะสม`)
+                    verdictBadge: '🟡 รอข้อมูลจริง (SYNCING)',
+                    verdictColor: '#fbbf24',
+                    note: 'กดปุ่ม "⚡ อัปเดตทั้งระบบ" ด้านบน หรือรอ GitHub Actions อัปเดตไฟล์ technical.json เพื่อดูค่าอินดิเคเตอร์จริงครบ 5 มิติ'
                 }
             };
         }
@@ -20073,45 +20454,204 @@
             const elOverall = document.getElementById('valTechOverallScore');
             const elSummaryText = document.getElementById('valTechSummaryText');
 
-            let score1D = data.scores['1D'] || 50;
-            if (elRsi) elRsi.innerText = `${score1D.toFixed(1)} (${score1D >= 60 ? 'แรงซื้อหนุน โซนขาขึ้น' : (score1D <= 40 ? 'แรงขายกดดัน โซนขาลง' : 'พักตัว ไซด์เวย์')})`;
-            if (elMacd) {
-                if (score1D >= 60) {
-                    elMacd.className = 'fw-bold text-success';
-                    elMacd.innerText = 'ตัดขึ้น Bullish (+2.40)';
-                } else if (score1D <= 40) {
-                    elMacd.className = 'fw-bold text-danger';
-                    elMacd.innerText = 'ตัดลง Bearish (-1.80)';
+            const tfScores = timeframes.map(tf => data.scores[tf] || 50);
+            const avgScore = Math.round(tfScores.reduce((a, b) => a + b, 0) / tfScores.length);
+            const realRsi = (data.isReal && data.rsi14 !== undefined) ? Number(data.rsi14) : null;
+            const realMacd = (data.isReal && data.macd) ? data.macd : null;
+            const lastE20 = data.ema20[data.ema20.length - 1] || data.price;
+            const lastE50 = data.ema50[data.ema50.length - 1] || data.price;
+            const lastE200 = data.ema200[data.ema200.length - 1] || data.price;
+
+            if (elRsi) {
+                if (realRsi !== null) {
+                    const rsiNote = realRsi > 70 ? 'Overbought (ซื้อมากเกิน)' : (realRsi < 30 ? 'Oversold (ขายมากเกิน)' : (realRsi >= 50 ? 'โซนขาขึ้นแข็งแรง' : 'โซนพักตัว/อ่อนแรง'));
+                    elRsi.innerText = `${realRsi.toFixed(1)} (${rsiNote})`;
                 } else {
-                    elMacd.className = 'fw-bold text-warning';
-                    elMacd.innerText = 'แกว่งตัวรอเลือกทาง (+0.25)';
+                    elRsi.innerText = 'กำลังรอข้อมูลจริง...';
+                }
+            }
+            if (elMacd) {
+                if (realMacd) {
+                    const isBullM = realMacd.line > realMacd.signal;
+                    const hSign = realMacd.hist >= 0 ? '+' : '';
+                    elMacd.className = isBullM ? 'fw-bold text-success' : 'fw-bold text-danger';
+                    elMacd.innerText = `${isBullM ? 'Bullish' : 'Bearish'} (Line ${realMacd.line.toFixed(2)} | Hist ${hSign}${realMacd.hist.toFixed(2)})`;
+                } else {
+                    elMacd.className = 'fw-bold text-muted';
+                    elMacd.innerText = 'กำลังรอข้อมูลจริง...';
                 }
             }
             if (elEmaTrend) {
-                if (score1D >= 60) {
-                    elEmaTrend.className = 'fw-bold text-info';
-                    elEmaTrend.innerText = 'ยืนเหนือ EMA 20 & 50 (Uptrend)';
-                } else if (score1D <= 40) {
+                if (data.price > lastE20 && lastE20 > lastE50 && lastE50 > lastE200) {
+                    elEmaTrend.className = 'fw-bold text-success';
+                    elEmaTrend.innerText = `ขาขึ้นสมบูรณ์ (เหนือ EMA 20/50/200)`;
+                } else if (data.price < lastE50 && data.price < lastE200) {
                     elEmaTrend.className = 'fw-bold text-danger';
-                    elEmaTrend.innerText = 'หลุดต่ำกว่า EMA (Downtrend)';
+                    elEmaTrend.innerText = `ขาลง (ต่ำกว่า EMA 50 & 200)`;
+                } else if (data.price >= lastE50) {
+                    elEmaTrend.className = 'fw-bold text-info';
+                    elEmaTrend.innerText = `ยืนเหนือ EMA 50 ($${lastE50.toFixed(2)})`;
                 } else {
                     elEmaTrend.className = 'fw-bold text-warning';
-                    elEmaTrend.innerText = 'ทดสอบแนวรับเส้น EMA 50';
+                    elEmaTrend.innerText = `พักตัวใต้ EMA 50 ($${lastE50.toFixed(2)})`;
                 }
             }
             if (elOverall) {
                 let signalBadge = data.signal === 'BUY' ? '🟢 น่าซื้อ (BUY)' : (data.signal === 'SELL' ? '🔴 ระวังขาย (SELL)' : '🟡 รอดูจังหวะ (WATCH)');
-                elOverall.innerText = `${score1D} / 100 (${signalBadge})`;
+                elOverall.innerText = `${avgScore} / 100 (${signalBadge})`;
                 elOverall.className = `badge rounded-pill px-2.5 py-1 fw-bold ${data.signal === 'BUY' ? 'bg-success' : (data.signal === 'SELL' ? 'bg-danger' : 'bg-warning text-dark')}`;
             }
             if (elSummaryText) {
+                const retStr = (data.isReal && data.returns && data.returns['1M'] !== undefined)
+                    ? ` | ผลตอบแทนจริง 1M: <strong>${data.returns['1M'] >= 0 ? '+' : ''}${data.returns['1M'].toFixed(1)}%</strong>, 1Y: <strong>${data.returns['1Y'] >= 0 ? '+' : ''}${data.returns['1Y'].toFixed(1)}%</strong>`
+                    : '';
                 if (data.signal === 'BUY') {
-                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> หุ้น <span class="fw-bold tech-watch-ticker">${ticker}</span> (<span class="tech-stock-fullname">${fullName}</span>) มีโมเมนตัมขาขึ้นแข็งแกร่ง (${score1D}/100) ราคายืนเหนือแนวรับ EMA แนะนำ <strong>ถือต่อ / ทยอยสะสมเมื่อราคาย่อตัว</strong>`;
+                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> <span class="fw-bold tech-watch-ticker">${ticker}</span> ผ่านเกณฑ์เทคนิคจริง (${avgScore}/100)${retStr} แนะนำ <strong>ถือต่อ / ทยอยสะสมใกล้แนวรับ S1 ($${data.s1.toFixed(2)})</strong>`;
                 } else if (data.signal === 'SELL') {
-                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> หุ้น <span class="fw-bold tech-watch-ticker">${ticker}</span> (<span class="tech-stock-fullname">${fullName}</span>) มีแรงขายกดดันต่อเนื่อง (${score1D}/100) หลุดแนวรับสำคัญ แนะนำ <strong>ชะลอการซื้อ / ตั้งจุด Stop Loss ระวังความเสี่ยง</strong>`;
+                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> <span class="fw-bold tech-watch-ticker">${ticker}</span> โมเมนตัมอ่อนแรง (${avgScore}/100)${retStr} แนะนำ <strong>ชะลอการซื้อ / คุมความเสี่ยงที่ SL $${data.stopLoss.toFixed(2)}</strong>`;
                 } else {
-                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> หุ้น <span class="fw-bold tech-watch-ticker">${ticker}</span> (<span class="tech-stock-fullname">${fullName}</span>) กำลังพักตัวในกรอบ (Sideway ${score1D}/100) สัญญาณยังก้ำกึ่ง แนะนำ <strong>รอดูจังหวะเบรกเอาท์ (WATCH)</strong> ก่อนเข้าซื้อ`;
+                    elSummaryText.innerHTML = `<strong>คำแนะนำ:</strong> <span class="fw-bold tech-watch-ticker">${ticker}</span> กำลังพักตัวในกรอบ (${avgScore}/100)${retStr} แนะนำ <strong>รอดูจังหวะ (WATCH) ระหว่าง S1 ($${data.s1.toFixed(2)}) – R1 ($${data.r1.toFixed(2)})</strong>`;
                 }
+            }
+        };
+
+        window.renderRealRiskAnalytics = function(ticker) {
+            const tk = (ticker || activeTechTicker || 'NVDA').toUpperCase().trim();
+            const td = getTechnicalData(tk, '1D');
+
+            const elTk = document.getElementById('riskSelectedTicker');
+            const elSub = document.getElementById('riskEngineSubtitle');
+            const elStockBadge = document.getElementById('riskSelectedStockBadge');
+            const elBeta = document.getElementById('valRiskBeta');
+            const elBetaLbl = document.getElementById('lblRiskBeta');
+            const elVol = document.getElementById('valRiskVol');
+            const elVolLbl = document.getElementById('lblRiskVol');
+            const elDD = document.getElementById('valRiskMaxDD');
+            const elSharpe = document.getElementById('valRiskSharpe');
+            const elSharpeLbl = document.getElementById('lblRiskSharpe');
+            const elDist = document.getElementById('valRiskDist52w');
+            const elMarker = document.getElementById('risk52wMarker');
+            const elLow = document.getElementById('valRisk52wLow');
+            const elHigh = document.getElementById('valRisk52wHigh');
+            const elPos = document.getElementById('valRisk52wPos');
+
+            if (elTk) elTk.textContent = tk;
+            if (elSub && window.realTechnicalData?.updated_at_thai) {
+                elSub.textContent = `คำนวณจากราคาปิดจริงย้อนหลัง 1 ปี (Yahoo Finance 252 วันทำการ) • อัปเดต ${window.realTechnicalData.updated_at_thai}`;
+            }
+
+            if (td && td.isReal && td.risk) {
+                const beta = td.risk.beta;
+                const vol = Number(td.risk.volatilityAnnualPct || 0);
+                const maxDD = Number(td.risk.maxDrawdown1Y || 0);
+                const sharpe = Number(td.risk.sharpe1Y || 0);
+
+                if (elBeta) elBeta.textContent = (beta !== null && beta !== undefined) ? `${beta.toFixed(2)}x` : 'N/A';
+                if (elBetaLbl) {
+                    elBetaLbl.textContent = (beta === null || beta === undefined) ? 'รอเทียบ S&P' : (beta > 1.25 ? 'ผันผวนสูงกว่าตลาด' : (beta < 0.85 ? 'ป้องกันความเสี่ยงดี' : 'ใกล้เคียงตลาด'));
+                }
+                if (elVol) {
+                    elVol.textContent = `${vol.toFixed(1)}%`;
+                    elVol.className = `fw-bolder fs-6 ${vol >= 35 ? 'text-danger' : (vol <= 18 ? 'text-success' : 'text-warning')}`;
+                }
+                if (elVolLbl) elVolLbl.textContent = vol >= 35 ? 'ผันผวนสูง' : (vol <= 18 ? 'ผันผวนต่ำ (นิ่ง)' : 'ผันผวนปานกลาง');
+                if (elDD) elDD.textContent = `${maxDD.toFixed(1)}%`;
+                if (elSharpe) {
+                    elSharpe.textContent = sharpe.toFixed(2);
+                    elSharpe.className = `fw-bolder fs-6 ${sharpe >= 1.0 ? 'text-success' : (sharpe < 0 ? 'text-danger' : 'text-warning')}`;
+                }
+                if (elSharpeLbl) elSharpeLbl.textContent = sharpe >= 1.0 ? 'คุ้มเสี่ยงดีมาก' : (sharpe >= 0.4 ? 'คุ้มเสี่ยงปานกลาง' : 'ผลตอบแทนต่ำกว่าความเสี่ยง');
+
+                if (elStockBadge) {
+                    const lvl = vol >= 35 ? '🔥 ความเสี่ยงสูง' : (vol <= 18 ? '🛡️ ความเสี่ยงต่ำ' : '⚖️ ความเสี่ยงปานกลาง');
+                    elStockBadge.textContent = lvl;
+                    elStockBadge.className = `badge rounded-pill ${vol >= 35 ? 'bg-danger-subtle text-danger' : (vol <= 18 ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis')}`;
+                }
+
+                if (td.high52w && td.low52w) {
+                    const pos = Math.max(2, Math.min(98, Number(td.pos52wPct || 50)));
+                    if (elLow) elLow.textContent = `$${Number(td.low52w).toFixed(2)}`;
+                    if (elHigh) elHigh.textContent = `$${Number(td.high52w).toFixed(2)}`;
+                    if (elPos) elPos.textContent = `อยู่ที่ ${pos.toFixed(0)}% ของกรอบปี`;
+                    if (elMarker) elMarker.style.left = `${pos}%`;
+                    if (elDist) {
+                        const dist = Number(td.distFrom52wHighPct || 0);
+                        elDist.textContent = dist >= -0.5 ? '🚀 ใกล้จุดสูงสุด 52 สัปดาห์' : `ห่างจุดสูงสุด ${dist.toFixed(1)}%`;
+                        elDist.className = `fw-bold ${dist <= -15 ? 'text-danger' : (dist >= -3 ? 'text-success' : 'text-warning')}`;
+                    }
+                }
+            } else {
+                [elBeta, elVol, elDD, elSharpe, elLow, elHigh, elPos, elDist].forEach(el => { if (el) el.textContent = '-'; });
+                if (elStockBadge) elStockBadge.textContent = 'รอซิงค์ข้อมูลจริง';
+            }
+
+            // Portfolio Weighted Real Risk Calculation
+            let totalVal = 0, wBeta = 0, wBetaDenom = 0, wVol = 0, wDD = 0, coveredCount = 0, totalHeld = 0;
+            const stockRisks = [];
+            if (typeof globalHoldings === 'object' && globalHoldings) {
+                for (const [hTk, hObj] of Object.entries(globalHoldings)) {
+                    if (!hObj || hObj.shares <= 0.0001) continue;
+                    totalHeld++;
+                    const effP = (typeof getEffectiveMarketPrice === 'function') ? getEffectiveMarketPrice(hTk, 0).price : (marketPrices[hTk] || 0);
+                    const val = hObj.shares * effP;
+                    const entry = lookupRealTechEntry(hTk);
+                    if (val > 0 && entry && entry.risk) {
+                        coveredCount++;
+                        totalVal += val;
+                        wVol += val * (entry.risk.volatilityAnnualPct || 0);
+                        wDD += val * (entry.risk.maxDrawdown1Y || 0);
+                        if (entry.risk.beta !== null && entry.risk.beta !== undefined) {
+                            wBeta += val * entry.risk.beta;
+                            wBetaDenom += val;
+                        }
+                        stockRisks.push({
+                            ticker: hTk,
+                            vol: Number(entry.risk.volatilityAnnualPct || 0),
+                            beta: entry.risk.beta
+                        });
+                    }
+                }
+            }
+
+            const elCov = document.getElementById('valPortRiskCoverage');
+            const elPBeta = document.getElementById('valPortBeta');
+            const elPBetaLbl = document.getElementById('lblPortBeta');
+            const elPVol = document.getElementById('valPortVol');
+            const elPDD = document.getElementById('valPortMaxDD');
+            const elPLvl = document.getElementById('riskPortfolioLevelBadge');
+            const elHighList = document.getElementById('listPortHighRisk');
+            const elLowList = document.getElementById('listPortLowRisk');
+
+            if (totalVal > 0 && coveredCount > 0) {
+                const portBeta = wBetaDenom > 0 ? (wBeta / wBetaDenom) : null;
+                const portVol = wVol / totalVal;
+                const portDD = wDD / totalVal;
+
+                if (elCov) elCov.textContent = `ครอบคลุม ${coveredCount}/${totalHeld} หุ้นในพอร์ต`;
+                if (elPBeta) elPBeta.textContent = portBeta !== null ? `${portBeta.toFixed(2)}x` : '-';
+                if (elPBetaLbl) elPBetaLbl.textContent = portBeta === null ? 'เทียบ S&P 500' : (portBeta > 1.15 ? 'เชิงรุกกว่าตลาด' : (portBeta < 0.85 ? 'เชิงรับกว่าตลาด' : 'สมดุลใกล้ S&P 500'));
+                if (elPVol) elPVol.textContent = `${portVol.toFixed(1)}%`;
+                if (elPDD) elPDD.textContent = `${portDD.toFixed(1)}%`;
+                if (elPLvl) {
+                    const isAgg = (portBeta !== null && portBeta > 1.18) || portVol > 26;
+                    const isDef = (portBeta !== null && portBeta < 0.85) && portVol < 18;
+                    elPLvl.textContent = isAgg ? '🔥 พอร์ตเชิงรุก (High Beta)' : (isDef ? '🛡️ พอร์ตเชิงรับ (Defensive)' : '⚖️ พอร์ตสมดุล (Balanced)');
+                    elPLvl.className = `badge rounded-pill px-3 py-1 fw-bold border ${isAgg ? 'bg-danger bg-opacity-10 text-danger border-danger border-opacity-25' : (isDef ? 'bg-success bg-opacity-10 text-success border-success border-opacity-25' : 'bg-primary bg-opacity-10 text-primary border-primary border-opacity-25')}`;
+                }
+
+                const sortedDesc = [...stockRisks].sort((a, b) => b.vol - a.vol);
+                const topHigh = sortedDesc.slice(0, 3);
+                const topLow = [...stockRisks].sort((a, b) => a.vol - b.vol).slice(0, 3);
+
+                if (elHighList) {
+                    elHighList.innerHTML = topHigh.map(x => `<span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill cursor-pointer" style="font-size:0.69rem; cursor:pointer;" onclick="selectTechTicker('${x.ticker}')">${x.ticker} (${x.vol.toFixed(0)}%)</span>`).join('');
+                }
+                if (elLowList) {
+                    elLowList.innerHTML = topLow.map(x => `<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill cursor-pointer" style="font-size:0.69rem; cursor:pointer;" onclick="selectTechTicker('${x.ticker}')">${x.ticker} (${x.vol.toFixed(0)}%)</span>`).join('');
+                }
+            } else {
+                if (elCov) elCov.textContent = 'รอซิงค์ technical.json';
+                if (elPLvl) elPLvl.textContent = '⏳ รอซิงค์ข้อมูลความเสี่ยงจริง';
             }
         };
 
@@ -20212,6 +20752,10 @@
             renderTechWatchlist();
             renderActiveTechnicalChart();
             renderTrendGauges(activeTechTicker);
+            if (typeof renderRealRiskAnalytics === 'function') renderRealRiskAnalytics(activeTechTicker);
+            if (!lookupRealTechEntry(activeTechTicker) && typeof fetchRealTechnicalForTicker === 'function') {
+                fetchRealTechnicalForTicker(activeTechTicker);
+            }
         };
 
         window.filterTechWatchlist = function(val) {
@@ -20301,6 +20845,7 @@
             renderTechWatchlist();
             renderActiveTechnicalChart();
             renderTrendGauges(activeTechTicker);
+            if (typeof renderRealRiskAnalytics === 'function') renderRealRiskAnalytics(activeTechTicker);
             initCanvasInteractiveEvents();
         }
 
@@ -20645,6 +21190,9 @@
             try {
                 if (typeof loadStaticPrices === 'function') {
                     await loadStaticPrices();
+                }
+                if (typeof loadRealTechnicalData === 'function') {
+                    loadRealTechnicalData();
                 }
             } catch(e) {}
             await renderTable(); 
