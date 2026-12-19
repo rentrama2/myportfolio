@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-19T01:53:41Z",
-  "updated_at_thai": "19 ธ.ค. 2569 08:53 น.",
-  "meta_refresh_at": "2026-12-18T22:53:37Z",
+  "updated_at": "2026-12-19T07:28:00Z",
+  "updated_at_thai": "19 ธ.ค. 2569 14:28 น.",
+  "meta_refresh_at": "2026-12-19T07:28:00Z",
   "fx": {
     "USDTHB": 34.19
   },
@@ -21,17 +21,17 @@
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3675.1,
+      "price": 3677.9,
       "prevClose": 3734.6,
-      "change": -59.5,
-      "changePct": -1.59,
+      "change": -56.7,
+      "changePct": -1.52,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
       "price": 106.44,
-      "prevClose": 106.05,
-      "change": 0.39,
-      "changePct": 0.37,
+      "prevClose": 106.29,
+      "change": 0.15,
+      "changePct": 0.14,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -43,16 +43,16 @@
     },
     "^DJI": {
       "price": 49574.63,
-      "prevClose": 48973.79,
-      "change": 600.84,
+      "prevClose": 48973.8,
+      "change": 600.83,
       "changePct": 1.23,
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 81.05,
+      "price": 80.69,
       "prevClose": 80.91,
-      "change": 0.14,
-      "changePct": 0.17,
+      "change": -0.22,
+      "changePct": -0.27,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
@@ -391,15 +391,15 @@
       "payDay": 26
     },
     "SPY": {
-      "divPerShare": 7.583,
-      "yieldPct": 1.04,
+      "divPerShare": 7.927,
+      "yieldPct": 1.09,
       "months": [
         3,
         6,
         9,
         12
       ],
-      "lastExDate": "2026-09-18",
+      "lastExDate": "2026-12-18",
       "exDay": 18,
       "payDay": 23
     },
@@ -463,15 +463,15 @@
       "payDay": 28
     },
     "VXUS": {
-      "divPerShare": 1.985,
-      "yieldPct": 2.58,
+      "divPerShare": 2.151,
+      "yieldPct": 2.8,
       "months": [
         3,
         6,
         9,
         12
       ],
-      "lastExDate": "2026-09-18",
+      "lastExDate": "2026-12-18",
       "exDay": 18,
       "payDay": 23
     },
