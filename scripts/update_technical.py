@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """
-Fetches real 1-year daily OHLCV bars from Yahoo Finance for all portfolio & tracked tickers
-and computes institutional-grade technical indicators & risk metrics into data/technical.json.
-Standard library only (Python 3.11+).
+Fetches real 2-year daily OHLCV bars from Yahoo Finance using concurrent threads and computes:
+  1. data/technical.json  - Full 1Y daily + 1W weekly candles, real EMA/SMA/RSI/MACD/Bollinger/ATR/Volume,
+                            S/R, SL/TP, Beta/Volatility/MaxDD/Sharpe, Weinstein Stage (30W MA),
+                            and real 1Y pairwise Pearson Correlation Matrix for all portfolio & tracked tickers.
+  2. data/stage_heatmap.json - Real Weinstein 4-Stage Cycle Heatmap across ~85 top US stocks (9 GICS sectors)
+                               + portfolio ETFs.
+Zero synthetic or fabricated data. Standard library only (Python 3.11+).
 """
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import datetime
 import json
 import math
@@ -12,7 +17,8 @@ import sys
 import urllib.parse
 import urllib.request
 
-DEFAULT_TICKERS = [
+# Portfolio & Core Watchlist Tickers (Full OHLCV + Correlations in technical.json)
+PORTFOLIO_CORE_TICKERS = [
     "GOOGL", "MSFT", "JEPI", "JEPQ", "VTI",
     "VOO", "QQQ", "QQQM", "SCHD", "AAPL",
     "NVDA", "VXUS", "SPY", "AMZN", "META",
@@ -21,6 +27,131 @@ DEFAULT_TICKERS = [
     "SPMO", "XLV", "SPYD", "VRT", "CIEN",
     "CRWD", "LLY", "MU"
 ]
+
+# Top US Market Universe across 9 GICS Sectors for Weinstein Stage Heatmap
+# Format: (ticker, name, sector, approx_mcap_billions)
+STAGE_MARKET_UNIVERSE = [
+    # Technology
+    ("AAPL", "Apple Inc.", "Technology", 3550),
+    ("NVDA", "NVIDIA Corp.", "Technology", 3350),
+    ("MSFT", "Microsoft Corp.", "Technology", 3200),
+    ("AVGO", "Broadcom Inc.", "Technology", 1050),
+    ("TSM", "Taiwan Semiconductor", "Technology", 950),
+    ("ORCL", "Oracle Corp.", "Technology", 480),
+    ("AMD", "Advanced Micro Devices", "Technology", 240),
+    ("CRM", "Salesforce Inc.", "Technology", 310),
+    ("ASML", "ASML Holding", "Technology", 300),
+    ("CSCO", "Cisco Systems", "Technology", 240),
+    ("PLTR", "Palantir Technologies", "Technology", 220),
+    ("IBM", "IBM Corp.", "Technology", 215),
+    ("ADBE", "Adobe Inc.", "Technology", 210),
+    ("NOW", "ServiceNow Inc.", "Technology", 205),
+    ("QCOM", "Qualcomm Inc.", "Technology", 190),
+    ("TXN", "Texas Instruments", "Technology", 175),
+    ("INTU", "Intuit Inc.", "Technology", 175),
+    ("AMAT", "Applied Materials", "Technology", 155),
+    ("ANET", "Arista Networks", "Technology", 145),
+    ("MU", "Micron Technology", "Technology", 135),
+    ("PANW", "Palo Alto Networks", "Technology", 130),
+    ("ARM", "Arm Holdings", "Technology", 135),
+    ("LRCX", "Lam Research", "Technology", 110),
+    ("KLAC", "KLA Corp.", "Technology", 105),
+    ("INTC", "Intel Corp.", "Technology", 105),
+    ("CRWD", "CrowdStrike", "Technology", 95),
+    ("DELL", "Dell Technologies", "Technology", 85),
+    ("SHOP", "Shopify Inc.", "Technology", 140),
+    ("FTNT", "Fortinet Inc.", "Technology", 75),
+    ("APH", "Amphenol Corp.", "Technology", 85),
+
+    # Communication Services
+    ("GOOGL", "Alphabet Inc. Cl A", "Communication Services", 2300),
+    ("META", "Meta Platforms", "Communication Services", 1580),
+    ("NFLX", "Netflix Inc.", "Communication Services", 390),
+    ("TMUS", "T-Mobile US", "Communication Services", 260),
+    ("DIS", "Walt Disney Co.", "Communication Services", 205),
+    ("VZ", "Verizon Comm.", "Communication Services", 175),
+    ("T", "AT&T Inc.", "Communication Services", 165),
+    ("SPOT", "Spotify Tech.", "Communication Services", 110),
+
+    # Consumer Cyclical
+    ("AMZN", "Amazon.com Inc.", "Consumer Cyclical", 2350),
+    ("TSLA", "Tesla Inc.", "Consumer Cyclical", 1150),
+    ("HD", "Home Depot", "Consumer Cyclical", 405),
+    ("MCD", "McDonald's Corp.", "Consumer Cyclical", 215),
+    ("BABA", "Alibaba Group", "Consumer Cyclical", 210),
+    ("LOW", "Lowe's Companies", "Consumer Cyclical", 145),
+    ("BKNG", "Booking Holdings", "Consumer Cyclical", 165),
+    ("PDD", "PDD Holdings", "Consumer Cyclical", 155),
+    ("TJX", "TJX Companies", "Consumer Cyclical", 140),
+    ("NKE", "Nike Inc.", "Consumer Cyclical", 115),
+    ("SBUX", "Starbucks Corp.", "Consumer Cyclical", 105),
+    ("MAR", "Marriott Intl.", "Consumer Cyclical", 75),
+
+    # Financial Services
+    ("BRK-B", "Berkshire Hathaway", "Financial Services", 1020),
+    ("JPM", "JPMorgan Chase", "Financial Services", 690),
+    ("V", "Visa Inc.", "Financial Services", 620),
+    ("MA", "Mastercard Inc.", "Financial Services", 490),
+    ("BAC", "Bank of America", "Financial Services", 355),
+    ("WFC", "Wells Fargo", "Financial Services", 245),
+    ("GS", "Goldman Sachs", "Financial Services", 190),
+    ("MS", "Morgan Stanley", "Financial Services", 205),
+    ("AXP", "American Express", "Financial Services", 210),
+    ("BLK", "BlackRock Inc.", "Financial Services", 160),
+    ("BX", "Blackstone Inc.", "Financial Services", 185),
+    ("SCHW", "Charles Schwab", "Financial Services", 145),
+    ("C", "Citigroup Inc.", "Financial Services", 135),
+    ("COIN", "Coinbase Global", "Financial Services", 70),
+
+    # Healthcare
+    ("LLY", "Eli Lilly & Co.", "Healthcare", 780),
+    ("UNH", "UnitedHealth Group", "Healthcare", 510),
+    ("JNJ", "Johnson & Johnson", "Healthcare", 370),
+    ("ABBV", "AbbVie Inc.", "Healthcare", 325),
+    ("MRK", "Merck & Co.", "Healthcare", 265),
+    ("TMO", "Thermo Fisher", "Healthcare", 215),
+    ("ABT", "Abbott Labs", "Healthcare", 205),
+    ("ISRG", "Intuitive Surgical", "Healthcare", 190),
+    ("AMGN", "Amgen Inc.", "Healthcare", 155),
+    ("PFE", "Pfizer Inc.", "Healthcare", 150),
+    ("GILD", "Gilead Sciences", "Healthcare", 115),
+
+    # Industrials
+    ("GE", "GE Aerospace", "Industrials", 205),
+    ("CAT", "Caterpillar Inc.", "Industrials", 185),
+    ("RTX", "RTX Corporation", "Industrials", 165),
+    ("UNP", "Union Pacific", "Industrials", 145),
+    ("HON", "Honeywell Intl.", "Industrials", 145),
+    ("UBER", "Uber Technologies", "Industrials", 150),
+    ("LMT", "Lockheed Martin", "Industrials", 125),
+    ("DE", "Deere & Co.", "Industrials", 120),
+    ("BA", "Boeing Co.", "Industrials", 115),
+    ("ETN", "Eaton Corp.", "Industrials", 135),
+    ("VRT", "Vertiv Holdings", "Industrials", 50),
+
+    # Consumer Defensive
+    ("WMT", "Walmart Inc.", "Consumer Defensive", 740),
+    ("COST", "Costco Wholesale", "Consumer Defensive", 425),
+    ("PG", "Procter & Gamble", "Consumer Defensive", 395),
+    ("KO", "Coca-Cola Co.", "Consumer Defensive", 275),
+    ("PEP", "PepsiCo Inc.", "Consumer Defensive", 215),
+    ("PM", "Philip Morris Intl.", "Consumer Defensive", 195),
+
+    # Energy
+    ("XOM", "Exxon Mobil", "Energy", 510),
+    ("CVX", "Chevron Corp.", "Energy", 280),
+    ("COP", "ConocoPhillips", "Energy", 135),
+
+    # Utilities
+    ("NEE", "NextEra Energy", "Utilities", 155),
+    ("CEG", "Constellation Energy", "Utilities", 85),
+    ("SO", "Southern Company", "Utilities", 95),
+    ("DUK", "Duke Energy", "Utilities", 88),
+]
+
+SECTOR_LOOKUP = {t.replace("-", "."): (name, sec, mcap) for (t, name, sec, mcap) in STAGE_MARKET_UNIVERSE}
+for t, name, sec, mcap in STAGE_MARKET_UNIVERSE:
+    SECTOR_LOOKUP[t] = (name, sec, mcap)
 
 
 def fetch_json(url, timeout=12):
@@ -34,7 +165,7 @@ def fetch_json(url, timeout=12):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_daily_ohlcv(ticker, range_str="1y"):
+def fetch_daily_ohlcv(ticker, range_str="2y"):
     sym = urllib.parse.quote(ticker.replace(".", "-"))
     endpoints = [
         f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range={range_str}&interval=1d",
@@ -171,6 +302,86 @@ def calc_atr14(bars):
     return round(atr, 2)
 
 
+def resample_weekly_bars(bars):
+    """Resample real daily OHLCV bars into ISO-week (1W) candles."""
+    weekly = []
+    cur_key = None
+    w_date, w_o, w_h, w_l, w_c, w_v = None, 0.0, 0.0, 0.0, 0.0, 0
+    for dt_str, o, h, l, c, v in bars:
+        dt_obj = datetime.date.fromisoformat(dt_str)
+        iso = dt_obj.isocalendar()
+        key = (iso[0], iso[1])
+        if key != cur_key:
+            if cur_key is not None:
+                weekly.append((w_date, w_o, w_h, w_l, w_c, w_v))
+            cur_key = key
+            w_date, w_o, w_h, w_l, w_c, w_v = dt_str, o, h, l, c, v
+        else:
+            w_date = dt_str
+            w_h = max(w_h, h)
+            w_l = min(w_l, l)
+            w_c = c
+            w_v += v
+    if cur_key is not None:
+        weekly.append((w_date, w_o, w_h, w_l, w_c, w_v))
+    return weekly
+
+
+def calc_weinstein_stage(bars):
+    """
+    Real Stan Weinstein 4-Stage Cycle Classification based on Weekly 30-Week SMA (150 trading days):
+      S2 (ขาขึ้น)     : Price > 30W MA and 30W MA rising (4-week slope > +0.25%)
+      S4 (ขาลง)      : Price < 30W MA and 30W MA falling (4-week slope < -0.25%)
+      S1 (สร้างฐาน)   : 30W MA flat (|slope| <= 0.60%), price near 30W MA (|dist| <= 7.0%) after prior decline
+      S3 (พักตัว)     : 30W MA flat (|slope| <= 0.60%), price near 30W MA (|dist| <= 7.0%) after prior advance
+      NONE (ไม่ชัดเจน) : Transition phase or insufficient history
+    """
+    weekly = resample_weekly_bars(bars)
+    w_closes = [w[4] for w in weekly]
+    if len(w_closes) < 35:
+        return {
+            "code": "NONE",
+            "labelTh": "ไม่ชัดเจน",
+            "ma30w": None,
+            "ma30wSlopePct": 0.0,
+            "distMa30wPct": 0.0,
+            "weeklyBars": weekly
+        }
+
+    cur_price = w_closes[-1]
+    ma30_now = sum(w_closes[-30:]) / 30.0
+    ma30_4w = sum(w_closes[-34:-4]) / 30.0
+    slope_4w = ((ma30_now - ma30_4w) / ma30_4w) * 100.0 if ma30_4w > 0 else 0.0
+    dist_pct = ((cur_price - ma30_now) / ma30_now) * 100.0 if ma30_now > 0 else 0.0
+
+    if len(w_closes) >= 46:
+        ma30_16w = sum(w_closes[-46:-16]) / 30.0
+        prior_slope = ((ma30_4w - ma30_16w) / ma30_16w) * 100.0 if ma30_16w > 0 else 0.0
+    else:
+        prior_slope = ((w_closes[-5] - w_closes[0]) / w_closes[0]) * 100.0 if w_closes[0] > 0 else 0.0
+
+    if cur_price > ma30_now and slope_4w > 0.25:
+        code, label = "S2", "ขาขึ้น"
+    elif cur_price < ma30_now and slope_4w < -0.25:
+        code, label = "S4", "ขาลง"
+    elif abs(slope_4w) <= 0.60 and abs(dist_pct) <= 7.0:
+        if prior_slope <= 0:
+            code, label = "S1", "สร้างฐาน"
+        else:
+            code, label = "S3", "พักตัว"
+    else:
+        code, label = "NONE", "ไม่ชัดเจน"
+
+    return {
+        "code": code,
+        "labelTh": label,
+        "ma30w": round(ma30_now, 2),
+        "ma30wSlopePct": round(slope_4w, 2),
+        "distMa30wPct": round(dist_pct, 2),
+        "weeklyBars": weekly
+    }
+
+
 def calc_beta(stock_ret_map, bench_ret_map):
     common = [d for d in stock_ret_map if d in bench_ret_map]
     if len(common) < 30:
@@ -186,11 +397,44 @@ def calc_beta(stock_ret_map, bench_ret_map):
     return round(cov / var_b, 2)
 
 
+def calc_pearson_corr(map_a, map_b):
+    common = [d for d in map_a if d in map_b]
+    if len(common) < 60:
+        return None
+    a_vals = [map_a[d] for d in common]
+    b_vals = [map_b[d] for d in common]
+    ma = sum(a_vals) / len(a_vals)
+    mb = sum(b_vals) / len(b_vals)
+    num = sum((x - ma) * (y - mb) for x, y in zip(a_vals, b_vals))
+    den_a = math.sqrt(sum((x - ma) ** 2 for x in a_vals))
+    den_b = math.sqrt(sum((y - mb) ** 2 for y in b_vals))
+    if den_a <= 0 or den_b <= 0:
+        return None
+    return round(num / (den_a * den_b), 2)
+
+
 def clamp_score(val):
     return int(max(5, min(95, round(val))))
 
 
-def analyze_ticker(bars, bench_ret_map):
+def analyze_ticker_full(bars_2y, bench_ret_map):
+    """Full 1Y technical + risk + 2Y Weinstein Stage analysis from real Yahoo Finance OHLCV."""
+    # Weinstein Stage uses full 2Y bars for true 30W MA + prior trend
+    stage_info = calc_weinstein_stage(bars_2y)
+    weekly_bars = stage_info.pop("weeklyBars", [])
+
+    # Slice recent ~1Y (252 trading days) for 1Y technical & risk metrics (while computing EMAs on full 2Y for true EMA200)
+    all_closes = [b[4] for b in bars_2y]
+    ema20_full = calc_ema_series(all_closes, 20)
+    ema50_full = calc_ema_series(all_closes, 50)
+    ema200_full = calc_ema_series(all_closes, 200)
+
+    n_1y = min(252, len(bars_2y))
+    bars = bars_2y[-n_1y:]
+    ema20_1y = ema20_full[-n_1y:]
+    ema50_1y = ema50_full[-n_1y:]
+    ema200_1y = ema200_full[-n_1y:]
+
     closes = [b[4] for b in bars]
     highs = [b[2] for b in bars]
     lows = [b[3] for b in bars]
@@ -198,10 +442,6 @@ def analyze_ticker(bars, bench_ret_map):
     cur_price = closes[-1]
     prev_close = closes[-2] if len(closes) >= 2 else cur_price
     change_pct = round(((cur_price - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0
-
-    ema20_arr = calc_ema_series(closes, 20)
-    ema50_arr = calc_ema_series(closes, 50)
-    ema200_arr = calc_ema_series(closes, 200)
 
     sma50 = round(sum(closes[-50:]) / min(50, len(closes)), 2)
     sma200 = round(sum(closes[-200:]) / min(200, len(closes)), 2)
@@ -213,14 +453,12 @@ def analyze_ticker(bars, bench_ret_map):
     if atr14 <= 0:
         atr14 = round(cur_price * 0.02, 2)
 
-    # Volume stats (skip final 0-volume intraday bar if market just opened/closed)
     valid_vols = [v for v in volumes if v > 0]
     cur_vol = valid_vols[-1] if valid_vols else 0
     avg20_vol = int(round(sum(valid_vols[-20:]) / min(20, len(valid_vols)))) if valid_vols else 0
     avg50_vol = int(round(sum(valid_vols[-50:]) / min(50, len(valid_vols)))) if valid_vols else 0
     vol_ratio = round(cur_vol / avg20_vol, 2) if avg20_vol > 0 else 1.0
 
-    # Real Swing Support & Resistance
     low20 = min(lows[-20:])
     high20 = max(highs[-20:])
     low60 = min(lows[-60:])
@@ -242,12 +480,8 @@ def analyze_ticker(bars, bench_ret_map):
     target_tp = r2 if (r2 - cur_price) >= min_reward else round(cur_price + min_reward, 2)
     rr_ratio = round((target_tp - cur_price) / risk, 1) if risk > 0 else 1.5
 
-    # Real Multi-timeframe returns
     def ret_n(days_back):
-        if len(closes) <= days_back:
-            base = closes[0]
-        else:
-            base = closes[-1 - days_back]
+        base = closes[0] if len(closes) <= days_back else closes[-1 - days_back]
         return round(((cur_price - base) / base) * 100.0, 2) if base > 0 else 0.0
 
     returns = {
@@ -259,7 +493,6 @@ def analyze_ticker(bars, bench_ret_map):
         "1Y": ret_n(len(closes) - 1)
     }
 
-    # Risk metrics from daily returns
     daily_rets = []
     stock_ret_map = {}
     for i in range(1, len(bars)):
@@ -289,12 +522,10 @@ def analyze_ticker(bars, bench_ret_map):
     max_dd = round(max_dd, 2)
 
     beta = calc_beta(stock_ret_map, bench_ret_map)
-    risk_free_pct = 4.2
-    sharpe = round((returns["1Y"] - risk_free_pct) / vol_ann, 2) if vol_ann > 0 else 0.0
+    sharpe = round((returns["1Y"] - 4.2) / vol_ann, 2) if vol_ann > 0 else 0.0
     dist_52w_high = round(((cur_price - high52w) / high52w) * 100.0, 2) if high52w > 0 else 0.0
     pos_52w = round(((cur_price - low52w) / (high52w - low52w)) * 100.0, 1) if (high52w - low52w) > 0 else 50.0
 
-    # Real 5-dimension thesis check
     is_trend_bull = (cur_price > sma50 and sma50 > sma200)
     is_rsi_good = (45.0 <= rsi14 <= 70.0)
     is_macd_bull = (macd["line"] > macd["signal"])
@@ -309,7 +540,6 @@ def analyze_ticker(bars, bench_ret_map):
     else:
         signal = "WATCH"
 
-    # Real Multi-Timeframe Strength Scores (0 - 100)
     trend_bonus = 12 if is_trend_bull else (-10 if cur_price < sma200 else 0)
     macd_bonus = 8 if is_macd_bull else -8
     scores = {
@@ -321,22 +551,28 @@ def analyze_ticker(bars, bench_ret_map):
         "1Y": clamp_score(50 + returns["1Y"] * 0.55 + trend_bonus)
     }
 
-    # Keep last 90 trading days of compact candles: [date, o, h, l, c, v, ema20, ema50, ema200]
-    slice_n = min(90, len(bars))
-    start_idx = len(bars) - slice_n
+    # Store full 1Y daily candles (~252 bars) for 1M/3M/6M/1Y chart timeframes:
+    # [date, o, h, l, c, v, ema20, ema50, ema200]
     compact_candles = []
-    for idx in range(start_idx, len(bars)):
+    for idx in range(len(bars)):
         dt, o, h, l, c, v = bars[idx]
         compact_candles.append([
-            dt,
-            round(o, 2),
-            round(h, 2),
-            round(l, 2),
-            round(c, 2),
-            int(v),
-            round(ema20_arr[idx], 2),
-            round(ema50_arr[idx], 2),
-            round(ema200_arr[idx], 2)
+            dt, round(o, 2), round(h, 2), round(l, 2), round(c, 2), int(v),
+            round(ema20_1y[idx], 2), round(ema50_1y[idx], 2), round(ema200_1y[idx], 2)
+        ])
+
+    # Store ~60 Weekly (1W) bars with true 30-Week SMA for 1W Weinstein Chart view:
+    # [date, o, h, l, c, v, ma10w, ma30w]
+    w_closes = [w[4] for w in weekly_bars]
+    compact_weekly = []
+    w_start = max(0, len(weekly_bars) - 65)
+    for idx in range(w_start, len(weekly_bars)):
+        dt, o, h, l, c, v = weekly_bars[idx]
+        ma10w = sum(w_closes[max(0, idx - 9): idx + 1]) / min(10, idx + 1)
+        ma30w = sum(w_closes[max(0, idx - 29): idx + 1]) / min(30, idx + 1)
+        compact_weekly.append([
+            dt, round(o, 2), round(h, 2), round(l, 2), round(c, 2), int(v),
+            round(ma10w, 2), round(ma30w, 2)
         ])
 
     return {
@@ -344,9 +580,10 @@ def analyze_ticker(bars, bench_ret_map):
         "changePct": change_pct,
         "signal": signal,
         "passCount": pass_count,
-        "ema20": round(ema20_arr[-1], 2),
-        "ema50": round(ema50_arr[-1], 2),
-        "ema200": round(ema200_arr[-1], 2),
+        "stage": stage_info,
+        "ema20": round(ema20_1y[-1], 2),
+        "ema50": round(ema50_1y[-1], 2),
+        "ema200": round(ema200_1y[-1], 2),
         "sma50": sma50,
         "sma200": sma200,
         "rsi14": rsi14,
@@ -378,7 +615,40 @@ def analyze_ticker(bars, bench_ret_map):
             "beta": beta,
             "sharpe1Y": sharpe
         },
-        "candles": compact_candles
+        "candles": compact_candles,
+        "weeklyCandles": compact_weekly
+    }, stock_ret_map
+
+
+def analyze_stage_light(ticker, name, sector, mcap, bars_2y):
+    """Lightweight real Weinstein Stage entry for stage_heatmap.json."""
+    stage_info = calc_weinstein_stage(bars_2y)
+    stage_info.pop("weeklyBars", None)
+    closes = [b[4] for b in bars_2y]
+    cur_price = closes[-1]
+    prev_c = closes[-2] if len(closes) >= 2 else cur_price
+    chg_1d = round(((cur_price - prev_c) / prev_c) * 100.0, 2) if prev_c > 0 else 0.0
+    c_1w = closes[-6] if len(closes) >= 6 else closes[0]
+    c_1m = closes[-22] if len(closes) >= 22 else closes[0]
+    c_1y = closes[-252] if len(closes) >= 252 else closes[0]
+    rsi14 = calc_rsi14(closes[-252:])
+
+    return {
+        "ticker": ticker.replace("-", ".") if ticker == "BRK-B" else ticker,
+        "name": name,
+        "sector": sector,
+        "mcap": mcap,
+        "price": round(cur_price, 2),
+        "changePct": chg_1d,
+        "ret1w": round(((cur_price - c_1w) / c_1w) * 100.0, 2) if c_1w > 0 else 0.0,
+        "ret1m": round(((cur_price - c_1m) / c_1m) * 100.0, 2) if c_1m > 0 else 0.0,
+        "ret1y": round(((cur_price - c_1y) / c_1y) * 100.0, 2) if c_1y > 0 else 0.0,
+        "rsi14": rsi14,
+        "stage": stage_info["code"],
+        "stageLabelTh": stage_info["labelTh"],
+        "ma30w": stage_info["ma30w"],
+        "ma30wSlopePct": stage_info["ma30wSlopePct"],
+        "distMa30wPct": stage_info["distMa30wPct"]
     }
 
 
@@ -386,6 +656,7 @@ def main():
     root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     prices_file = os.path.join(root_dir, "data", "prices.json")
     tech_file = os.path.join(root_dir, "data", "technical.json")
+    stage_file = os.path.join(root_dir, "data", "stage_heatmap.json")
     force = ("--force" in sys.argv)
 
     existing_tech = {}
@@ -396,79 +667,134 @@ def main():
         except Exception:
             existing_tech = {}
 
-    # Collect tickers from DEFAULT_TICKERS + prices.json (deduplicate BRK.B / BRK-B)
-    tickers = set(DEFAULT_TICKERS)
+    # Core portfolio tickers (full OHLCV + correlations)
+    core_tickers = set(PORTFOLIO_CORE_TICKERS)
     if os.path.exists(prices_file):
         try:
             with open(prices_file, "r", encoding="utf-8") as f:
                 p_data = json.load(f)
             for k in (p_data.get("prices") or {}).keys():
                 if k and k != "CASH":
-                    tickers.add(k.upper().strip().replace(".", "-"))
+                    core_tickers.add(k.upper().strip().replace(".", "-"))
         except Exception:
             pass
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
+    has_stage_file = os.path.exists(stage_file)
+    has_correlations = isinstance(existing_tech.get("correlations"), dict) and len(existing_tech.get("correlations", {})) > 0
     existing_tickers = set((existing_tech.get("tickers") or {}).keys())
-    missing_tickers = [t for t in sorted(tickers) if t not in existing_tickers and t.replace("-", ".") not in existing_tickers]
+    missing_core = [t for t in sorted(core_tickers) if t not in existing_tickers and t.replace("-", ".") not in existing_tickers]
 
-    # Throttle full refresh to every 45 minutes so 5-min workflow stays fast
-    if not force and existing_tech.get("updated_at") and not missing_tickers:
+    # Throttle full refresh to every 45 minutes if both files exist and have all required sections
+    if not force and existing_tech.get("updated_at") and has_stage_file and has_correlations and not missing_core:
         try:
             last_dt = datetime.datetime.strptime(existing_tech["updated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
             if (now_utc - last_dt).total_seconds() < 45 * 60:
-                print("Technical data is fresh (< 45 min old). Skipping refresh.")
+                print("Technical & Stage data is fresh (< 45 min old). Skipping refresh.")
                 return
         except Exception:
             pass
 
-    print("Fetching S&P 500 (^GSPC) 1Y daily history for Beta benchmark...")
-    bench_bars = fetch_daily_ohlcv("^GSPC", "1y")
+    # Build combined unique fetch list (core tickers + ~95 stage heatmap universe tickers)
+    all_to_fetch = set(core_tickers)
+    for tk, _, _, _ in STAGE_MARKET_UNIVERSE:
+        all_to_fetch.add(tk.upper().strip().replace(".", "-"))
+
+    print("Fetching S&P 500 (^GSPC) 2Y daily history for Beta benchmark...")
+    bench_bars = fetch_daily_ohlcv("^GSPC", "2y")
     bench_ret_map = {}
     if bench_bars:
-        for i in range(1, len(bench_bars)):
-            prev_c = bench_bars[i - 1][4]
+        recent_bench = bench_bars[-min(252, len(bench_bars)):]
+        for i in range(1, len(recent_bench)):
+            prev_c = recent_bench[i - 1][4]
             if prev_c > 0:
-                bench_ret_map[bench_bars[i][0]] = (bench_bars[i][4] - prev_c) / prev_c
-        print(f"  [OK] ^GSPC benchmark: {len(bench_bars)} trading days")
+                bench_ret_map[recent_bench[i][0]] = (recent_bench[i][4] - prev_c) / prev_c
+        print(f"  [OK] ^GSPC benchmark: {len(recent_bench)} 1Y trading days")
 
-    results = existing_tech.get("tickers", {}) if isinstance(existing_tech.get("tickers"), dict) else {}
-    ok_count = 0
+    print(f"Fetching real 2Y daily OHLCV concurrently for {len(all_to_fetch)} tickers...")
+    bars_cache = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        fut_map = {ex.submit(fetch_daily_ohlcv, tk, "2y"): tk for tk in sorted(all_to_fetch)}
+        for fut in as_completed(fut_map):
+            tk = fut_map[fut]
+            try:
+                res_bars = fut.result()
+                if res_bars:
+                    bars_cache[tk] = res_bars
+            except Exception:
+                pass
+    print(f"  Fetched real OHLCV for {len(bars_cache)}/{len(all_to_fetch)} tickers.")
 
-    print(f"Computing real technical & risk metrics for {len(tickers)} tickers...")
-    for tk in sorted(tickers):
-        bars = fetch_daily_ohlcv(tk, "1y")
-        if bars:
-            analysis = analyze_ticker(bars, bench_ret_map)
+    # 1. Build data/technical.json (Full OHLCV + Indicators + Risk + Correlations for core/portfolio tickers)
+    tech_results = existing_tech.get("tickers", {}) if isinstance(existing_tech.get("tickers"), dict) else {}
+    ret_maps = {}
+    ok_core = 0
+    for tk in sorted(core_tickers):
+        bars_2y = bars_cache.get(tk)
+        if bars_2y:
+            analysis, ret_map = analyze_ticker_full(bars_2y, bench_ret_map)
             canonical = tk.replace("-", ".") if tk == "BRK-B" else tk
-            results[canonical] = analysis
+            tech_results[canonical] = analysis
             if "-" in tk:
-                results[tk] = analysis
-            ok_count += 1
-            print(
-                f"  [OK] {canonical}: ${analysis['price']} | RSI={analysis['rsi14']} | "
-                f"Beta={analysis['risk']['beta']} | Vol={analysis['risk']['volatilityAnnualPct']}% | {analysis['signal']}"
-            )
-        else:
-            print(f"  [FAIL] {tk} (kept previous)")
+                tech_results[tk] = analysis
+            ret_maps[canonical] = ret_map
+            ok_core += 1
+
+    # Compute exact 1Y pairwise Pearson Correlation Matrix across core/portfolio tickers
+    corr_tickers = sorted(ret_maps.keys())
+    correlations = {}
+    for t1 in corr_tickers:
+        row = {}
+        for t2 in corr_tickers:
+            if t1 == t2:
+                row[t2] = 1.0
+            else:
+                c_val = calc_pearson_corr(ret_maps[t1], ret_maps[t2])
+                if c_val is not None:
+                    row[t2] = c_val
+        correlations[t1] = row
+
+    # 2. Build data/stage_heatmap.json (Real Weinstein Stage Analysis for Market Universe)
+    stage_stocks = []
+    seen_stage = set()
+    for tk, name, sector, mcap in STAGE_MARKET_UNIVERSE:
+        fetch_key = tk.upper().strip().replace(".", "-")
+        bars_2y = bars_cache.get(fetch_key)
+        if not bars_2y:
+            continue
+        entry = analyze_stage_light(tk, name, sector, mcap, bars_2y)
+        if entry["ticker"] not in seen_stage:
+            seen_stage.add(entry["ticker"])
+            stage_stocks.append(entry)
 
     thai_tz = datetime.timezone(datetime.timedelta(hours=7))
     now_thai = now_utc.astimezone(thai_tz)
     thai_months = ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
     thai_str = f"{now_thai.day} {thai_months[now_thai.month]} {now_thai.year + 543} {now_thai.strftime('%H:%M')} น."
 
-    output = {
+    tech_output = {
         "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_at_thai": thai_str,
-        "source": "Yahoo Finance 1Y Daily OHLCV",
-        "tickers": results
+        "source": "Yahoo Finance 2Y Daily OHLCV (Real Indicators & 30W Weinstein Stage)",
+        "tickers": tech_results,
+        "correlations": correlations
+    }
+
+    stage_output = {
+        "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at_thai": thai_str,
+        "method": "Stan Weinstein 4-Stage Analysis (Real Weekly 30-Week Moving Average)",
+        "count": len(stage_stocks),
+        "stocks": stage_stocks
     }
 
     os.makedirs(os.path.dirname(tech_file), exist_ok=True)
     with open(tech_file, "w", encoding="utf-8") as f:
-        json.dump(output, f, separators=(",", ":"), ensure_ascii=False)
+        json.dump(tech_output, f, separators=(",", ":"), ensure_ascii=False)
+    with open(stage_file, "w", encoding="utf-8") as f:
+        json.dump(stage_output, f, separators=(",", ":"), ensure_ascii=False)
 
-    print(f"Successfully updated {tech_file} ({ok_count}/{len(tickers)} tickers) at {thai_str}")
+    print(f"Updated {tech_file} ({ok_core} core tickers, {len(correlations)} corr rows) & {stage_file} ({len(stage_stocks)} stage stocks) at {thai_str}")
 
 
 if __name__ == "__main__":

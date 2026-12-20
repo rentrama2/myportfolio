@@ -1651,6 +1651,117 @@
             font-size: 0.78rem;
             box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
         }
+        /* =====================================================================
+           WEINSTEIN STAGE ANALYSIS HEATMAP (วงจรหุ้น S1-S4 TREEMAP)
+           ===================================================================== */
+        .stage-filter-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+            text-align: left;
+            min-height: 46px;
+        }
+        .stage-filter-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.16); }
+        .stage-filter-btn.dimmed { opacity: 0.45; }
+        .stage-filter-btn.active-ring { outline: 2.5px solid #0f172a; outline-offset: 2px; }
+        [data-bs-theme="dark"] .stage-filter-btn.active-ring,
+        body.dark-mode .stage-filter-btn.active-ring { outline-color: #f8fafc; }
+        .stage-bg-all  { background: #0f172a; }
+        .stage-bg-s1   { background: #1d63dc; }
+        .stage-bg-s2   { background: #087f4d; }
+        .stage-bg-s3   { background: #d4a024; color: #1e293b; }
+        .stage-bg-s4   { background: #b1223d; }
+        .stage-bg-none { background: #646c7a; }
+
+        .stage-sector-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 10px;
+        }
+        .stage-sector-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 245px;
+        }
+        .stage-sector-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: var(--bs-heading-color, #0f172a);
+        }
+        .stage-treemap-canvas {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 225px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(100,116,139,0.12);
+        }
+        .stage-tile {
+            position: absolute;
+            box-sizing: border-box;
+            border: 1.5px solid var(--bs-body-bg, #ffffff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 3px;
+            transition: filter 0.14s ease, box-shadow 0.14s ease;
+            user-select: none;
+        }
+        .stage-tile:hover {
+            filter: brightness(1.12);
+            z-index: 10;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+        }
+        .stage-tile.stage-bg-s3 { color: #1e293b; }
+        .stage-tile-logo {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 2px;
+            object-fit: contain;
+            margin-bottom: 3px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+        }
+        .stage-tile-badge {
+            font-size: 0.62rem;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(0,0,0,0.22);
+            color: inherit;
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+        .stage-tile.stage-bg-s3 .stage-tile-badge {
+            background: rgba(15,23,42,0.14);
+        }
+        .corr-cell {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 6px !important;
+            text-align: center;
+            min-width: 48px;
+        }
         .earnings-stock-pill {
             width: 24px;
             height: 24px;
@@ -4439,6 +4550,9 @@
                         <button type="button" class="market-subnav-btn" id="subtabBtnSectors" onclick="onSwitchViewTab('SECTOR')">
                             <span>🏢 12 Sector Cards</span>
                         </button>
+                        <button type="button" class="market-subnav-btn" id="subtabBtnStage" onclick="onSwitchViewTab('STAGE')">
+                            <span>🔄 วงจรหุ้น (S1–S4)</span>
+                        </button>
                         <button type="button" class="market-subnav-btn" id="subtabBtnCalendar" onclick="onSwitchViewTab('CALENDAR')">
                             <span>📅 ปฏิทินประกาศงบ</span>
                         </button>
@@ -5568,6 +5682,9 @@
                         </small>
                     </div>
                     <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold" onclick="onSwitchViewTab('STAGE')" title="เปิดแผนที่วงจรหุ้น Stan Weinstein (S1-S4) จากข้อมูลรายสัปดาห์จริง">
+                            🔄 แผนที่วงจรหุ้น (S1–S4) ›
+                        </button>
                         <span id="techDataSourceBadge" class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-1.5 rounded-pill fw-bold" style="font-size: 0.76rem;">
                             🟢 Real Yahoo OHLCV
                         </span>
@@ -5667,11 +5784,11 @@
                                             <span class="badge rounded-pill fw-bold" id="activeChartChange" style="font-size: 0.74rem; background: rgba(16, 185, 129, 0.2); color: #34d399;">+0.22%</span>
                                         </div>
                                         <div class="d-flex gap-1" id="chartTfButtons">
-                                            <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('1D')">1D</button>
-                                            <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('1W')">1W</button>
                                             <button class="btn btn-xs tech-tf-btn active" onclick="setChartTf('1M')">1M</button>
                                             <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('3M')">3M</button>
+                                            <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('6M')">6M</button>
                                             <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('1Y')">1Y</button>
+                                            <button class="btn btn-xs tech-tf-btn" onclick="setChartTf('1W')" title="กราฟแท่งรายสัปดาห์จริง + เส้น 30W MA (Weinstein)">1W สัปดาห์</button>
                                         </div>
                                     </div>
                                 </div>
@@ -5682,16 +5799,36 @@
                                         <span class="badge rounded-pill tech-layer-badge" id="layerEMA20" onclick="toggleTechLayer('ema20')" style="background-color: #06b6d4; color: white;">● EMA 20</span>
                                         <span class="badge rounded-pill tech-layer-badge" id="layerEMA50" onclick="toggleTechLayer('ema50')" style="background-color: #a855f7; color: white;">● EMA 50</span>
                                         <span class="badge rounded-pill tech-layer-badge" id="layerEMA200" onclick="toggleTechLayer('ema200')" style="background-color: #f59e0b; color: white;">● EMA 200</span>
+                                        <span class="badge rounded-pill tech-layer-badge" id="layerBB" onclick="toggleTechLayer('bb')" style="background-color: #3b82f6; color: white;">● Bollinger</span>
+                                        <span class="badge rounded-pill tech-layer-badge" id="layerVol" onclick="toggleTechLayer('vol')" style="background-color: #64748b; color: white;">● Volume</span>
                                         <span class="badge rounded-pill tech-layer-badge" id="layerSR" onclick="toggleTechLayer('sr')" style="background-color: #10b981; color: white;">● แนวรับ-ต้าน</span>
                                     </div>
                                     <span class="text-muted" id="chartCrosshairInfo" style="font-size: 0.7rem;">เลื่อนเมาส์ดูกราฟ</span>
                                 </div>
 
                                 <!-- Canvas Candlestick Container -->
-                                <div style="position: relative; width: 100%; height: 260px; border-radius: 14px; overflow: hidden;" class="tech-canvas-wrapper" id="candlestickCanvasWrapper">
+                                <div style="position: relative; width: 100%; height: 270px; border-radius: 14px; overflow: hidden;" class="tech-canvas-wrapper" id="candlestickCanvasWrapper">
                                     <canvas id="candlestickCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
                                     <!-- Floating Tooltip -->
                                     <div id="chartTooltip" style="display: none; position: absolute; pointer-events: none; z-index: 20; background: rgba(15, 23, 42, 0.95); border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; font-size: 0.72rem; color: #f8fafc; backdrop-filter: blur(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>
+                                </div>
+
+                                <!-- Real RSI(14) / MACD(12,26,9) Sub-Chart -->
+                                <div class="mt-2 rounded-3 border p-1.5 bg-body-tertiary" id="techSubChartCard">
+                                    <div class="d-flex justify-content-between align-items-center px-1 mb-1">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <span class="fw-bold text-muted" style="font-size: 0.68rem;">กราฟอินดิเคเตอร์จริง:</span>
+                                            <span id="techSubChartLegend" class="fw-bold text-primary" style="font-size: 0.68rem;">RSI(14)</span>
+                                        </div>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold active" id="btnSubChartRSI" onclick="setTechSubChart('RSI')" style="font-size: 0.65rem;">RSI(14)</button>
+                                            <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold" id="btnSubChartMACD" onclick="setTechSubChart('MACD')" style="font-size: 0.65rem;">MACD</button>
+                                            <button type="button" class="btn btn-outline-secondary py-0 px-2 fw-bold" id="btnSubChartOFF" onclick="setTechSubChart('OFF')" style="font-size: 0.65rem;">ซ่อน</button>
+                                        </div>
+                                    </div>
+                                    <div id="techSubChartWrap" style="position: relative; width: 100%; height: 92px; border-radius: 8px; overflow: hidden;">
+                                        <canvas id="techSubChartCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                    </div>
                                 </div>
 
                                 <!-- Support, Resistance & Stop Loss Cards (Multi-Level) -->
@@ -6046,6 +6183,106 @@
                     </div>
                 </div>
 
+                <!-- Portfolio Technical Radar + Position Sizing Calculator Row -->
+                <div class="row g-3 mb-3">
+                    <!-- 📡 Portfolio Technical Radar -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden" id="portfolioTechRadarCard">
+                            <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-5">📡</span>
+                                    <div>
+                                        <h6 class="fw-bold m-0">เรดาร์สแกนสัญญาณเทคนิคพอร์ต (Portfolio Tech Radar)</h6>
+                                        <small class="text-muted" style="font-size: 0.72rem;">สแกน RSI(14), SMA200 และ Stage S1–S4 ของทุกตัวที่คุณถืออยู่อัตโนมัติ</small>
+                                    </div>
+                                </div>
+                                <span id="radarStatusBadge" class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.70rem;">สแกนอัตโนมัติ</span>
+                            </div>
+                            <div class="card-body p-3" id="portfolioTechRadarBody">
+                                <div class="text-muted small">กำลังโหลดข้อมูลเทคนิคจริงของพอร์ต...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 📐 Position Sizing & Risk-per-Trade Calculator -->
+                    <div class="col-lg-6">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden" id="positionSizingCard">
+                            <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-5">📐</span>
+                                    <div>
+                                        <h6 class="fw-bold m-0">คำนวณขนาดไม้ซื้อตามความเสี่ยง (Position Sizing)</h6>
+                                        <small class="text-muted" style="font-size: 0.72rem;">คุมความเสี่ยงไม่ให้ขาดทุนเกินงบที่ตั้งไว้หากราคาชน Stop Loss</small>
+                                    </div>
+                                </div>
+                                <span id="posSizeTickerBadge" class="badge rounded-pill bg-dark text-white px-2.5" style="font-size: 0.72rem;">NVDA</span>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="row g-2 mb-2.5">
+                                    <div class="col-6 col-sm-3">
+                                        <label class="form-label text-muted fw-bold mb-0.5" style="font-size: 0.68rem;">ทุนพอร์ต ($ USD)</label>
+                                        <input type="number" id="posSizeEquityUSD" class="form-control form-control-sm fw-bold" step="any" oninput="calcPositionSizing()">
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <label class="form-label text-muted fw-bold mb-0.5" style="font-size: 0.68rem;">ยอมเสี่ยง (% พอร์ต)</label>
+                                        <input type="number" id="posSizeRiskPct" class="form-control form-control-sm fw-bold text-danger" value="1.5" step="0.25" min="0.1" max="20" oninput="calcPositionSizing()">
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <label class="form-label text-muted fw-bold mb-0.5" style="font-size: 0.68rem;">ราคาเข้า ($)</label>
+                                        <input type="number" id="posSizeEntry" class="form-control form-control-sm fw-bold text-primary" step="any" oninput="calcPositionSizing()">
+                                    </div>
+                                    <div class="col-6 col-sm-3">
+                                        <label class="form-label text-muted fw-bold mb-0.5" style="font-size: 0.68rem;">Stop Loss ($)</label>
+                                        <input type="number" id="posSizeSL" class="form-control form-control-sm fw-bold text-warning-emphasis" step="any" oninput="calcPositionSizing()">
+                                    </div>
+                                </div>
+                                <div id="posSizeResultBox" class="p-2.5 rounded-3 border bg-body-tertiary"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real Correlation Matrix + Look-Through Concentration Row -->
+                <div class="row g-3 mb-3">
+                    <!-- 🔗 Real 1Y Correlation Matrix -->
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden" id="correlationMatrixCard">
+                            <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-5">🔗</span>
+                                    <div>
+                                        <h6 class="fw-bold m-0">ตารางความสัมพันธ์หุ้นในพอร์ต (Real 1Y Correlation Matrix)</h6>
+                                        <small class="text-muted" style="font-size: 0.72rem;">คำนวณ Pearson Correlation จากผลตอบแทนรายวันจริง 1 ปี (แดง &gt;0.75 วิ่งตามกันสูง · เขียว &lt;0.45 กระจายเสี่ยงดี)</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-3">
+                                <div class="table-responsive" id="correlationMatrixContainer">
+                                    <div class="text-muted small">กำลังรอข้อมูล Correlation จริงจาก technical.json...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🔬 Look-Through Concentration Exposure -->
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden" id="lookThroughExposureCard">
+                            <div class="p-3 border-bottom bg-body-tertiary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fs-5">🔬</span>
+                                    <div>
+                                        <h6 class="fw-bold m-0">สัดส่วนจริงรายหุ้นเมื่อรวม ETF (Look-Through Exposure)</h6>
+                                        <small class="text-muted" style="font-size: 0.72rem;">รวมหุ้นเดี่ยวที่คุณถือ + สัดส่วนที่ซ่อนอยู่ในกองทุน ETF ทุกตัวในพอร์ต</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-3" id="lookThroughExposureBody">
+                                <div class="text-muted small">กำลังคำนวณสัดส่วนแฝงในพอร์ต...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Unified ETF Overlap Banner (Links to full Portfolio & Head-to-Head ETF Overlap Analyzer) -->
                 <div class="card border-0 shadow-sm rounded-4 mb-4 p-3 p-md-4 bg-body-tertiary border d-flex flex-row justify-content-between align-items-center flex-wrap gap-3">
                     <div class="d-flex align-items-center gap-3">
@@ -6070,6 +6307,130 @@
                 </div>
 
             </div><!-- end technicalViewPane -->
+
+            <!-- PANE 4B: วงจรหุ้น (Weinstein Stage Analysis Heatmap - S1/S2/S3/S4 Real 1W / 30W MA) -->
+            <div class="tab-pane fade" id="stageCyclePane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2 pt-1">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <h4 class="fw-bold m-0" style="letter-spacing: -0.3px;">🔄 วงจรหุ้น (Weinstein Stage Heatmap)</h4>
+                            <span class="badge rounded-pill bg-dark text-white px-2.5 py-1 fw-bold" style="font-size: 0.72rem;">1W · รายสัปดาห์ (30W MA)</span>
+                            <span id="stageDataFreshnessBadge" class="badge rounded-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2.5 py-1 fw-bold" style="font-size: 0.70rem;">🟢 ข้อมูลจริง Yahoo Finance</span>
+                        </div>
+                        <small class="text-muted d-block mt-1">
+                            ดูภาพรวมหุ้นว่าอยู่ช่วง <strong>สร้างฐาน (S1)</strong>, <strong>ขาขึ้น (S2)</strong>, <strong>พักตัว (S3)</strong> หรือ <strong>ขาลง (S4)</strong> — สีแสดงระยะแนวโน้มจริงจากเส้นค่าเฉลี่ย 30 สัปดาห์ ไม่ใช่ % เปลี่ยนแปลงรายวัน
+                        </small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold" onclick="onSwitchViewTab('MARKET')">← กลับไปหน้ารวม Market</button>
+                        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-bold" onclick="onSwitchViewTab('TECHNICAL')">🛡️ ไปหน้า Risk & Technical ›</button>
+                    </div>
+                </div>
+
+                <!-- Controls Row 1: Source & Search -->
+                <div class="card border-0 shadow-sm rounded-4 mb-3 p-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-2 mb-2 border-bottom">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-dark fw-bold px-3 active" id="btnStageSourceMarket" onclick="setStageSource('MARKET')">
+                                🌐 หุ้นตลาดหลัก <span class="badge bg-light text-dark ms-1" id="stageMarketTotalBadge">0</span>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary fw-bold px-3" id="btnStageSourcePort" onclick="setStageSource('PORTFOLIO')">
+                                💼 พอร์ต & เฝ้าดูของฉัน <span class="badge bg-primary text-white ms-1" id="stagePortTotalBadge">0</span>
+                            </button>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="input-group input-group-sm" style="max-width: 210px;">
+                                <span class="input-group-text bg-transparent border-end-0">🔍</span>
+                                <input type="text" id="stageSearchInput" class="form-control border-start-0" placeholder="ค้นหาหุ้น เช่น NVDA, AAPL..." oninput="renderStageHeatmapView()">
+                            </div>
+                            <span class="fw-bold small text-muted" id="stageVisibleCountLabel">0 หุ้นบนแผนที่</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls Row 2: Size, Grouping, Sector, Stage Dropdown -->
+                    <div class="row g-2 align-items-end mb-3">
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-muted fw-bold mb-1" style="font-size: 0.72rem;">ขนาดช่องหุ้น</label>
+                            <div class="btn-group btn-group-sm w-100">
+                                <button type="button" class="btn btn-dark fw-bold active" id="btnStageSizeMcap" onclick="setStageBoxSize('MCAP')">มูลค่าตลาด</button>
+                                <button type="button" class="btn btn-outline-secondary fw-bold" id="btnStageSizeEqual" onclick="setStageBoxSize('EQUAL')">เท่ากัน</button>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-muted fw-bold mb-1" style="font-size: 0.72rem;">การจัดกลุ่ม</label>
+                            <div class="btn-group btn-group-sm w-100">
+                                <button type="button" class="btn btn-dark fw-bold active" id="btnStageGroupSector" onclick="setStageGrouping('SECTOR')">แยกกลุ่ม</button>
+                                <button type="button" class="btn btn-outline-secondary fw-bold" id="btnStageGroupFlat" onclick="setStageGrouping('FLAT')">รวมกัน</button>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-muted fw-bold mb-1" style="font-size: 0.72rem;">เจาะอุตสาหกรรม</label>
+                            <select id="stageSectorFilter" class="form-select form-select-sm fw-bold" onchange="renderStageHeatmapView()">
+                                <option value="ALL">ทุกอุตสาหกรรม</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <label class="form-label text-muted fw-bold mb-1" style="font-size: 0.72rem;">ระยะของหุ้น</label>
+                            <select id="stagePhaseSelect" class="form-select form-select-sm fw-bold" onchange="setStagePhaseFilter(this.value)">
+                                <option value="ALL">ทุกระยะ</option>
+                                <option value="S1">Stage 1 · สร้างฐาน</option>
+                                <option value="S2">Stage 2 · ขาขึ้น</option>
+                                <option value="S3">Stage 3 · พักตัว</option>
+                                <option value="S4">Stage 4 · ขาลง</option>
+                                <option value="NONE">— · ไม่ชัดเจน</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Weinstein 5-Color Stage Filter Bar -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-all w-100 active-ring" id="btnStagePillALL" onclick="setStagePhaseFilter('ALL')">
+                                <div><div style="font-size:0.68rem; opacity:0.8;">All</div><div style="font-size:0.84rem;">ทั้งหมด</div></div>
+                                <span class="badge bg-white text-dark rounded-pill" id="cntStageALL">0</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-s1 w-100" id="btnStagePillS1" onclick="setStagePhaseFilter('S1')">
+                                <div><div style="font-size:0.68rem; opacity:0.85;">ระยะ 1</div><div style="font-size:0.84rem;">สร้างฐาน</div></div>
+                                <span class="badge bg-dark bg-opacity-25 text-white rounded-pill" id="cntStageS1">0</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-s2 w-100" id="btnStagePillS2" onclick="setStagePhaseFilter('S2')">
+                                <div><div style="font-size:0.68rem; opacity:0.85;">ระยะ 2</div><div style="font-size:0.84rem;">ขาขึ้น</div></div>
+                                <span class="badge bg-dark bg-opacity-25 text-white rounded-pill" id="cntStageS2">0</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-s3 w-100" id="btnStagePillS3" onclick="setStagePhaseFilter('S3')">
+                                <div><div style="font-size:0.68rem; opacity:0.8;">ระยะ 3</div><div style="font-size:0.84rem;">พักตัว</div></div>
+                                <span class="badge bg-dark bg-opacity-25 text-dark rounded-pill" id="cntStageS3">0</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-s4 w-100" id="btnStagePillS4" onclick="setStagePhaseFilter('S4')">
+                                <div><div style="font-size:0.68rem; opacity:0.85;">ระยะ 4</div><div style="font-size:0.84rem;">ขาลง</div></div>
+                                <span class="badge bg-dark bg-opacity-25 text-white rounded-pill" id="cntStageS4">0</span>
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <button type="button" class="stage-filter-btn stage-bg-none w-100" id="btnStagePillNONE" onclick="setStagePhaseFilter('NONE')">
+                                <div><div style="font-size:0.68rem; opacity:0.85;">—</div><div style="font-size:0.84rem;">ไม่ชัดเจน</div></div>
+                                <span class="badge bg-dark bg-opacity-25 text-white rounded-pill" id="cntStageNONE">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Treemap Container -->
+                    <div id="stageTreemapContainer"></div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2 pt-2 border-top text-muted" style="font-size: 0.72rem;">
+                        <span>สี = ระยะวงจรหุ้น Stan Weinstein (30W MA จริง) · ขนาดช่อง = มูลค่าตลาดหรือน้ำหนักพอร์ต · คลิกช่องหุ้นเพื่อเปิดกราฟแท่งเทียนจริง</span>
+                        <span id="stageFooterUpdatedText">กำลังซิงค์ข้อมูลรายสัปดาห์...</span>
+                    </div>
+                </div>
+            </div><!-- end stageCyclePane -->
 
             <!-- PANE 5: ปฏิทินประกาศงบการเงิน (Earnings Calendar Hub) -->
             <div class="tab-pane fade" id="earningsCalendarPane" role="tabpanel">
@@ -12318,6 +12679,9 @@
                     if (typeof loadRealTechnicalData === 'function') {
                         await loadRealTechnicalData();
                     }
+                    if (typeof loadStageHeatmapData === 'function') {
+                        await loadStageHeatmapData();
+                    }
                 } catch(e) {}
                 if (typeof renderTechWatchlist === 'function') {
                     try { renderTechWatchlist(); } catch(e) {}
@@ -15053,8 +15417,11 @@
             ema20: true,
             ema50: true,
             ema200: true,
+            bb: true,
+            vol: true,
             sr: true
         };
+        let activeTechSubChart = 'RSI'; // 'RSI' | 'MACD' | 'OFF'
 
         const defaultWatchTickers = [
             'VRT', 'MU', 'CIEN', 'CRWD', 'LLY',
@@ -18488,6 +18855,7 @@
             const paneRetirement = document.getElementById('retirementPane');
             const paneSector = document.getElementById('sectorViewPane');
             const paneCalendar = document.getElementById('earningsCalendarPane');
+            const paneStage = document.getElementById('stageCyclePane');
 
             const items = [
                 { key: 'OVERVIEW', btn: btnOverview, pane: paneOverview },
@@ -18497,12 +18865,13 @@
                 { key: 'TECHNICAL', btn: btnTech, pane: paneTech },
                 { key: 'RETIREMENT', btn: btnRetirement, pane: paneRetirement },
                 { key: 'SECTOR', btn: btnMarket, pane: paneSector },
+                { key: 'STAGE', btn: btnMarket, pane: paneStage },
                 { key: 'CALENDAR', btn: btnMarket, pane: paneCalendar }
             ];
 
             items.forEach(item => {
                 if (item.btn) {
-                    if (item.key === mode || (item.key === 'MARKET' && (mode === 'SECTOR' || mode === 'CALENDAR'))) {
+                    if (item.key === mode || (item.key === 'MARKET' && (mode === 'SECTOR' || mode === 'CALENDAR' || mode === 'STAGE'))) {
                         item.btn.classList.add('active');
                         item.btn.classList.remove('text-muted');
                     } else {
@@ -18540,6 +18909,8 @@
                 if (typeof updateRetirementSimulation === 'function') updateRetirementSimulation();
             } else if (mode === 'SECTOR') {
                 if (typeof renderSectorsView === 'function') renderSectorsView();
+            } else if (mode === 'STAGE') {
+                if (typeof renderStageHeatmapView === 'function') renderStageHeatmapView();
             } else if (mode === 'CALENDAR') {
                 if (typeof renderEarningsCalendarView === 'function') renderEarningsCalendarView();
             }
@@ -19137,14 +19508,16 @@
                             window.realTechnicalData = {
                                 updated_at: data.updated_at || null,
                                 updated_at_thai: data.updated_at_thai || null,
-                                source: data.source || 'Yahoo Finance 1Y Daily OHLCV',
-                                tickers: mergedTickers
+                                source: data.source || 'Yahoo Finance 2Y Daily OHLCV',
+                                tickers: mergedTickers,
+                                correlations: (data.correlations && typeof data.correlations === 'object') ? data.correlations : (window.realTechnicalData.correlations || {})
                             };
                             try { localStorage.setItem('myRealTechnicalData', JSON.stringify(window.realTechnicalData)); } catch(e) {}
                             if (typeof renderTechWatchlist === 'function') renderTechWatchlist();
                             if (typeof renderActiveTechnicalChart === 'function') renderActiveTechnicalChart();
                             if (typeof renderTrendGauges === 'function' && typeof activeTechTicker !== 'undefined') renderTrendGauges(activeTechTicker);
                             if (typeof renderRealRiskAnalytics === 'function' && typeof activeTechTicker !== 'undefined') renderRealRiskAnalytics(activeTechTicker);
+                            if (typeof renderAdvancedRiskWidgets === 'function') renderAdvancedRiskWidgets();
                             return true;
                         }
                     }
@@ -19421,8 +19794,56 @@
             }
 
             if (realEntry && Array.isArray(realEntry.candles) && realEntry.candles.length >= 10) {
-                const sliceCount = (tf === '1D') ? 22 : (tf === '1W' ? 35 : (tf === '1M' ? 50 : (tf === '3M' ? 70 : realEntry.candles.length)));
-                const rawSlice = realEntry.candles.slice(-Math.min(sliceCount, realEntry.candles.length));
+                const isWeeklyMode = (tf === '1W' && Array.isArray(realEntry.weeklyCandles) && realEntry.weeklyCandles.length >= 12);
+                const fullSource = isWeeklyMode ? realEntry.weeklyCandles : realEntry.candles;
+                const fullCloses = fullSource.map(r => Number(r[4]));
+
+                // Compute true per-bar Bollinger (20, 2SD), Wilder RSI(14), and MACD(12,26,9) from real closes
+                const bbMidFull = [], bbUpperFull = [], bbLowerFull = [];
+                for (let i = 0; i < fullCloses.length; i++) {
+                    const start = Math.max(0, i - 19);
+                    const win = fullCloses.slice(start, i + 1);
+                    const mean = win.reduce((a, b) => a + b, 0) / win.length;
+                    const std = Math.sqrt(win.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / win.length);
+                    bbMidFull.push(Number(mean.toFixed(2)));
+                    bbUpperFull.push(Number((mean + 2 * std).toFixed(2)));
+                    bbLowerFull.push(Number((mean - 2 * std).toFixed(2)));
+                }
+
+                const rsiFull = new Array(fullCloses.length).fill(50);
+                if (fullCloses.length >= 15) {
+                    let ag = 0, al = 0;
+                    for (let i = 1; i <= 14; i++) {
+                        const d = fullCloses[i] - fullCloses[i - 1];
+                        ag += Math.max(0, d);
+                        al += Math.max(0, -d);
+                    }
+                    ag /= 14; al /= 14;
+                    rsiFull[14] = al === 0 ? 100 : Number((100 - 100 / (1 + ag / al)).toFixed(2));
+                    for (let i = 15; i < fullCloses.length; i++) {
+                        const d = fullCloses[i] - fullCloses[i - 1];
+                        ag = (ag * 13 + Math.max(0, d)) / 14;
+                        al = (al * 13 + Math.max(0, -d)) / 14;
+                        rsiFull[i] = al === 0 ? 100 : Number((100 - 100 / (1 + ag / al)).toFixed(2));
+                    }
+                }
+
+                const _calcEmaArr = (arr, period) => {
+                    const k = 2 / (period + 1);
+                    let e = arr[0];
+                    return arr.map((v, idx) => { e = idx === 0 ? v : (v * k + e * (1 - k)); return e; });
+                };
+                const e12 = _calcEmaArr(fullCloses, 12);
+                const e26 = _calcEmaArr(fullCloses, 26);
+                const macdLineFull = e12.map((v, i) => Number((v - e26[i]).toFixed(3)));
+                const macdSigFull = _calcEmaArr(macdLineFull, 9).map(v => Number(v.toFixed(3)));
+                const macdHistFull = macdLineFull.map((v, i) => Number((v - macdSigFull[i]).toFixed(3)));
+
+                const sliceCount = isWeeklyMode
+                    ? fullSource.length
+                    : ((tf === '1D' || tf === '1M') ? 22 : (tf === '3M' ? 63 : (tf === '6M' ? 126 : fullSource.length)));
+                const sliceStart = Math.max(0, fullSource.length - sliceCount);
+                const rawSlice = fullSource.slice(sliceStart);
 
                 const candles = rawSlice.map(row => ({
                     date: formatShortThaiDate(row[0]),
@@ -19434,12 +19855,11 @@
                     volume: formatCompactVolume(row[5]),
                     rawVolume: Number(row[5] || 0)
                 }));
-                const ema20 = rawSlice.map(row => Number(row[6]));
-                const ema50 = rawSlice.map(row => Number(row[7]));
-                const ema200 = rawSlice.map(row => Number(row[8]));
+                const ema20 = isWeeklyMode ? rawSlice.map(row => Number(row[6])) : rawSlice.map(row => Number(row[6]));
+                const ema50 = isWeeklyMode ? rawSlice.map(row => Number(row[7])) : rawSlice.map(row => Number(row[7]));
+                const ema200 = isWeeklyMode ? rawSlice.map(row => Number(row[7])) : rawSlice.map(row => Number(row[8]));
 
                 let curPrice = (livePrice > 0) ? livePrice : Number(realEntry.price || candles[candles.length - 1].close);
-                // Sync latest bar close cleanly with live price
                 if (candles.length > 0 && livePrice > 0) {
                     const lastBar = candles[candles.length - 1];
                     lastBar.close = Number(livePrice.toFixed(2));
@@ -19448,7 +19868,7 @@
                 }
 
                 let changePct = Number(realEntry.changePct || 0);
-                if (candles.length >= 2 && candles[candles.length - 2].close > 0 && livePrice > 0) {
+                if (!isWeeklyMode && candles.length >= 2 && candles[candles.length - 2].close > 0 && livePrice > 0) {
                     const prevC = candles[candles.length - 2].close;
                     changePct = Number((((curPrice - prevC) / prevC) * 100).toFixed(2));
                 }
@@ -19456,6 +19876,8 @@
                 return {
                     ticker,
                     isReal: true,
+                    isWeeklyMode,
+                    stage: realEntry.stage || null,
                     updatedAtThai: window.realTechnicalData?.updated_at_thai || null,
                     price: Number(curPrice.toFixed(2)),
                     changePct,
@@ -19465,6 +19887,13 @@
                     ema20,
                     ema50,
                     ema200,
+                    bbMid: bbMidFull.slice(sliceStart),
+                    bbUpper: bbUpperFull.slice(sliceStart),
+                    bbLower: bbLowerFull.slice(sliceStart),
+                    rsiSeries: rsiFull.slice(sliceStart),
+                    macdLineSeries: macdLineFull.slice(sliceStart),
+                    macdSigSeries: macdSigFull.slice(sliceStart),
+                    macdHistSeries: macdHistFull.slice(sliceStart),
                     sma50: realEntry.sma50,
                     sma200: realEntry.sma200,
                     rsi14: realEntry.rsi14,
@@ -19909,6 +20338,43 @@
                 ctx.restore();
             }
 
+            // Draw Real Bollinger Bands (20, 2SD) shaded channel when enabled
+            if (techLayers.bb && Array.isArray(activeCandleData.bbUpper) && activeCandleData.bbUpper.length === count) {
+                ctx.save();
+                ctx.beginPath();
+                for (let i = 0; i < count; i++) {
+                    const x = getX(i), y = getY(activeCandleData.bbUpper[i]);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                for (let i = count - 1; i >= 0; i--) {
+                    ctx.lineTo(getX(i), getY(activeCandleData.bbLower[i]));
+                }
+                ctx.closePath();
+                ctx.fillStyle = isDark ? 'rgba(59, 130, 246, 0.11)' : 'rgba(59, 130, 246, 0.08)';
+                ctx.fill();
+                ctx.restore();
+                drawCurve(activeCandleData.bbUpper, 'rgba(59, 130, 246, 0.45)', 1.0);
+                drawCurve(activeCandleData.bbLower, 'rgba(59, 130, 246, 0.45)', 1.0);
+            }
+
+            // Draw Real Volume Histogram along bottom 22% of plot area
+            if (techLayers.vol) {
+                const maxVol = Math.max(...candles.map(c => Number(c.rawVolume || 0)), 0);
+                if (maxVol > 0) {
+                    const volBaseY = padTop + plotH;
+                    const maxVolH = plotH * 0.22;
+                    const vBarW = Math.max(2, Math.min(9, (plotW / Math.max(1, count)) * 0.65));
+                    for (let i = 0; i < count; i++) {
+                        const v = Number(candles[i].rawVolume || 0);
+                        if (v <= 0) continue;
+                        const h = (v / maxVol) * maxVolH;
+                        const isUpV = candles[i].close >= candles[i].open;
+                        ctx.fillStyle = isUpV ? 'rgba(16, 185, 129, 0.24)' : 'rgba(239, 68, 68, 0.24)';
+                        ctx.fillRect(getX(i) - vBarW / 2, volBaseY - h, vBarW, h);
+                    }
+                }
+            }
+
             if (techLayers.ema200) drawCurve(activeCandleData.ema200, '#f59e0b', 1.8);
             if (techLayers.ema50) drawCurve(activeCandleData.ema50, '#a855f7', 1.8);
             if (techLayers.ema20) drawCurve(activeCandleData.ema20, isDark ? '#06b6d4' : '#0284c7', 2.0);
@@ -19954,6 +20420,117 @@
             for (let i = 0; i < count; i += step) {
                 ctx.fillText(candles[i].date, getX(i), height - 8);
             }
+            if (typeof drawTechSubChart === 'function') drawTechSubChart();
+        }
+
+        function drawTechSubChart() {
+            const wrap = document.getElementById('techSubChartWrap');
+            const canvas = document.getElementById('techSubChartCanvas');
+            const legend = document.getElementById('techSubChartLegend');
+            if (!canvas || !activeCandleData || activeTechSubChart === 'OFF') {
+                if (wrap && activeTechSubChart === 'OFF') wrap.style.display = 'none';
+                return;
+            }
+            if (wrap) wrap.style.display = 'block';
+            const rect = canvas.getBoundingClientRect();
+            const width = rect.width || (canvas.parentElement ? canvas.parentElement.clientWidth : 400);
+            const height = rect.height || 92;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const isDark = document.body.classList.contains('dark-mode') || document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            ctx.fillStyle = isDark ? '#060913' : '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            const padL = 12, padR = 54, padT = 8, padB = 10;
+            const plotW = width - padL - padR;
+            const plotH = height - padT - padB;
+            const count = activeCandleData.candles.length;
+            if (count < 2) return;
+            const getX = (i) => padL + (i / (count - 1)) * plotW;
+
+            if (activeTechSubChart === 'RSI') {
+                const rsiArr = activeCandleData.rsiSeries;
+                if (!Array.isArray(rsiArr) || rsiArr.length !== count) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '11px "Segoe UI", sans-serif';
+                    ctx.fillText('รอข้อมูล OHLCV จริงสำหรับกราฟ RSI(14)...', padL + 6, height / 2);
+                    return;
+                }
+                const lastRsi = rsiArr[rsiArr.length - 1];
+                if (legend) legend.textContent = `RSI(14): ${lastRsi.toFixed(1)} (Overbought >70 | Oversold <30)`;
+                const getY = (v) => padT + ((100 - v) / 100) * plotH;
+
+                // Shaded 30-70 zone
+                ctx.fillStyle = isDark ? 'rgba(99, 102, 241, 0.10)' : 'rgba(99, 102, 241, 0.07)';
+                ctx.fillRect(padL, getY(70), plotW, getY(30) - getY(70));
+
+                [70, 50, 30].forEach(lvl => {
+                    const y = getY(lvl);
+                    ctx.save();
+                    ctx.strokeStyle = lvl === 70 ? 'rgba(239,68,68,0.45)' : (lvl === 30 ? 'rgba(16,185,129,0.45)' : 'rgba(148,163,184,0.3)');
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(width - padR, y); ctx.stroke();
+                    ctx.restore();
+                    ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+                    ctx.font = '9px "Segoe UI", sans-serif';
+                    ctx.fillText(String(lvl), width - padR + 6, y + 3);
+                });
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#6366f1';
+                ctx.lineWidth = 1.8;
+                for (let i = 0; i < count; i++) {
+                    const x = getX(i), y = getY(rsiArr[i]);
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            } else if (activeTechSubChart === 'MACD') {
+                const mLine = activeCandleData.macdLineSeries;
+                const mSig = activeCandleData.macdSigSeries;
+                const mHist = activeCandleData.macdHistSeries;
+                if (!Array.isArray(mLine) || mLine.length !== count) {
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '11px "Segoe UI", sans-serif';
+                    ctx.fillText('รอข้อมูล OHLCV จริงสำหรับกราฟ MACD...', padL + 6, height / 2);
+                    return;
+                }
+                const lastL = mLine[count - 1], lastS = mSig[count - 1], lastH = mHist[count - 1];
+                if (legend) legend.textContent = `MACD(12,26,9): Line ${lastL.toFixed(2)} | Sig ${lastS.toFixed(2)} | Hist ${lastH >= 0 ? '+' : ''}${lastH.toFixed(2)}`;
+
+                const allVals = [...mLine, ...mSig, ...mHist, 0];
+                const maxAbs = Math.max(...allVals.map(v => Math.abs(v)), 0.1) * 1.15;
+                const getY = (v) => padT + ((maxAbs - v) / (2 * maxAbs)) * plotH;
+                const y0 = getY(0);
+
+                ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+                ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(width - padR, y0); ctx.stroke();
+
+                const bw = Math.max(2, Math.min(7, (plotW / count) * 0.6));
+                for (let i = 0; i < count; i++) {
+                    const hVal = mHist[i];
+                    const yH = getY(hVal);
+                    ctx.fillStyle = hVal >= 0 ? 'rgba(16, 185, 129, 0.55)' : 'rgba(239, 68, 68, 0.55)';
+                    ctx.fillRect(getX(i) - bw / 2, Math.min(y0, yH), bw, Math.abs(yH - y0));
+                }
+
+                const drawLine = (arr, color) => {
+                    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+                    for (let i = 0; i < count; i++) {
+                        const x = getX(i), y = getY(arr[i]);
+                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                };
+                drawLine(mLine, '#0ea5e9');
+                drawLine(mSig, '#f97316');
+                ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+                ctx.font = '9px "Segoe UI", sans-serif';
+                ctx.fillText('0.0', width - padR + 6, y0 + 3);
+            }
         }
 
         function initCanvasInteractiveEvents() {
@@ -19995,7 +20572,8 @@
                     <div class="d-flex justify-content-between gap-2"><span>High:</span> <strong>$${c.high}</strong></div>
                     <div class="d-flex justify-content-between gap-2"><span>Low:</span> <strong>$${c.low}</strong></div>
                     <div class="d-flex justify-content-between gap-2"><span>Close:</span> <strong style="color: ${isPos ? '#34d399' : '#f87171'}">$${c.close} (${isPos ? '+' : ''}${changePct}%)</strong></div>
-                    <div class="d-flex justify-content-between gap-2 border-top border-secondary mt-1 pt-1"><span class="text-muted">EMA 20:</span> <span>$${activeCandleData.ema20[nearestIdx]}</span></div>
+                    <div class="d-flex justify-content-between gap-2"><span>Volume:</span> <strong>${c.volume || '-'}</strong></div>
+                    <div class="d-flex justify-content-between gap-2 border-top border-secondary mt-1 pt-1"><span class="text-muted">${activeCandleData.isWeeklyMode ? '30W MA' : 'EMA 20'}:</span> <span>$${activeCandleData.isWeeklyMode ? activeCandleData.ema50[nearestIdx] : activeCandleData.ema20[nearestIdx]}</span></div>
                 `;
 
                 const crossInfo = document.getElementById('chartCrosshairInfo');
@@ -20653,6 +21231,554 @@
                 if (elCov) elCov.textContent = 'รอซิงค์ technical.json';
                 if (elPLvl) elPLvl.textContent = '⏳ รอซิงค์ข้อมูลความเสี่ยงจริง';
             }
+            if (typeof renderAdvancedRiskWidgets === 'function') renderAdvancedRiskWidgets(tk);
+        };
+
+        // =====================================================================
+        // MODULE: ADVANCED RISK & TECHNICAL WIDGETS (100% REAL DATA ONLY)
+        // Radar | Position Sizer | Real 1Y Correlation Matrix | Look-Through
+        // =====================================================================
+        window.renderAdvancedRiskWidgets = function(ticker) {
+            const tk = (ticker || activeTechTicker || 'NVDA').toUpperCase().trim();
+            renderPortfolioTechRadar();
+            syncPositionSizer(tk);
+            renderCorrelationMatrix();
+            renderLookThroughExposure();
+        };
+
+        window.renderPortfolioTechRadar = function() {
+            const body = document.getElementById('portfolioTechRadarBody');
+            const badge = document.getElementById('radarStatusBadge');
+            if (!body) return;
+
+            const held = Object.entries(globalHoldings || {}).filter(([_, h]) => h && h.shares > 0.0001).map(([t]) => t.toUpperCase());
+            if (held.length === 0) {
+                body.innerHTML = `<div class="text-muted small">ยังไม่มีรายการหุ้นในพอร์ต</div>`;
+                return;
+            }
+
+            const oversold = [], overbought = [], weakTrend = [], stage2 = [];
+            let realCount = 0;
+
+            held.forEach(tk => {
+                const entry = lookupRealTechEntry(tk);
+                if (!entry) return;
+                realCount++;
+                const rsi = Number(entry.rsi14 ?? 50);
+                const stage = entry.stage?.code || 'NONE';
+                const price = Number(entry.price || 0);
+                const sma200 = Number(entry.sma200 || 0);
+
+                if (rsi <= 38) oversold.push({ tk, rsi, stage });
+                if (rsi >= 70) overbought.push({ tk, rsi, stage });
+                if (stage === 'S4' || (sma200 > 0 && price < sma200)) weakTrend.push({ tk, rsi, stage, below200: (sma200 > 0 && price < sma200) });
+                if (stage === 'S2') stage2.push({ tk, rsi, stage });
+            });
+
+            if (badge) badge.textContent = realCount > 0 ? `สแกนข้อมูลจริง ${realCount}/${held.length} ตัว` : 'รอซิงค์ technical.json';
+            if (realCount === 0) {
+                body.innerHTML = `<div class="text-muted small">⏳ รอซิงค์ข้อมูล OHLCV จริงจาก <code>data/technical.json</code></div>`;
+                return;
+            }
+
+            const pill = (tk, sub, cls) => `<span class="badge ${cls} rounded-pill px-2 py-1" style="font-size:0.70rem; cursor:pointer;" onclick="selectTechTicker('${tk}')">${tk} <span style="opacity:0.85;">${sub}</span></span>`;
+
+            body.innerHTML = `
+                <div class="d-flex flex-column gap-2" style="font-size:0.76rem;">
+                    <div class="p-2 rounded-3 border bg-body-tertiary">
+                        <div class="fw-bold text-primary mb-1">🔵 โซนย่อรับ / น่า DCA (RSI ≤ 38)</div>
+                        <div class="d-flex flex-wrap gap-1">${oversold.length ? oversold.map(x => pill(x.tk, `RSI ${x.rsi.toFixed(0)}`, 'bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25')).join('') : '<span class="text-muted">ไม่มีหุ้นในโซน Oversold วันนี้</span>'}</div>
+                    </div>
+                    <div class="p-2 rounded-3 border bg-body-tertiary">
+                        <div class="fw-bold text-warning-emphasis mb-1">🟠 โซนตึงตัว / พิจารณา Trim (RSI ≥ 70)</div>
+                        <div class="d-flex flex-wrap gap-1">${overbought.length ? overbought.map(x => pill(x.tk, `RSI ${x.rsi.toFixed(0)}`, 'bg-warning bg-opacity-25 text-dark border border-warning')).join('') : '<span class="text-muted">ไม่มีหุ้นในโซน Overbought วันนี้</span>'}</div>
+                    </div>
+                    <div class="p-2 rounded-3 border bg-body-tertiary">
+                        <div class="fw-bold text-danger mb-1">🔴 ระวังแนวโน้มอ่อนแรง (Stage 4 หรือต่ำกว่า SMA200)</div>
+                        <div class="d-flex flex-wrap gap-1">${weakTrend.length ? weakTrend.map(x => pill(x.tk, x.stage === 'S4' ? 'S4' : '<SMA200', 'bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25')).join('') : '<span class="text-success fw-semibold">✅ ทุกตัวยืนโครงสร้างได้ดี</span>'}</div>
+                    </div>
+                    <div class="p-2 rounded-3 border bg-body-tertiary">
+                        <div class="fw-bold text-success mb-1">🟢 Stage 2 ขาขึ้นแข็งแกร่ง (เหนือ 30W MA ขาขึ้น)</div>
+                        <div class="d-flex flex-wrap gap-1">${stage2.length ? stage2.map(x => pill(x.tk, `S2`, 'bg-success bg-opacity-10 text-success border border-success border-opacity-25')).join('') : '<span class="text-muted">ยังไม่มีหุ้นในระยะ Stage 2</span>'}</div>
+                    </div>
+                </div>
+            `;
+        };
+
+        window.syncPositionSizer = function(ticker) {
+            const tk = (ticker || activeTechTicker || 'NVDA').toUpperCase().trim();
+            const td = getTechnicalData(tk, '1M');
+            const mAll = (typeof calcPortfolioMetrics === 'function') ? calcPortfolioMetrics('ALL') : { totalMktUSD: 0 };
+
+            const badge = document.getElementById('posSizeTickerBadge');
+            const eqEl = document.getElementById('posSizeEquityUSD');
+            const enEl = document.getElementById('posSizeEntry');
+            const slEl = document.getElementById('posSizeSL');
+
+            if (badge) badge.textContent = tk;
+            if (eqEl && (!eqEl.value || Number(eqEl.value) <= 0)) {
+                eqEl.value = Math.max(1000, Math.round(mAll.totalMktUSD || 2500));
+            }
+            if (enEl && td && td.price > 0) enEl.value = td.price.toFixed(2);
+            if (slEl && td && td.stopLoss > 0) slEl.value = td.stopLoss.toFixed(2);
+            calcPositionSizing();
+        };
+
+        window.calcPositionSizing = function() {
+            const box = document.getElementById('posSizeResultBox');
+            if (!box) return;
+            const equity = parseFloat(document.getElementById('posSizeEquityUSD')?.value) || 0;
+            const riskPct = parseFloat(document.getElementById('posSizeRiskPct')?.value) || 1.5;
+            const entry = parseFloat(document.getElementById('posSizeEntry')?.value) || 0;
+            const sl = parseFloat(document.getElementById('posSizeSL')?.value) || 0;
+            const fx = (typeof liveFxRate === 'number' && liveFxRate > 0) ? liveFxRate : 33.96;
+
+            if (equity <= 0 || entry <= 0 || sl <= 0 || sl >= entry) {
+                box.innerHTML = `<div class="text-danger small fw-bold">⚠️ ราคา Stop Loss ต้องต่ำกว่าราคาเข้าซื้อ และกรอกทุนพอร์ตมากกว่า 0</div>`;
+                return;
+            }
+            const maxRiskUSD = equity * (riskPct / 100);
+            const riskPerShare = entry - sl;
+            const maxShares = maxRiskUSD / riskPerShare;
+            const posValueUSD = maxShares * entry;
+            const posValueTHB = posValueUSD * fx;
+            const posWeightPct = (posValueUSD / equity) * 100;
+            const td = getTechnicalData(activeTechTicker, '1M');
+            const tp = (td && td.targetTP > entry) ? td.targetTP : (entry + riskPerShare * 2);
+            const expProfitUSD = maxShares * (tp - entry);
+            const rr = (tp - entry) / riskPerShare;
+
+            box.innerHTML = `
+                <div class="row g-2 text-center mb-2">
+                    <div class="col-4">
+                        <div class="text-muted" style="font-size:0.66rem;">จำนวนหุ้นสูงสุด</div>
+                        <div class="fw-bolder text-primary fs-6">${maxShares.toFixed(3)} หุ้น</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted" style="font-size:0.66rem;">ขนาดไม้ซื้อ</div>
+                        <div class="fw-bolder fs-6">$${posValueUSD.toFixed(2)}</div>
+                        <div class="text-muted" style="font-size:0.65rem;">≈ ฿${Math.round(posValueTHB).toLocaleString('th-TH')} (${posWeightPct.toFixed(1)}% พอร์ต)</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted" style="font-size:0.66rem;">เสี่ยงสูงสุด / เป้ากำไร</div>
+                        <div class="fw-bold text-danger" style="font-size:0.78rem;">-$${maxRiskUSD.toFixed(2)} (฿${Math.round(maxRiskUSD * fx).toLocaleString('th-TH')})</div>
+                        <div class="fw-bold text-success" style="font-size:0.75rem;">+$${expProfitUSD.toFixed(2)} (R:R 1:${rr.toFixed(1)})</div>
+                    </div>
+                </div>
+                ${posWeightPct > 25 ? `<div class="small text-warning-emphasis fw-bold">💡 ระยะ Stop Loss แคบมาก (${(((entry-sl)/entry)*100).toFixed(1)}%) ทำให้ขนาดไม้สูงกว่า 25% ของพอร์ต ควรจำกัดไม่เกิน 15–20% ต่อตัว</div>` : ''}
+            `;
+        };
+
+        window.renderCorrelationMatrix = function() {
+            const container = document.getElementById('correlationMatrixContainer');
+            if (!container) return;
+
+            const corrData = window.realTechnicalData?.correlations;
+            if (!corrData || typeof corrData !== 'object' || Object.keys(corrData).length === 0) {
+                container.innerHTML = `<div class="text-muted small">⏳ รอซิงค์ตาราง Correlation จริงจาก <code>data/technical.json</code> (GitHub Actions จะอัปเดตอัตโนมัติใน 1–2 นาที)</div>`;
+                return;
+            }
+
+            // Pick user's held tickers (sorted by portfolio market value descending, top 10 for crisp readability)
+            let heldList = Object.entries(globalHoldings || {})
+                .filter(([tk, h]) => h && h.shares > 0.0001 && corrData[tk.toUpperCase()])
+                .map(([tk, h]) => {
+                    const p = (typeof getEffectiveMarketPrice === 'function') ? getEffectiveMarketPrice(tk, 0).price : (marketPrices[tk] || 0);
+                    return { tk: tk.toUpperCase(), val: h.shares * p };
+                })
+                .sort((a, b) => b.val - a.val)
+                .slice(0, 10)
+                .map(x => x.tk);
+
+            if (heldList.length < 2) {
+                heldList = Object.keys(corrData).slice(0, 8);
+            }
+
+            let html = `<table class="table table-sm table-bordered align-middle mb-0" style="font-size:0.72rem;"><thead><tr class="table-light"><th></th>`;
+            heldList.forEach(t => { html += `<th class="text-center fw-bold px-1">${t}</th>`; });
+            html += `</tr></thead><tbody>`;
+
+            let highPairs = [];
+            heldList.forEach((rTk, rIdx) => {
+                html += `<tr><th class="table-light fw-bold px-2">${rTk}</th>`;
+                heldList.forEach((cTk, cIdx) => {
+                    const v = (rTk === cTk) ? 1.0 : corrData[rTk]?.[cTk];
+                    if (v === undefined || v === null) {
+                        html += `<td class="corr-cell text-muted">-</td>`;
+                        return;
+                    }
+                    if (cIdx > rIdx && v >= 0.78) highPairs.push({ a: rTk, b: cTk, v });
+                    let bg = 'rgba(100,116,139,0.12)', fg = 'inherit';
+                    if (rTk === cTk) { bg = 'rgba(148,163,184,0.22)'; fg = '#64748b'; }
+                    else if (v >= 0.75) { bg = 'rgba(239, 68, 68, 0.25)'; fg = '#b91c1c'; }
+                    else if (v >= 0.45) { bg = 'rgba(245, 158, 11, 0.22)'; fg = '#b45309'; }
+                    else { bg = 'rgba(16, 185, 129, 0.22)'; fg = '#047857'; }
+                    html += `<td class="corr-cell" style="background:${bg}; color:${fg};" title="${rTk} vs ${cTk}: ${v.toFixed(2)}">${v.toFixed(2)}</td>`;
+                });
+                html += `</tr>`;
+            });
+            html += `</tbody></table>`;
+
+            if (highPairs.length > 0) {
+                highPairs.sort((a, b) => b.v - a.v);
+                const topStr = highPairs.slice(0, 3).map(p => `<strong>${p.a}–${p.b} (${p.v.toFixed(2)})</strong>`).join(', ');
+                html += `<div class="mt-2 small text-danger">⚠️ คู่ที่เคลื่อนไหวตามกันสูง (&gt;0.78): ${topStr} — เวลาตลาดลงมีโอกาสลงพร้อมกัน</div>`;
+            } else {
+                html += `<div class="mt-2 small text-success fw-semibold">✅ พอร์ตของคุณกระจายความเสี่ยงได้ดี ไม่มีคู่ที่สหสัมพันธ์สูงเกิน 0.78</div>`;
+            }
+            container.innerHTML = html;
+        };
+
+        window.renderLookThroughExposure = function() {
+            const body = document.getElementById('lookThroughExposureBody');
+            if (!body) return;
+
+            let totalPortVal = 0;
+            const exposureMap = {}; // underlyingTicker -> { directUSD, etfUSD, sources: [] }
+
+            Object.entries(globalHoldings || {}).forEach(([rawTk, h]) => {
+                if (!h || h.shares <= 0.0001) return;
+                const tk = rawTk.toUpperCase().trim();
+                const p = (typeof getEffectiveMarketPrice === 'function') ? getEffectiveMarketPrice(tk, 0).price : (marketPrices[tk] || 0);
+                const val = h.shares * p;
+                if (val <= 0) return;
+                totalPortVal += val;
+
+                const etfDb = (typeof ETF_HOLDINGS_DATABASE === 'object' && ETF_HOLDINGS_DATABASE[tk]) ? ETF_HOLDINGS_DATABASE[tk] : null;
+                if (etfDb && Array.isArray(etfDb.holdings) && etfDb.holdings.length > 0) {
+                    etfDb.holdings.forEach(sub => {
+                        const subTk = (sub.t || sub.ticker || '').toUpperCase().trim();
+                        const w = Number(sub.w || sub.weight || 0) / 100;
+                        if (!subTk || w <= 0) return;
+                        if (!exposureMap[subTk]) exposureMap[subTk] = { directUSD: 0, etfUSD: 0, sources: [] };
+                        exposureMap[subTk].etfUSD += val * w;
+                        exposureMap[subTk].sources.push(tk);
+                    });
+                } else {
+                    if (!exposureMap[tk]) exposureMap[tk] = { directUSD: 0, etfUSD: 0, sources: [] };
+                    exposureMap[tk].directUSD += val;
+                }
+            });
+
+            if (totalPortVal <= 0) {
+                body.innerHTML = `<div class="text-muted small">ยังไม่มีข้อมูลหุ้นในพอร์ต</div>`;
+                return;
+            }
+
+            const ranked = Object.entries(exposureMap)
+                .map(([tk, d]) => ({
+                    tk,
+                    totalUSD: d.directUSD + d.etfUSD,
+                    totalPct: ((d.directUSD + d.etfUSD) / totalPortVal) * 100,
+                    directPct: (d.directUSD / totalPortVal) * 100,
+                    etfPct: (d.etfUSD / totalPortVal) * 100,
+                    sources: [...new Set(d.sources)]
+                }))
+                .sort((a, b) => b.totalPct - a.totalPct)
+                .slice(0, 8);
+
+            const highConc = ranked.filter(x => x.totalPct >= 10);
+            let html = ranked.map(item => {
+                const isHigh = item.totalPct >= 10;
+                const barW = Math.min(100, item.totalPct * 4);
+                const srcTxt = item.etfPct > 0.05 ? `หุ้นเดี่ยว ${item.directPct.toFixed(1)}% + แฝงใน ${item.sources.slice(0,3).join(',')} ${item.etfPct.toFixed(1)}%` : `ถือหุ้นเดี่ยวโดยตรง`;
+                return `
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between align-items-center" style="font-size:0.75rem;">
+                            <span class="fw-bold" style="cursor:pointer;" onclick="selectTechTicker('${item.tk}')">${item.tk} ${isHigh ? '<span class="badge bg-danger bg-opacity-10 text-danger rounded-pill" style="font-size:0.62rem;">กระจุกตัว</span>' : ''}</span>
+                            <span class="fw-bolder ${isHigh ? 'text-danger' : 'text-primary'}">${item.totalPct.toFixed(2)}%</span>
+                        </div>
+                        <div class="progress my-0.5" style="height:6px; border-radius:99px;">
+                            <div class="progress-bar ${isHigh ? 'bg-danger' : 'bg-primary'}" style="width:${barW}%"></div>
+                        </div>
+                        <div class="text-muted" style="font-size:0.65rem;">${srcTxt}</div>
+                    </div>
+                `;
+            }).join('');
+
+            if (highConc.length > 0) {
+                html += `<div class="mt-2 pt-2 border-top small text-danger fw-semibold">⚠️ มี ${highConc.length} หุ้นที่สัดส่วนจริงรวม ETF เกิน 10% ของพอร์ต (${highConc.map(x => x.tk).join(', ')})</div>`;
+            } else {
+                html += `<div class="mt-2 pt-2 border-top small text-success fw-semibold">✅ ไม่พบหุ้นรายตัวใดที่สัดส่วนรวม ETF เกิน 10% ของพอร์ต</div>`;
+            }
+            body.innerHTML = html;
+        };
+
+        // =====================================================================
+        // MODULE: WEINSTEIN STAGE HEATMAP (วงจรหุ้น S1-S4 — 100% REAL 30W MA)
+        // =====================================================================
+        window.stageHeatmapData = { updated_at: null, updated_at_thai: null, stocks: [] };
+        try {
+            const cachedStage = JSON.parse(localStorage.getItem('myRealStageHeatmap') || 'null');
+            if (cachedStage && Array.isArray(cachedStage.stocks)) window.stageHeatmapData = cachedStage;
+        } catch(e) {}
+
+        let stageSourceMode = 'MARKET';   // 'MARKET' | 'PORTFOLIO'
+        let stageBoxSizeMode = 'MCAP';    // 'MCAP' | 'EQUAL'
+        let stageGroupingMode = 'SECTOR'; // 'SECTOR' | 'FLAT'
+        let stagePhaseFilter = 'ALL';     // 'ALL' | 'S1' | 'S2' | 'S3' | 'S4' | 'NONE'
+
+        window.loadStageHeatmapData = async function() {
+            const urls = [
+                `https://raw.githubusercontent.com/rentrama2/myportfolio/main/data/stage_heatmap.json?t=${Date.now()}`,
+                `./data/stage_heatmap.json?t=${Date.now()}`,
+                `https://rentrama2.github.io/myportfolio/data/stage_heatmap.json?t=${Date.now()}`
+            ];
+            for (const url of urls) {
+                try {
+                    const res = await fetchWithTimeout(url, { cache: 'no-store' }, 4500);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && Array.isArray(data.stocks) && data.stocks.length > 0) {
+                            window.stageHeatmapData = data;
+                            try { localStorage.setItem('myRealStageHeatmap', JSON.stringify(data)); } catch(e) {}
+                            if (typeof renderStageHeatmapView === 'function') renderStageHeatmapView();
+                            return true;
+                        }
+                    }
+                } catch(e) {}
+            }
+            return false;
+        };
+
+        window.setStageSource = function(mode) {
+            stageSourceMode = mode;
+            const bM = document.getElementById('btnStageSourceMarket');
+            const bP = document.getElementById('btnStageSourcePort');
+            if (bM) { bM.classList.toggle('btn-dark', mode === 'MARKET'); bM.classList.toggle('btn-outline-secondary', mode !== 'MARKET'); bM.classList.toggle('active', mode === 'MARKET'); }
+            if (bP) { bP.classList.toggle('btn-dark', mode === 'PORTFOLIO'); bP.classList.toggle('btn-outline-secondary', mode !== 'PORTFOLIO'); bP.classList.toggle('active', mode === 'PORTFOLIO'); }
+            renderStageHeatmapView();
+        };
+
+        window.setStageBoxSize = function(mode) {
+            stageBoxSizeMode = mode;
+            const b1 = document.getElementById('btnStageSizeMcap');
+            const b2 = document.getElementById('btnStageSizeEqual');
+            if (b1) { b1.classList.toggle('btn-dark', mode === 'MCAP'); b1.classList.toggle('btn-outline-secondary', mode !== 'MCAP'); b1.classList.toggle('active', mode === 'MCAP'); }
+            if (b2) { b2.classList.toggle('btn-dark', mode === 'EQUAL'); b2.classList.toggle('btn-outline-secondary', mode !== 'EQUAL'); b2.classList.toggle('active', mode === 'EQUAL'); }
+            renderStageHeatmapView();
+        };
+
+        window.setStageGrouping = function(mode) {
+            stageGroupingMode = mode;
+            const b1 = document.getElementById('btnStageGroupSector');
+            const b2 = document.getElementById('btnStageGroupFlat');
+            if (b1) { b1.classList.toggle('btn-dark', mode === 'SECTOR'); b1.classList.toggle('btn-outline-secondary', mode !== 'SECTOR'); b1.classList.toggle('active', mode === 'SECTOR'); }
+            if (b2) { b2.classList.toggle('btn-dark', mode === 'FLAT'); b2.classList.toggle('btn-outline-secondary', mode !== 'FLAT'); b2.classList.toggle('active', mode === 'FLAT'); }
+            renderStageHeatmapView();
+        };
+
+        window.setStagePhaseFilter = function(phase) {
+            stagePhaseFilter = phase;
+            const sel = document.getElementById('stagePhaseSelect');
+            if (sel) sel.value = phase;
+            ['ALL', 'S1', 'S2', 'S3', 'S4', 'NONE'].forEach(p => {
+                const btn = document.getElementById('btnStagePill' + p);
+                if (!btn) return;
+                btn.classList.toggle('active-ring', p === phase);
+                btn.classList.toggle('dimmed', phase !== 'ALL' && p !== phase);
+            });
+            renderStageHeatmapView();
+        };
+
+        // Pure recursive binary-split Squarified Treemap (outputs percentage rects x,y,w,h in 0..100)
+        function layoutSquarifiedTreemap(items, x, y, w, h) {
+            if (!items || items.length === 0) return [];
+            if (items.length === 1) {
+                return [{ item: items[0], x, y, w, h }];
+            }
+            const total = items.reduce((s, it) => s + Math.max(0.01, it._weight), 0);
+            let half = total / 2;
+            let acc = 0, splitIdx = 1;
+            for (let i = 0; i < items.length - 1; i++) {
+                acc += Math.max(0.01, items[i]._weight);
+                splitIdx = i + 1;
+                if (acc >= half) break;
+            }
+            const leftItems = items.slice(0, splitIdx);
+            const rightItems = items.slice(splitIdx);
+            const leftSum = leftItems.reduce((s, it) => s + Math.max(0.01, it._weight), 0);
+            const ratio = leftSum / total;
+
+            if (w >= h) {
+                const lw = w * ratio;
+                return [
+                    ...layoutSquarifiedTreemap(leftItems, x, y, lw, h),
+                    ...layoutSquarifiedTreemap(rightItems, x + lw, y, w - lw, h)
+                ];
+            } else {
+                const lh = h * ratio;
+                return [
+                    ...layoutSquarifiedTreemap(leftItems, x, y, w, lh),
+                    ...layoutSquarifiedTreemap(rightItems, x, y + lh, w, h - lh)
+                ];
+            }
+        }
+
+        window.renderStageHeatmapView = function() {
+            const container = document.getElementById('stageTreemapContainer');
+            if (!container) return;
+
+            const marketStocks = Array.isArray(window.stageHeatmapData?.stocks) ? window.stageHeatmapData.stocks : [];
+
+            // Build portfolio + watchlist items strictly from REAL technical.json or stage_heatmap.json
+            const portTickers = Array.from(new Set([
+                ...Object.keys(globalHoldings || {}).filter(k => globalHoldings[k]?.shares > 0.0001),
+                ...(Array.isArray(techWatchlist) ? techWatchlist : [])
+            ]));
+
+            const marketMap = {};
+            marketStocks.forEach(s => { marketMap[s.ticker.toUpperCase()] = s; });
+
+            const portStocks = [];
+            portTickers.forEach(rawTk => {
+                const tk = rawTk.toUpperCase().trim();
+                const mItem = marketMap[tk];
+                const tEntry = lookupRealTechEntry(tk);
+                if (!mItem && !tEntry) return;
+                const holdVal = (globalHoldings?.[tk]?.shares || 0) * ((typeof getEffectiveMarketPrice === 'function') ? getEffectiveMarketPrice(tk, 0).price : (marketPrices[tk] || tEntry?.price || 0));
+                const isEtf = (typeof portfolioMapping === 'object' && portfolioMapping[tk] === 'ETF') || (typeof ETF_HOLDINGS_DATABASE === 'object' && !!ETF_HOLDINGS_DATABASE[tk]);
+                portStocks.push({
+                    ticker: tk,
+                    name: mItem?.name || (typeof stockNames === 'object' && stockNames[tk]) || tk,
+                    sector: mItem?.sector || (isEtf ? 'ETF & Index Funds' : 'Other Stocks'),
+                    mcap: holdVal > 0 ? Math.max(50, holdVal) : (mItem?.mcap || 100),
+                    price: Number(tEntry?.price || mItem?.price || 0),
+                    changePct: Number(tEntry?.changePct ?? mItem?.changePct ?? 0),
+                    rsi14: Number(tEntry?.rsi14 ?? mItem?.rsi14 ?? 50),
+                    stage: tEntry?.stage?.code || mItem?.stage || 'NONE',
+                    stageLabelTh: tEntry?.stage?.labelTh || mItem?.stageLabelTh || 'ไม่ชัดเจน',
+                    ma30w: tEntry?.stage?.ma30w ?? mItem?.ma30w ?? null,
+                    ma30wSlopePct: Number(tEntry?.stage?.ma30wSlopePct ?? mItem?.ma30wSlopePct ?? 0),
+                    distMa30wPct: Number(tEntry?.stage?.distMa30wPct ?? mItem?.distMa30wPct ?? 0)
+                });
+            });
+
+            const mBadge = document.getElementById('stageMarketTotalBadge');
+            const pBadge = document.getElementById('stagePortTotalBadge');
+            if (mBadge) mBadge.textContent = marketStocks.length;
+            if (pBadge) pBadge.textContent = portStocks.length;
+
+            const freshBadge = document.getElementById('stageDataFreshnessBadge');
+            const footerTxt = document.getElementById('stageFooterUpdatedText');
+            const updThai = window.stageHeatmapData?.updated_at_thai || window.realTechnicalData?.updated_at_thai;
+            if (freshBadge) freshBadge.textContent = updThai ? `🟢 ข้อมูลจริง 1W (${updThai})` : '⏳ รอซิงค์ stage_heatmap.json';
+            if (footerTxt) footerTxt.textContent = updThai ? `อัปเดตล่าสุดจาก Yahoo Finance: ${updThai}` : 'กำลังรอ GitHub Actions สร้างไฟล์ stage_heatmap.json';
+
+            const baseList = (stageSourceMode === 'PORTFOLIO') ? portStocks : marketStocks;
+
+            if (baseList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 text-muted">
+                        <div class="fs-2 mb-2">⏳</div>
+                        <div class="fw-bold">กำลังรอข้อมูลวงจรหุ้นจริงจาก <code>data/stage_heatmap.json</code></div>
+                        <small>GitHub Actions จะอัปเดตไฟล์อัตโนมัติภายใน 1–2 นาที หรือกดปุ่ม <strong>⚡ อัปเดตทั้งระบบ</strong> ด้านบน</small>
+                    </div>
+                `;
+                return;
+            }
+
+            // Populate Sector filter dropdown dynamically while keeping current choice
+            const secSel = document.getElementById('stageSectorFilter');
+            const sectorsUnique = Array.from(new Set(baseList.map(s => s.sector))).sort();
+            const prevSec = secSel ? secSel.value : 'ALL';
+            if (secSel) {
+                secSel.innerHTML = `<option value="ALL">ทุกอุตสาหกรรม (${sectorsUnique.length})</option>` +
+                    sectorsUnique.map(sec => `<option value="${sec}" ${prevSec === sec ? 'selected' : ''}>${sec}</option>`).join('');
+            }
+            const chosenSector = secSel ? secSel.value : 'ALL';
+            const query = (document.getElementById('stageSearchInput')?.value || '').toUpperCase().trim();
+
+            // First filter by search & sector (for accurate Stage counts)
+            const prePhase = baseList.filter(s => {
+                if (chosenSector !== 'ALL' && s.sector !== chosenSector) return false;
+                if (query && !s.ticker.toUpperCase().includes(query) && !(s.name || '').toUpperCase().includes(query)) return false;
+                return true;
+            });
+
+            const counts = { ALL: prePhase.length, S1: 0, S2: 0, S3: 0, S4: 0, NONE: 0 };
+            prePhase.forEach(s => { counts[s.stage] = (counts[s.stage] || 0) + 1; });
+            ['ALL', 'S1', 'S2', 'S3', 'S4', 'NONE'].forEach(k => {
+                const el = document.getElementById('cntStage' + k);
+                if (el) el.textContent = counts[k] || 0;
+            });
+
+            const filtered = prePhase.filter(s => stagePhaseFilter === 'ALL' || s.stage === stagePhaseFilter);
+            const visLbl = document.getElementById('stageVisibleCountLabel');
+            if (visLbl) visLbl.textContent = `${filtered.length} หุ้นบนแผนที่`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-4 text-muted fw-bold">ไม่พบหุ้นที่ตรงกับเงื่อนไขที่เลือก</div>`;
+                return;
+            }
+
+            const stageClassMap = { S1: 'stage-bg-s1', S2: 'stage-bg-s2', S3: 'stage-bg-s3', S4: 'stage-bg-s4', NONE: 'stage-bg-none' };
+
+            const renderTilesHtml = (items) => {
+                const weighted = items
+                    .map(it => Object.assign({}, it, { _weight: stageBoxSizeMode === 'EQUAL' ? 1 : Math.max(20, Math.sqrt(Number(it.mcap || 50))) }))
+                    .sort((a, b) => b._weight - a._weight);
+                const rects = layoutSquarifiedTreemap(weighted, 0, 0, 100, 100);
+                return rects.map(r => {
+                    const st = r.item;
+                    const cls = stageClassMap[st.stage] || 'stage-bg-none';
+                    const area = r.w * r.h;
+                    const showLogo = area > 220 && r.w > 14 && r.h > 18;
+                    const showBadge = area > 95 && r.w > 9 && r.h > 11;
+                    const fontSize = area > 450 ? '0.92rem' : (area > 180 ? '0.78rem' : (area > 60 ? '0.68rem' : '0.58rem'));
+                    const tip = `${st.ticker} (${st.name}) | ราคา $${st.price.toFixed(2)} | ${st.stage} (${st.stageLabelTh}) | 30W MA: ${st.ma30w ? '$' + st.ma30w : '-'} (${st.distMa30wPct >= 0 ? '+' : ''}${st.distMa30wPct}%) | ความชัน 4W: ${st.ma30wSlopePct >= 0 ? '+' : ''}${st.ma30wSlopePct}% | RSI: ${st.rsi14}`;
+                    return `
+                        <div class="stage-tile ${cls}" style="left:${r.x.toFixed(3)}%; top:${r.y.toFixed(3)}%; width:${r.w.toFixed(3)}%; height:${r.h.toFixed(3)}%;"
+                             title="${tip.replace(/"/g, '&quot;')}" onclick="openTechnicalForTicker('${st.ticker}')">
+                            ${showLogo ? `<img src="https://assets.parqet.com/logos/symbol/${st.ticker}" alt="${st.ticker}" class="stage-tile-logo" onerror="this.style.display='none'">` : ''}
+                            <div class="fw-bolder text-truncate" style="font-size:${fontSize}; max-width:96%; line-height:1.1;">${st.ticker}</div>
+                            ${showBadge && st.stage !== 'NONE' ? `<span class="stage-tile-badge">${st.stage}</span>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            };
+
+            if (stageGroupingMode === 'FLAT' || chosenSector !== 'ALL') {
+                container.innerHTML = `
+                    <div class="stage-treemap-canvas shadow-sm" style="height: 500px;">
+                        ${renderTilesHtml(filtered)}
+                    </div>
+                `;
+                return;
+            }
+
+            // Group by Sector & allocate responsive grid columns proportionally
+            const groups = {};
+            filtered.forEach(s => {
+                if (!groups[s.sector]) groups[s.sector] = [];
+                groups[s.sector].push(s);
+            });
+            const sortedGroups = Object.entries(groups).sort((a, b) => {
+                const sumA = a[1].reduce((acc, x) => acc + (x.mcap || 50), 0);
+                const sumB = b[1].reduce((acc, x) => acc + (x.mcap || 50), 0);
+                return sumB - sumA;
+            });
+
+            let gridHtml = `<div class="row g-2">`;
+            sortedGroups.forEach(([secName, list], idx) => {
+                const colClass = idx === 0 ? 'col-lg-5 col-md-6' : (idx <= 2 ? 'col-lg-4 col-md-6' : (idx <= 4 ? 'col-lg-3 col-md-6' : 'col-lg-3 col-md-6'));
+                const hPx = idx === 0 ? 340 : (idx <= 2 ? 340 : 240);
+                gridHtml += `
+                    <div class="${colClass}">
+                        <div class="stage-sector-card">
+                            <div class="stage-sector-title" onclick="document.getElementById('stageSectorFilter').value='${secName}'; renderStageHeatmapView();" title="คลิกเพื่อเจาะเฉพาะกลุ่ม ${secName}">
+                                <span>${secName} <span class="text-muted fw-normal">(${list.length})</span></span>
+                                <span class="text-muted" style="font-size:0.70rem;">เจาะกลุ่ม ›</span>
+                            </div>
+                            <div class="stage-treemap-canvas shadow-2xs" style="min-height:${hPx}px; height:${hPx}px;">
+                                ${renderTilesHtml(list)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            gridHtml += `</div>`;
+            container.innerHTML = gridHtml;
         };
 
         window.renderTechWatchlist = function() {
@@ -20792,7 +21918,7 @@
             const container = document.getElementById('chartTfButtons');
             if (container) {
                 Array.from(container.querySelectorAll('.tech-tf-btn')).forEach(btn => {
-                    btn.classList.toggle('active', btn.innerText.trim() === tf);
+                    btn.classList.toggle('active', btn.innerText.trim().startsWith(tf));
                 });
             }
             renderActiveTechnicalChart();
@@ -20800,10 +21926,21 @@
 
         window.toggleTechLayer = function(layer) {
             techLayers[layer] = !techLayers[layer];
-            const badgeId = layer === 'ema20' ? 'layerEMA20' : (layer === 'ema50' ? 'layerEMA50' : (layer === 'ema200' ? 'layerEMA200' : 'layerSR'));
-            const el = document.getElementById(badgeId);
+            const map = { ema20: 'layerEMA20', ema50: 'layerEMA50', ema200: 'layerEMA200', bb: 'layerBB', vol: 'layerVol', sr: 'layerSR' };
+            const el = document.getElementById(map[layer]);
             if (el) el.classList.toggle('inactive', !techLayers[layer]);
             drawCandlestickCanvas();
+        };
+
+        window.setTechSubChart = function(mode) {
+            activeTechSubChart = mode;
+            ['RSI', 'MACD', 'OFF'].forEach(m => {
+                const b = document.getElementById('btnSubChart' + m);
+                if (b) b.classList.toggle('active', m === mode);
+            });
+            const wrap = document.getElementById('techSubChartWrap');
+            if (wrap) wrap.style.display = (mode === 'OFF') ? 'none' : 'block';
+            if (mode !== 'OFF' && typeof drawTechSubChart === 'function') drawTechSubChart();
         };
 
         window.setGaugeViewMode = function(mode) {
@@ -21194,6 +22331,9 @@
                 if (typeof loadRealTechnicalData === 'function') {
                     loadRealTechnicalData();
                 }
+                if (typeof loadStageHeatmapData === 'function') {
+                    loadStageHeatmapData();
+                }
             } catch(e) {}
             await renderTable(); 
             autoCalculateDimeFees();
@@ -21219,6 +22359,7 @@
             else if (hash === '#market') targetMode = 'MARKET';
             else if (hash === '#portfolio') targetMode = 'PORTFOLIO';
             else if (hash === '#sector') targetMode = 'SECTOR';
+            else if (hash === '#stage') targetMode = 'STAGE';
             else if (hash === '#technical') targetMode = 'TECHNICAL';
             else if (hash === '#calendar') targetMode = 'CALENDAR';
 
