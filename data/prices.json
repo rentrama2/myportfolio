@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20T22:10:40Z",
-  "updated_at_thai": "21 ธ.ค. 2569 05:10 น.",
+  "updated_at": "2026-12-21T01:17:43Z",
+  "updated_at_thai": "21 ธ.ค. 2569 08:17 น.",
   "meta_refresh_at": "2026-12-20T22:10:40Z",
   "fx": {
-    "USDTHB": 34.19
+    "USDTHB": 34.2
   },
   "indices": {
     "^IXIC": {
@@ -21,17 +21,17 @@
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3677.9,
+      "price": 3691.6,
       "prevClose": 3677.9,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": 13.7,
+      "changePct": 0.37,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 106.44,
+      "price": 106.26,
       "prevClose": 106.29,
-      "change": 0.15,
-      "changePct": 0.14,
+      "change": -0.03,
+      "changePct": -0.03,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -49,10 +49,10 @@
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 80.69,
+      "price": 80.95,
       "prevClose": 80.69,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": 0.26,
+      "changePct": 0.32,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
