@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T01:56:43Z",
-  "updated_at_thai": "27 ธ.ค. 2569 08:56 น.",
-  "meta_refresh_at": "2026-12-26T22:42:04Z",
+  "updated_at": "2026-12-27T08:33:36Z",
+  "updated_at_thai": "27 ธ.ค. 2569 15:33 น.",
+  "meta_refresh_at": "2026-12-27T08:33:36Z",
   "fx": {
     "USDTHB": 34.02
   },
@@ -21,10 +21,10 @@
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3646.7,
+      "price": 3651.5,
       "prevClose": 3646.7,
-      "change": 0.0,
-      "changePct": 0.0,
+      "change": 4.8,
+      "changePct": 0.13,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
