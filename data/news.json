@@ -1,16 +1,157 @@
 {
-  "updated_at": "2026-12-27T23:47:03Z",
-  "updated_at_thai": "28 ธ.ค. 2569 06:47 น.",
+  "updated_at": "2026-12-28T03:24:23Z",
+  "updated_at_thai": "28 ธ.ค. 2569 10:24 น.",
   "news_count": 12,
   "news": [
     {
       "id": "news-1",
-      "title": "ทรัมป์ (Trump) กล่าวว่าเขาจะปล่อยให้ร่างกฎหมายควบคุมการส่งออกกลายเป็นกฎหมายโดยไม่ต้องลงนาม",
+      "title": "The เฟด (Fed) is the 'most dangerous enemy' of the U.S., ทรัมป์ (Trump) says, calling for lower rates",
+      "title_en": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "summary": "\"The เฟด (Fed), not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": ทรัมป์ (Trump)",
+      "source": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+      "time": "55 นาทีที่แล้ว",
+      "publishedAt": "2026-12-28T02:29:02Z",
+      "category": "MACRO",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "TLT"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": true,
+      "points": [
+        "📌 สาระสำคัญ: \"The เฟด (Fed), not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": ทรัมป์ (Trump)",
+        "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "The เฟด (Fed) is the 'most dangerous enemy' of the U.S., ทรัมป์ (Trump) says, calling for lower rates โดยมีรายงานว่า \"The เฟด (Fed), not China, Russia, or anyone else, is our Country's biggest and most dangerous enemy\": ทรัมป์ (Trump)",
+        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates\")"
+      ]
+    },
+    {
+      "id": "news-2",
+      "title": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
+      "title_en": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
+      "summary": "Oil falls as US push for direct talks with Iran reduces Middle East tensions",
+      "source": "Reuters",
+      "sourceUrl": "https://finance.yahoo.com/energy/articles/oil-falls-us-push-direct-022348252.html",
+      "time": "1 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-28T02:23:48Z",
+      "category": "COMMODITIES",
+      "tickers": [
+        "XOM",
+        "CVX"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": false,
+      "points": [
+        "📌 สาระสำคัญ: Oil falls as US push for direct talks with Iran reduces Middle East tensions",
+        "📊 นัยสำคัญต่อตลาด: ความผันผวนของราคาสินค้าโภคภัณฑ์ยังคงขึ้นอยู่กับประเด็นภูมิรัฐศาสตร์และนโยบายการผลิตระดับโลก",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #XOM #CVX ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "Oil falls as US push for direct talks with Iran reduces Middle East tensions ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "รายงานจาก Reuters ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมพลังงานและสินค้าโภคภัณฑ์ ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #XOM #CVX อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Oil falls as US push for direct talks with Iran reduces Middle East tensions\")"
+      ]
+    },
+    {
+      "id": "news-3",
+      "title": "Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight",
+      "title_en": "Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight",
+      "summary": "Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight",
+      "source": "Simply Wall St.",
+      "sourceUrl": "https://finance.yahoo.com/energy/articles/chevron-deal-resets-latin-american-020851529.html",
+      "time": "1 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-28T02:08:51Z",
+      "category": "COMMODITIES",
+      "tickers": [
+        "CVX"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": false,
+      "points": [
+        "📌 สาระสำคัญ: Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight",
+        "📊 นัยสำคัญต่อตลาด: ความผันผวนของราคาสินค้าโภคภัณฑ์ยังคงขึ้นอยู่กับประเด็นภูมิรัฐศาสตร์และนโยบายการผลิตระดับโลก",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #CVX ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "รายงานจาก Simply Wall St. ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมพลังงานและสินค้าโภคภัณฑ์ ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #CVX อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Chevron Deal Resets Latin American Oil With Ecopetrol Stock In The Spotlight\")"
+      ]
+    },
+    {
+      "id": "news-4",
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "title_en": "Japan’s megabanks are betting billions on India’s credit boom",
+      "summary": "Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
+      "source": "CNBC",
+      "sourceUrl": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+      "time": "1 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-28T02:01:54Z",
+      "category": "MACRO",
+      "tickers": [
+        "SPY",
+        "QQQ",
+        "TLT"
+      ],
+      "sentiment": "BULLISH",
+      "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
+      "isHero": false,
+      "points": [
+        "📌 สาระสำคัญ: Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
+        "📊 นัยสำคัญต่อตลาด: ช่วยผ่อนคลายความกังวลด้านเศรษฐกิจมหภาค และหนุนกระแสเงินทุนไหลกลับเข้าสู่สินทรัพย์เสี่ยง",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "Japan’s megabanks are betting billions on India’s credit boom โดยมีรายงานว่า Japan's banking giants are making billion-dollar bets on India's growth as Western lenders cautiously eye expansion in the market.",
+        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Japan’s megabanks are betting billions on India’s credit boom\")"
+      ]
+    },
+    {
+      "id": "news-5",
+      "title": "Oil slips as global surplus fears outweigh renewed Middle East tensions",
+      "title_en": "Oil slips as global surplus fears outweigh renewed Middle East tensions",
+      "summary": "Oil slips as global surplus fears outweigh renewed Middle East tensions",
+      "source": "Investing.com",
+      "sourceUrl": "https://finance.yahoo.com/energy/articles/oil-slips-below-90-iran-014053436.html",
+      "time": "1 ชั่วโมงที่แล้ว",
+      "publishedAt": "2026-12-28T01:40:53Z",
+      "category": "COMMODITIES",
+      "tickers": [
+        "XOM",
+        "CVX"
+      ],
+      "sentiment": "NEUTRAL",
+      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
+      "isHero": false,
+      "points": [
+        "📌 สาระสำคัญ: Oil slips as global surplus fears outweigh renewed Middle East tensions",
+        "📊 นัยสำคัญต่อตลาด: ความผันผวนของราคาสินค้าโภคภัณฑ์ยังคงขึ้นอยู่กับประเด็นภูมิรัฐศาสตร์และนโยบายการผลิตระดับโลก",
+        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #XOM #CVX ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
+      ],
+      "fullArticle": [
+        "Oil slips as global surplus fears outweigh renewed Middle East tensions ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "รายงานจาก Investing.com ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมพลังงานและสินค้าโภคภัณฑ์ ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
+        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #XOM #CVX อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Oil slips as global surplus fears outweigh renewed Middle East tensions\")"
+      ]
+    },
+    {
+      "id": "news-6",
+      "title": "ทรัมป์ (Trump) says he will let export-control bill become law without his signature",
       "title_en": "Trump says he will let export-control bill become law without his signature",
-      "summary": "หาก ทรัมป์ (Trump) ไม่ได้ลงนามในใบเรียกเก็บเงินการส่งออกชิปหรือยับยั้งภายใน 10 วันนับจากวันที่ได้รับกฎหมาย ใบเรียกเก็บเงินดังกล่าวจะกลายเป็นกฎหมายโดยอัตโนมัติ",
+      "summary": "If ทรัมป์ (Trump) neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-      "time": "48 นาทีที่แล้ว",
+      "time": "4 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-27T22:58:31Z",
       "category": "TECH",
       "tickers": [
@@ -20,26 +161,26 @@
       ],
       "sentiment": "NEUTRAL",
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": true,
+      "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: หาก ทรัมป์ (Trump) ไม่ได้ลงนามในใบเรียกเก็บเงินการส่งออกชิปหรือยับยั้งภายใน 10 วันนับจากวันที่ได้รับกฎหมาย ใบเรียกเก็บเงินดังกล่าวจะกลายเป็นกฎหมายโดยอัตโนมัติ",
+        "📌 สาระสำคัญ: If ทรัมป์ (Trump) neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "ทรัมป์ (Trump) กล่าวว่าเขาจะปล่อยให้ร่างกฎหมายควบคุมการส่งออกกลายเป็นกฎหมายโดยไม่ต้องลงนาม โดยมีรายงานว่า หาก ทรัมป์ (Trump) ไม่ได้ลงนามในใบเรียกเก็บเงินการส่งออกชิปหรือยับยั้งภายใน 10 วันนับจากวันที่ได้รับกฎหมาย ใบเรียกเก็บเงินดังกล่าวจะกลายเป็นกฎหมายโดยอัตโนมัติ",
+        "ทรัมป์ (Trump) says he will let export-control bill become law without his signature โดยมีรายงานว่า If ทรัมป์ (Trump) neither signs the chip export bill nor vetoes it within 10 days of receiving the legislation, the bill automatically becomes law.",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Trump says he will let export-control bill become law without his signature\")"
       ]
     },
     {
-      "id": "news-2",
-      "title": "'รับเงินแล้วหนี': คำแนะนำตรงไปตรงมาของ Steve Hanke ต่อเวเนซุเอลาเกี่ยวกับน้ำมันก่อนที่ปริมาณสำรอง 303 พันล้านบาร์เรลจะกลายเป็น 'ไร้ค่า'",
+      "id": "news-7",
+      "title": "‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless'",
       "title_en": "‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless'",
-      "summary": "'รับเงินแล้วหนี': คำแนะนำตรงไปตรงมาของ Steve Hanke ต่อเวเนซุเอลาเกี่ยวกับน้ำมันก่อนที่ปริมาณสำรอง 303 พันล้านบาร์เรลจะกลายเป็น 'ไร้ค่า'",
+      "summary": "‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless'",
       "source": "Benzinga",
       "sourceUrl": "https://finance.yahoo.com/energy/articles/money-run-steve-hanke-blunt-223004833.html",
-      "time": "1 ชั่วโมงที่แล้ว",
+      "time": "4 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-27T22:30:04Z",
       "category": "COMMODITIES",
       "tickers": [
@@ -50,24 +191,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: 'รับเงินแล้วหนี': คำแนะนำตรงไปตรงมาของ Steve Hanke ต่อเวเนซุเอลาเกี่ยวกับน้ำมันก่อนที่ปริมาณสำรอง 303 พันล้านบาร์เรลจะกลายเป็น 'ไร้ค่า'",
+        "📌 สาระสำคัญ: ‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless'",
         "📊 นัยสำคัญต่อตลาด: ความผันผวนของราคาสินค้าโภคภัณฑ์ยังคงขึ้นอยู่กับประเด็นภูมิรัฐศาสตร์และนโยบายการผลิตระดับโลก",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #XOM #CVX ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "'รับเงินแล้วหนี': คำแนะนำตรงไปตรงมาของ Steve Hanke ต่อเวเนซุเอลาเกี่ยวกับน้ำมันก่อนที่ปริมาณสำรอง 303 พันล้านบาร์เรลจะกลายเป็น 'ไร้ค่า' ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless' ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก Benzinga ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมพลังงานและสินค้าโภคภัณฑ์ ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #XOM #CVX อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"‘Take the Money and Run’: Steve Hanke’s Blunt Advice to Venezuela on Oil Before Its 303 Billion Barrel Reserves Become 'Worthless'\")"
       ]
     },
     {
-      "id": "news-3",
-      "title": "4 หุ้นปันผลที่คนเกษียณควรถือในสัปดาห์สุดท้ายของปี",
+      "id": "news-8",
+      "title": "4 Dividend Stocks Retirees Should Own in the Final Week of the Year",
       "title_en": "4 Dividend Stocks Retirees Should Own in the Final Week of the Year",
-      "summary": "4 หุ้นปันผลที่คนเกษียณควรถือในสัปดาห์สุดท้ายของปี",
+      "summary": "4 Dividend Stocks Retirees Should Own in the Final Week of the Year",
       "source": "24/7 Wall St.",
       "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/4-dividend-stocks-retirees-own-170050090.html",
-      "time": "6 ชั่วโมงที่แล้ว",
+      "time": "10 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-27T17:00:50Z",
       "category": "MACRO",
       "tickers": [
@@ -77,80 +218,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: 4 หุ้นปันผลที่คนเกษียณควรถือในสัปดาห์สุดท้ายของปี",
+        "📌 สาระสำคัญ: 4 Dividend Stocks Retirees Should Own in the Final Week of the Year",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SCHD ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "4 หุ้นปันผลที่คนเกษียณควรถือในสัปดาห์สุดท้ายของปี ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
+        "4 Dividend Stocks Retirees Should Own in the Final Week of the Year ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
         "รายงานจาก 24/7 Wall St. ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SCHD อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"4 Dividend Stocks Retirees Should Own in the Final Week of the Year\")"
       ]
     },
     {
-      "id": "news-4",
-      "title": "ทรัพยากร EOG หรือ RLI: ฉันสามารถเลือกหุ้นปันผลได้เพียงหุ้นเดียวในช่วง 20 ปีข้างหน้า นี่คือของฉัน",
-      "title_en": "EOG Resources or RLI: I Can Only Pick One Dividend Stock for the Next 20 Years. Here’s Mine",
-      "summary": "ทรัพยากร EOG หรือ RLI: ฉันสามารถเลือกหุ้นปันผลได้เพียงหุ้นเดียวในช่วง 20 ปีข้างหน้า นี่คือของฉัน",
-      "source": "TIKR",
-      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/eog-resources-rli-only-pick-160908102.html",
-      "time": "7 ชั่วโมงที่แล้ว",
-      "publishedAt": "2026-12-27T16:09:08Z",
-      "category": "MACRO",
-      "tickers": [
-        "SCHD"
-      ],
-      "sentiment": "NEUTRAL",
-      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: ทรัพยากร EOG หรือ RLI: ฉันสามารถเลือกหุ้นปันผลได้เพียงหุ้นเดียวในช่วง 20 ปีข้างหน้า นี่คือของฉัน",
-        "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SCHD ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "ทรัพยากร EOG หรือ RLI: ฉันสามารถเลือกหุ้นปันผลได้เพียงหุ้นเดียวในช่วง 20 ปีข้างหน้า นี่คือของฉัน ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
-        "รายงานจาก TIKR ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SCHD อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"EOG Resources or RLI: I Can Only Pick One Dividend Stock for the Next 20 Years. Here’s Mine\")"
-      ]
-    },
-    {
-      "id": "news-5",
-      "title": "หุ้นพลังงานเพิ่มขึ้น 43% และยังคงเป็นราคาที่ถูกที่สุด",
-      "title_en": "Energy Stocks Are Up 43% And Still The Cheapest",
-      "summary": "หุ้นพลังงานเพิ่มขึ้น 43% และยังคงเป็นราคาที่ถูกที่สุด",
-      "source": "Trefis",
-      "sourceUrl": "https://finance.yahoo.com/energy/articles/energy-stocks-43-still-cheapest-155507870.html",
-      "time": "7 ชั่วโมงที่แล้ว",
-      "publishedAt": "2026-12-27T15:55:07Z",
-      "category": "MACRO",
-      "tickers": [
-        "SPY",
-        "QQQ",
-        "TLT"
-      ],
-      "sentiment": "NEUTRAL",
-      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: หุ้นพลังงานเพิ่มขึ้น 43% และยังคงเป็นราคาที่ถูกที่สุด",
-        "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #QQQ #TLT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "หุ้นพลังงานเพิ่มขึ้น 43% และยังคงเป็นราคาที่ถูกที่สุด ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
-        "รายงานจาก Trefis ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #QQQ #TLT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Energy Stocks Are Up 43% And Still The Cheapest\")"
-      ]
-    },
-    {
-      "id": "news-6",
-      "title": "การชุมนุมของซานตาคลอสหวังขัดแย้งกับความกังวลในการส่งออกชิป เราวางตำแหน่งพอร์ตโฟลิโอของเราอย่างไร",
+      "id": "news-9",
+      "title": "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio",
       "title_en": "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio",
-      "summary": "Wall Street หวังว่า Santa จะจัดงานชุมนุมส่งท้ายปีในขณะที่เรายังคงมองหาโอกาสนอกเหนือจากเทคโนโลยี",
+      "summary": "Wall Street hopes Santa delivers a year-end rally as we continue to look for opportunities outside of tech.",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/27/santa-claus-rally-hopes-collide-with-chip-export-concerns-how-were-positioning-our-portfolio.html",
-      "time": "9 ชั่วโมงที่แล้ว",
+      "time": "13 ชั่วโมงที่แล้ว",
       "publishedAt": "2026-12-27T14:17:41Z",
       "category": "TECH",
       "tickers": [
@@ -162,49 +247,21 @@
       "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: Wall Street หวังว่า Santa จะจัดงานชุมนุมส่งท้ายปีในขณะที่เรายังคงมองหาโอกาสนอกเหนือจากเทคโนโลยี",
+        "📌 สาระสำคัญ: Wall Street hopes Santa delivers a year-end rally as we continue to look for opportunities outside of tech.",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความต้องการและการลงทุนในกลุ่ม AI และโครงสร้างพื้นฐานคลาวด์ที่ยังเติบโตต่อเนื่อง หนุนความเชื่อมั่นนักลงทุน",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "การชุมนุมของซานตาคลอสหวังขัดแย้งกับความกังวลในการส่งออกชิป เราวางตำแหน่งพอร์ตโฟลิโอของเราอย่างไร โดยมีรายงานว่า Wall Street หวังว่า Santa จะจัดงานชุมนุมส่งท้ายปีในขณะที่เรายังคงมองหาโอกาสนอกเหนือจากเทคโนโลยี",
+        "Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio โดยมีรายงานว่า Wall Street hopes Santa delivers a year-end rally as we continue to look for opportunities outside of tech.",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Santa Claus rally hopes collide with chip export concerns. How we're positioning our portfolio\")"
       ]
     },
     {
-      "id": "news-7",
-      "title": "Franco-Nevada Q3: รายรับเพิ่มขึ้น 13% จากราคาที่สูงขึ้น",
-      "title_en": "Franco-Nevada Q3: Revenue Up 13% on Higher Prices",
-      "summary": "Franco-Nevada Q3: รายรับเพิ่มขึ้น 13% จากราคาที่สูงขึ้น",
-      "source": "Motley Fool",
-      "sourceUrl": "https://finance.yahoo.com/markets/stocks/articles/franco-nevada-q3-revenue-13-135906274.html",
-      "time": "9 ชั่วโมงที่แล้ว",
-      "publishedAt": "2026-12-27T13:59:06Z",
-      "category": "EARNINGS",
-      "tickers": [
-        "SPY",
-        "DIA"
-      ],
-      "sentiment": "NEUTRAL",
-      "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: Franco-Nevada Q3: รายรับเพิ่มขึ้น 13% จากราคาที่สูงขึ้น",
-        "📊 นัยสำคัญต่อตลาด: ตลาดกำลังจับตารายละเอียดงบการเงินและคาดการณ์ผลการดำเนินงานในไตรมาสถัดไป",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #DIA ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "Franco-Nevada Q3: รายรับเพิ่มขึ้น 13% จากราคาที่สูงขึ้น ซึ่งเป็นหนึ่งในประเด็นสำคัญที่ตลาดการเงินและนักลงทุนทั่วโลกกำลังให้ความสนใจอย่างใกล้ชิดในรอบวัน",
-        "รายงานจาก Motley Fool ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมผลการดำเนินงานและผลประกอบการบริษัทจดทะเบียน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #DIA อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Franco-Nevada Q3: Revenue Up 13% on Higher Prices\")"
-      ]
-    },
-    {
-      "id": "news-8",
-      "title": "AI กำลังเร่งการโจมตีทางไซเบอร์ คู่มือการเล่นดูคุ้นเคย",
+      "id": "news-10",
+      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
       "title_en": "AI is accelerating cyberattacks. The playbook looks familiar",
-      "summary": "ปัญญาประดิษฐ์กำลังเปลี่ยนเกมสำหรับผู้เชี่ยวชาญด้านความปลอดภัยทางไซเบอร์ แต่แฮกเกอร์ยังคงใช้กลยุทธ์การเจาะระบบที่คุ้นเคย",
+      "summary": "Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
       "time": "2 วันที่แล้ว",
@@ -219,24 +276,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: ปัญญาประดิษฐ์กำลังเปลี่ยนเกมสำหรับผู้เชี่ยวชาญด้านความปลอดภัยทางไซเบอร์ แต่แฮกเกอร์ยังคงใช้กลยุทธ์การเจาะระบบที่คุ้นเคย",
+        "📌 สาระสำคัญ: Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "AI กำลังเร่งการโจมตีทางไซเบอร์ คู่มือการเล่นดูคุ้นเคย โดยมีรายงานว่า ปัญญาประดิษฐ์กำลังเปลี่ยนเกมสำหรับผู้เชี่ยวชาญด้านความปลอดภัยทางไซเบอร์ แต่แฮกเกอร์ยังคงใช้กลยุทธ์การเจาะระบบที่คุ้นเคย",
+        "AI is accelerating cyberattacks. The playbook looks familiar โดยมีรายงานว่า Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"AI is accelerating cyberattacks. The playbook looks familiar\")"
       ]
     },
     {
-      "id": "news-9",
-      "title": "เคล็ดลับการสัมภาษณ์ยอดนิยมของ Tech CEO: เตรียมพร้อมที่จะอธิบายว่าคุณจับข้อผิดพลาด AI ได้อย่างไร",
+      "id": "news-11",
+      "title": "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes",
       "title_en": "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes",
-      "summary": "การระบุข้อผิดพลาดของ AI การจัดการกับความคลุมเครือ และการเรียนรู้อย่างต่อเนื่องจะทำให้ผู้สมัครงานแตกต่างออกไป ผู้นำการจ้างงานกล่าว",
+      "summary": "Spotting AI’s mistakes, handling ambiguity and continuous learning will set job candidates apart, hiring leaders say.",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/24/job-interview-ai-skills-2027.html",
-      "time": "2 วันที่แล้ว",
+      "time": "3 วันที่แล้ว",
       "publishedAt": "2026-12-25T01:00:01Z",
       "category": "TECH",
       "tickers": [
@@ -248,24 +305,24 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: การระบุข้อผิดพลาดของ AI การจัดการกับความคลุมเครือ และการเรียนรู้อย่างต่อเนื่องจะทำให้ผู้สมัครงานแตกต่างออกไป ผู้นำการจ้างงานกล่าว",
+        "📌 สาระสำคัญ: Spotting AI’s mistakes, handling ambiguity and continuous learning will set job candidates apart, hiring leaders say.",
         "📊 นัยสำคัญต่อตลาด: ความคืบหน้าของอุตสาหกรรมเทคโนโลยีที่ส่งผลต่อโมเมนตัมของตลาดและการแข่งขันในระดับสากล",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "เคล็ดลับการสัมภาษณ์ยอดนิยมของ Tech CEO: เตรียมพร้อมที่จะอธิบายว่าคุณจับข้อผิดพลาด AI ได้อย่างไร โดยมีรายงานว่า การระบุข้อผิดพลาดของ AI การจัดการกับความคลุมเครือ และการเรียนรู้อย่างต่อเนื่องจะทำให้ผู้สมัครงานแตกต่างออกไป ผู้นำการจ้างงานกล่าว",
+        "Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes โดยมีรายงานว่า Spotting AI’s mistakes, handling ambiguity and continuous learning will set job candidates apart, hiring leaders say.",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Tech CEO’s top interview tip: Be ready to explain how you caught AI mistakes\")"
       ]
     },
     {
-      "id": "news-10",
-      "title": "UAE 'Spy Sheikh' ยอมสละหุ้น 49% ในธนาคาร crypto ที่เสนอโดยตระกูล ทรัมป์ (Trump) แหล่งข่าวกล่าว",
+      "id": "news-12",
+      "title": "UAE ‘Spy Sheikh’ gives up 49% stake in ทรัมป์ (Trump) family’s proposed crypto bank, source says",
       "title_en": "UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says",
-      "summary": "การขายเงินลงทุนนี้เกิดขึ้นเมื่อพรรคเดโมแครตเตรียมตรวจสอบการลงทุนของ UAE ใน World Liberty Financial ของ ทรัมป์ (Trump) และการตัดสินใจเชิงนโยบายของสหรัฐฯ ในภายหลัง",
+      "summary": "The divestment comes as Democrats prepare to investigate the UAE’s investment in ทรัมป์ (Trump)’s World Liberty Financial and subsequent U.S. policy decisions.",
       "source": "CNBC",
       "sourceUrl": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html",
-      "time": "2 วันที่แล้ว",
+      "time": "3 วันที่แล้ว",
       "publishedAt": "2026-12-25T00:22:25Z",
       "category": "MACRO",
       "tickers": [
@@ -276,70 +333,14 @@
       "impact": "เกาะติดความคืบหน้าและประเมินทิศทางตลาด",
       "isHero": false,
       "points": [
-        "📌 สาระสำคัญ: การขายเงินลงทุนนี้เกิดขึ้นเมื่อพรรคเดโมแครตเตรียมตรวจสอบการลงทุนของ UAE ใน World Liberty Financial ของ ทรัมป์ (Trump) และการตัดสินใจเชิงนโยบายของสหรัฐฯ ในภายหลัง",
+        "📌 สาระสำคัญ: The divestment comes as Democrats prepare to investigate the UAE’s investment in ทรัมป์ (Trump)’s World Liberty Financial and subsequent U.S. policy decisions.",
         "📊 นัยสำคัญต่อตลาด: สะท้อนความไม่แน่นอนของปัจจัยเศรษฐกิจและนโยบายการเงินที่ตลาดยังคงรอดูความชัดเจนเพื่อประเมินทิศทางต่อไป",
         "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #SPY #COIN ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
       ],
       "fullArticle": [
-        "UAE 'Spy Sheikh' ยอมสละหุ้น 49% ในธนาคาร crypto ที่เสนอโดยตระกูล ทรัมป์ (Trump) แหล่งข่าวกล่าว โดยมีรายงานว่า การขายเงินลงทุนนี้เกิดขึ้นเมื่อพรรคเดโมแครตเตรียมตรวจสอบการลงทุนของ UAE ใน World Liberty Financial ของ ทรัมป์ (Trump) และการตัดสินใจเชิงนโยบายของสหรัฐฯ ในภายหลัง",
+        "UAE ‘Spy Sheikh’ gives up 49% stake in ทรัมป์ (Trump) family’s proposed crypto bank, source says โดยมีรายงานว่า The divestment comes as Democrats prepare to investigate the UAE’s investment in ทรัมป์ (Trump)’s World Liberty Financial and subsequent U.S. policy decisions.",
         "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเศรษฐกิจมหภาคและนโยบายการเงิน ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
         "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #SPY #COIN อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says\")"
-      ]
-    },
-    {
-      "id": "news-11",
-      "title": "การชุมนุมในคืนคริสต์มาสอีฟช่วยยกระดับหุ้นของเรา - และทำไมเราถึงไม่ทำให้ Meta พ่ายแพ้",
-      "title_en": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
-      "summary": "ทุกวันธรรมดา Investing Club จะเผยแพร่ Homestretch; การอัปเดตช่วงบ่ายที่ดำเนินการได้ทันเวลาสำหรับชั่วโมงสุดท้ายของการซื้อขาย",
-      "source": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html",
-      "time": "3 วันที่แล้ว",
-      "publishedAt": "2026-12-24T16:44:04Z",
-      "category": "TECH",
-      "tickers": [
-        "META"
-      ],
-      "sentiment": "BULLISH",
-      "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: ทุกวันธรรมดา Investing Club จะเผยแพร่ Homestretch; การอัปเดตช่วงบ่ายที่ดำเนินการได้ทันเวลาสำหรับชั่วโมงสุดท้ายของการซื้อขาย",
-        "📊 นัยสำคัญต่อตลาด: สะท้อนความต้องการและการลงทุนในกลุ่ม AI และโครงสร้างพื้นฐานคลาวด์ที่ยังเติบโตต่อเนื่อง หนุนความเชื่อมั่นนักลงทุน",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #META ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "การชุมนุมในคืนคริสต์มาสอีฟช่วยยกระดับหุ้นของเรา - และทำไมเราถึงไม่ทำให้ Meta พ่ายแพ้ โดยมีรายงานว่า ทุกวันธรรมดา Investing Club จะเผยแพร่ Homestretch; การอัปเดตช่วงบ่ายที่ดำเนินการได้ทันเวลาสำหรับชั่วโมงสุดท้ายของการซื้อขาย",
-        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #META อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback\")"
-      ]
-    },
-    {
-      "id": "news-12",
-      "title": "AI ที่เป็นอาวุธทำให้ความปลอดภัยทางไซเบอร์ของฉันมีบทบาทสูงสุดในปี 2570 Rick Heitzmann นักลงทุนรุ่นแรกๆ ของ Airbnb กล่าว",
-      "title_en": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-      "summary": "Rick Heitzmann ผู้ก่อตั้ง FirstMark Capital และหุ้นส่วนกล่าวว่าเขาลงทุนอย่างจริงจังในชื่อความปลอดภัยทางไซเบอร์ เนื่องจากการโจมตีที่ขับเคลื่อนด้วย AI มีจำนวนเพิ่มขึ้นอย่างรวดเร็ว",
-      "source": "CNBC",
-      "sourceUrl": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-      "time": "3 วันที่แล้ว",
-      "publishedAt": "2026-12-24T16:34:28Z",
-      "category": "TECH",
-      "tickers": [
-        "NVDA",
-        "AAPL",
-        "MSFT"
-      ],
-      "sentiment": "BULLISH",
-      "impact": "เชิงบวกต่อบรรยากาศการลงทุนและสินทรัพย์เสี่ยง",
-      "isHero": false,
-      "points": [
-        "📌 สาระสำคัญ: Rick Heitzmann ผู้ก่อตั้ง FirstMark Capital และหุ้นส่วนกล่าวว่าเขาลงทุนอย่างจริงจังในชื่อความปลอดภัยทางไซเบอร์ เนื่องจากการโจมตีที่ขับเคลื่อนด้วย AI มีจำนวนเพิ่มขึ้นอย่างรวดเร็ว",
-        "📊 นัยสำคัญต่อตลาด: สะท้อนความต้องการและการลงทุนในกลุ่ม AI และโครงสร้างพื้นฐานคลาวด์ที่ยังเติบโตต่อเนื่อง หนุนความเชื่อมั่นนักลงทุน",
-        "🎯 หุ้นที่น่าจับตา: ติดตามความเคลื่อนไหวของกลุ่มหุ้นที่เกี่ยวข้อง #NVDA #AAPL #MSFT ซึ่งอาจมีความผันผวนตามประเด็นข่าวนี้"
-      ],
-      "fullArticle": [
-        "AI ที่เป็นอาวุธทำให้ความปลอดภัยทางไซเบอร์ของฉันมีบทบาทสูงสุดในปี 2570 Rick Heitzmann นักลงทุนรุ่นแรกๆ ของ Airbnb กล่าว โดยมีรายงานว่า Rick Heitzmann ผู้ก่อตั้ง FirstMark Capital และหุ้นส่วนกล่าวว่าเขาลงทุนอย่างจริงจังในชื่อความปลอดภัยทางไซเบอร์ เนื่องจากการโจมตีที่ขับเคลื่อนด้วย AI มีจำนวนเพิ่มขึ้นอย่างรวดเร็ว",
-        "รายงานจาก CNBC ระบุว่า ความเคลื่อนไหวดังกล่าวส่งผลต่อมุมมองของนักลงทุนสถาบันและผู้เล่นในตลาด โดยเฉพาะในกลุ่มอุตสาหกรรมเทคโนโลยีและปัญญาประดิษฐ์ (AI) ซึ่งกำลังเผชิญกับปัจจัยขับเคลื่อนทั้งด้านแนวโน้มอุปสงค์-อุปทาน และการปรับสมดุลพอร์ตการลงทุนเพื่อรับมือกับความเปลี่ยนแปลงของสภาวะเศรษฐกิจโลก",
-        "ในมุมมองการลงทุนระยะสั้นถึงระยะกลาง นักวิเคราะห์ประเมินว่าหุ้นกลุ่มที่ได้รับผลกระทบอย่าง #NVDA #AAPL #MSFT อาจเผชิญความผันผวนของราคาตามทิศทางกระแสข่าว โดยนักลงทุนควรติดตามข้อมูลความคืบหน้าอย่างใกล้ชิดควบคู่กับการประเมินแนวรับแนวต้านทางเทคนิค (อ้างอิงรายงานภาษาอังกฤษ: \"Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann\")"
       ]
     }
   ]
