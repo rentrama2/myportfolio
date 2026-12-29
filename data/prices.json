@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28T22:24:19Z",
-  "updated_at_thai": "29 ธ.ค. 2569 05:24 น.",
+  "updated_at": "2026-12-29T04:19:51Z",
+  "updated_at_thai": "29 ธ.ค. 2569 11:19 น.",
   "meta_refresh_at": "2026-12-28T22:24:19Z",
   "fx": {
-    "USDTHB": 34.01
+    "USDTHB": 34.04
   },
   "indices": {
     "^IXIC": {
@@ -21,17 +21,17 @@
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3607.0,
-      "prevClose": 3646.7,
-      "change": -39.7,
-      "changePct": -1.09,
+      "price": 3628.8,
+      "prevClose": 3603.1,
+      "change": 25.7,
+      "changePct": 0.71,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 106.42,
-      "prevClose": 106.06,
-      "change": 0.36,
-      "changePct": 0.34,
+      "price": 106.43,
+      "prevClose": 106.4,
+      "change": 0.03,
+      "changePct": 0.03,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -49,10 +49,10 @@
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 80.12,
-      "prevClose": 80.93,
-      "change": -0.81,
-      "changePct": -1.0,
+      "price": 80.91,
+      "prevClose": 79.89,
+      "change": 1.02,
+      "changePct": 1.28,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
@@ -99,248 +99,7 @@
     "SCHD": 34.93,
     "COIN": 98.08
   },
-  "extended_hours": {
-    "AAPL": {
-      "session": "POST",
-      "price": 343.8,
-      "regularPrice": 343.76,
-      "change": 0.04,
-      "changePct": 0.01,
-      "time": 1798496656
-    },
-    "AMD": {
-      "session": "POST",
-      "price": 482.7,
-      "regularPrice": 484.13,
-      "change": -1.43,
-      "changePct": -0.3,
-      "time": 1798496656
-    },
-    "AMZN": {
-      "session": "POST",
-      "price": 273.9,
-      "regularPrice": 274.04,
-      "change": -0.14,
-      "changePct": -0.05,
-      "time": 1798496656
-    },
-    "BRK-B": {
-      "session": "POST",
-      "price": 589.6,
-      "regularPrice": 589.19,
-      "change": 0.41,
-      "changePct": 0.07,
-      "time": 1798496656
-    },
-    "BRK.B": {
-      "session": "POST",
-      "price": 589.6,
-      "regularPrice": 589.19,
-      "change": 0.41,
-      "changePct": 0.07,
-      "time": 1798496656
-    },
-    "COIN": {
-      "session": "POST",
-      "price": 98.01,
-      "regularPrice": 98.08,
-      "change": -0.07,
-      "changePct": -0.07,
-      "time": 1798496656
-    },
-    "CRWD": {
-      "session": "POST",
-      "price": 259.45,
-      "regularPrice": 259.28,
-      "change": 0.17,
-      "changePct": 0.07,
-      "time": 1798496656
-    },
-    "GOOGL": {
-      "session": "POST",
-      "price": 290.17,
-      "regularPrice": 290.16,
-      "change": 0.01,
-      "changePct": 0.0,
-      "time": 1798496656
-    },
-    "INTC": {
-      "session": "POST",
-      "price": 58.29,
-      "regularPrice": 58.44,
-      "change": -0.15,
-      "changePct": -0.26,
-      "time": 1798496657
-    },
-    "JEPI": {
-      "session": "POST",
-      "price": 57.16,
-      "regularPrice": 57.13,
-      "change": 0.03,
-      "changePct": 0.05,
-      "time": 1798496657
-    },
-    "JEPQ": {
-      "session": "POST",
-      "price": 55.64,
-      "regularPrice": 55.58,
-      "change": 0.06,
-      "changePct": 0.11,
-      "time": 1798496657
-    },
-    "LLY": {
-      "session": "POST",
-      "price": 1346.12,
-      "regularPrice": 1346.24,
-      "change": -0.12,
-      "changePct": -0.01,
-      "time": 1798496657
-    },
-    "META": {
-      "session": "POST",
-      "price": 728.25,
-      "regularPrice": 729.11,
-      "change": -0.86,
-      "changePct": -0.12,
-      "time": 1798496657
-    },
-    "MSFT": {
-      "session": "POST",
-      "price": 464.19,
-      "regularPrice": 463.73,
-      "change": 0.46,
-      "changePct": 0.1,
-      "time": 1798496657
-    },
-    "MU": {
-      "session": "POST",
-      "price": 745.0,
-      "regularPrice": 746.26,
-      "change": -1.26,
-      "changePct": -0.17,
-      "time": 1798496657
-    },
-    "NVDA": {
-      "session": "POST",
-      "price": 141.54,
-      "regularPrice": 141.85,
-      "change": -0.31,
-      "changePct": -0.22,
-      "time": 1798496657
-    },
-    "PLTR": {
-      "session": "POST",
-      "price": 206.64,
-      "regularPrice": 206.82,
-      "change": -0.18,
-      "changePct": -0.09,
-      "time": 1798496657
-    },
-    "QQQ": {
-      "session": "POST",
-      "price": 678.98,
-      "regularPrice": 678.67,
-      "change": 0.31,
-      "changePct": 0.05,
-      "time": 1798496657
-    },
-    "QQQM": {
-      "session": "POST",
-      "price": 279.58,
-      "regularPrice": 279.49,
-      "change": 0.09,
-      "changePct": 0.03,
-      "time": 1798496658
-    },
-    "SCHD": {
-      "session": "POST",
-      "price": 34.97,
-      "regularPrice": 34.93,
-      "change": 0.04,
-      "changePct": 0.11,
-      "time": 1798496658
-    },
-    "SMH": {
-      "session": "POST",
-      "price": 451.2,
-      "regularPrice": 451.88,
-      "change": -0.68,
-      "changePct": -0.15,
-      "time": 1798496658
-    },
-    "SOXX": {
-      "session": "POST",
-      "price": 142.53,
-      "regularPrice": 142.61,
-      "change": -0.08,
-      "changePct": -0.06,
-      "time": 1798496658
-    },
-    "SPMO": {
-      "session": "POST",
-      "price": 129.03,
-      "regularPrice": 128.93,
-      "change": 0.1,
-      "changePct": 0.08,
-      "time": 1798496658
-    },
-    "SPY": {
-      "session": "POST",
-      "price": 738.85,
-      "regularPrice": 738.58,
-      "change": 0.27,
-      "changePct": 0.04,
-      "time": 1798496658
-    },
-    "SPYD": {
-      "session": "POST",
-      "price": 47.93,
-      "regularPrice": 47.98,
-      "change": -0.05,
-      "changePct": -0.1,
-      "time": 1798496658
-    },
-    "TSLA": {
-      "session": "POST",
-      "price": 384.87,
-      "regularPrice": 385.83,
-      "change": -0.96,
-      "changePct": -0.25,
-      "time": 1798496658
-    },
-    "VOO": {
-      "session": "POST",
-      "price": 679.39,
-      "regularPrice": 679.22,
-      "change": 0.17,
-      "changePct": 0.03,
-      "time": 1798496658
-    },
-    "VRT": {
-      "session": "POST",
-      "price": 187.46,
-      "regularPrice": 187.58,
-      "change": -0.12,
-      "changePct": -0.06,
-      "time": 1798496658
-    },
-    "VTI": {
-      "session": "POST",
-      "price": 364.07,
-      "regularPrice": 363.99,
-      "change": 0.08,
-      "changePct": 0.02,
-      "time": 1798496658
-    },
-    "VXUS": {
-      "session": "POST",
-      "price": 78.18,
-      "regularPrice": 78.11,
-      "change": 0.07,
-      "changePct": 0.09,
-      "time": 1798496658
-    }
-  },
+  "extended_hours": {},
   "dividends": {
     "AAPL": {
       "divPerShare": 1.07,
