@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-30T01:36:17Z",
-  "updated_at_thai": "30 ธ.ค. 2569 08:36 น.",
-  "meta_refresh_at": "2026-12-29T20:36:22Z",
+  "updated_at": "2026-12-30T08:38:39Z",
+  "updated_at_thai": "30 ธ.ค. 2569 15:38 น.",
+  "meta_refresh_at": "2026-12-30T08:38:39Z",
   "fx": {
     "USDTHB": 33.95
   },
@@ -14,24 +14,24 @@
       "name": "Nasdaq"
     },
     "^VIX": {
-      "price": 15.55,
-      "prevClose": 15.43,
-      "change": 0.12,
-      "changePct": 0.78,
+      "price": 15.8,
+      "prevClose": 15.55,
+      "change": 0.25,
+      "changePct": 1.61,
       "name": "VIX Index"
     },
     "GC=F": {
-      "price": 3548.3,
+      "price": 3568.4,
       "prevClose": 3564.2,
-      "change": -15.9,
-      "changePct": -0.45,
+      "change": 4.2,
+      "changePct": 0.12,
       "name": "Gold (XAU)"
     },
     "DX-Y.NYB": {
-      "price": 106.8,
+      "price": 106.9,
       "prevClose": 106.81,
-      "change": -0.01,
-      "changePct": -0.01,
+      "change": 0.09,
+      "changePct": 0.08,
       "name": "DXY Index"
     },
     "^GSPC": {
@@ -42,17 +42,17 @@
       "name": "S&P 500"
     },
     "^DJI": {
-      "price": 50455.94,
-      "prevClose": 50481.92,
-      "change": -25.98,
+      "price": 50455.9,
+      "prevClose": 50481.9,
+      "change": -26.0,
       "changePct": -0.05,
       "name": "Dow Jones"
     },
     "CL=F": {
-      "price": 78.44,
+      "price": 77.92,
       "prevClose": 78.93,
-      "change": -0.49,
-      "changePct": -0.62,
+      "change": -1.01,
+      "changePct": -1.28,
       "name": "WTI Crude Oil"
     },
     "^NDX": {
@@ -355,14 +355,14 @@
       "payDay": 14
     },
     "SMH": {
-      "divPerShare": 1.242,
-      "yieldPct": 0.28,
+      "divPerShare": 1.412,
+      "yieldPct": 0.32,
       "months": [
         12
       ],
-      "lastExDate": "2026-12-21",
-      "exDay": 21,
-      "payDay": 26
+      "lastExDate": "2026-12-29",
+      "exDay": 29,
+      "payDay": 28
     },
     "SOXX": {
       "divPerShare": 0.47,
@@ -668,10 +668,6 @@
     }
   ],
   "sp500_history": [
-    {
-      "date": "2026-06-29",
-      "close": 7440.43
-    },
     {
       "date": "2026-06-30",
       "close": 7499.36
@@ -1178,7 +1174,7 @@
     },
     {
       "date": "2026-12-29",
-      "close": 7395.07
+      "close": 7393.4
     }
   ]
 }
