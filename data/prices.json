@@ -1,7 +1,7 @@
 {
-  "updated_at": "2027-01-01T03:58:11Z",
-  "updated_at_thai": "1 ม.ค. 2570 10:58 น.",
-  "meta_refresh_at": "2027-01-01T03:58:11Z",
+  "updated_at": "2027-01-01T12:32:23Z",
+  "updated_at_thai": "1 ม.ค. 2570 19:32 น.",
+  "meta_refresh_at": "2027-01-01T12:32:23Z",
   "fx": {
     "USDTHB": 34.09
   },
@@ -15,9 +15,9 @@
     },
     "^VIX": {
       "price": 17.69,
-      "prevClose": 16.82,
-      "change": 0.87,
-      "changePct": 5.17,
+      "prevClose": 17.69,
+      "change": 0.0,
+      "changePct": 0.0,
       "name": "VIX Index"
     },
     "GC=F": {
@@ -43,8 +43,8 @@
     },
     "^DJI": {
       "price": 49520.78,
-      "prevClose": 49962.51,
-      "change": -441.73,
+      "prevClose": 49962.5,
+      "change": -441.72,
       "changePct": -0.88,
       "name": "Dow Jones"
     },
